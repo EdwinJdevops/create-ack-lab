@@ -40,6 +40,36 @@ def digest(path):
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
+def archive_snapshot(out, archive):
+    """Validate a staged snapshot before replacing the last valid archive."""
+    staging = archive.with_suffix(archive.suffix+'.pending')
+    try:
+        checksums = {}
+        with zipfile.ZipFile(staging, 'w', zipfile.ZIP_DEFLATED) as z:
+            for f in sorted(out.rglob('*')):
+                if f.is_file() and f.name != 'checkpoint-receipt.json':
+                    relative = str(f.relative_to(out))
+                    sha = hashlib.sha256()
+                    with f.open('rb') as source, z.open(relative, 'w') as target:
+                        while chunk := source.read(1024*1024):
+                            sha.update(chunk)
+                            target.write(chunk)
+                    checksums[relative] = sha.hexdigest()
+            z.writestr('SHA256SUMS.json', json.dumps(checksums, indent=2)+'\n')
+        with zipfile.ZipFile(staging) as z:
+            if z.testzip() is not None:
+                raise RuntimeError('archive integrity check failed')
+            for name, sha in checksums.items():
+                with z.open(name) as source:
+                    if hashlib.file_digest(source, 'sha256').hexdigest() != sha:
+                        raise RuntimeError('archive content checksum failed')
+        with staging.open('rb') as f:
+            os.fsync(f.fileno())
+        staging.replace(archive)
+    finally:
+        staging.unlink(missing_ok=True)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', type=Path, required=True)
@@ -83,21 +113,7 @@ def main():
         nonlocal receipt, checkpoint_unconfirmed
         checkpoint_unconfirmed = True
         write_json(out/'run.json', state)
-        checksums = {}
-        with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
-            for f in sorted(out.rglob('*')):
-                if f.is_file() and f.name != 'checkpoint-receipt.json':
-                    b = f.read_bytes()
-                    relative = str(f.relative_to(out))
-                    checksums[relative] = hashlib.sha256(b).hexdigest()
-                    z.writestr(relative, b)
-            z.writestr('SHA256SUMS.json', json.dumps(checksums, indent=2)+'\n')
-        with zipfile.ZipFile(archive) as z:
-            if z.testzip() is not None:
-                raise RuntimeError('archive integrity check failed')
-            for name, sha in checksums.items():
-                if hashlib.sha256(z.read(name)).hexdigest() != sha:
-                    raise RuntimeError('archive content checksum failed')
+        archive_snapshot(out, archive)
         if args.local_only:
             receipt = {'status': 'saved_locally', 'archive_sha256': digest(archive),
                        'archive': str(archive), 'saved_at': now(), 'run_status': state['status']}
