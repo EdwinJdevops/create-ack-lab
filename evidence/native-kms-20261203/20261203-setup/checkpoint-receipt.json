@@ -1,0 +1,10 @@
+{
+  "library_file_id": "libfile_119962ed6c7881918ebb005e8c1c3ab0",
+  "current_version_number": 1,
+  "status": "succeeded",
+  "local_metadata_applied": true,
+  "archive_sha256": "515c947b85e735a30f52ee55a312b8f482d3762fb0098927f3f0a1553dee644d",
+  "archive": "/workspace/scratch/0c44f1740611/native-work/runs/20261203-setup.zip",
+  "saved_at": "2026-12-03T06:49:08.642597+00:00",
+  "run_status": "command completed"
+}

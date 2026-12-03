@@ -1,0 +1,267 @@
+I1203 08:45:31.490170      15 options.go:263] external host was not specified, using 127.0.0.1
+I1203 08:45:31.493093      15 server.go:150] Version: v1.35.0
+I1203 08:45:31.493125      15 server.go:152] "Golang settings" GOGC="" GOMAXPROCS="" GOTRACEBACK=""
+W1203 08:45:31.642612      15 logging.go:55] [core] [Channel #1 SubChannel #3]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.643005      15 logging.go:55] [core] [Channel #2 SubChannel #5]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+I1203 08:45:31.648712      15 shared_informer.go:370] "Waiting for caches to sync"
+I1203 08:45:31.651152      15 plugins.go:157] Loaded 13 mutating admission controller(s) successfully in the following order: NamespaceLifecycle,LimitRanger,ServiceAccount,TaintNodesByCondition,Priority,DefaultTolerationSeconds,DefaultStorageClass,StorageObjectInUseProtection,RuntimeClass,DefaultIngressClass,PodTopologyLabels,MutatingAdmissionPolicy,MutatingAdmissionWebhook.
+I1203 08:45:31.651174      15 plugins.go:160] Loaded 14 validating admission controller(s) successfully in the following order: LimitRanger,ServiceAccount,PodSecurity,Priority,PersistentVolumeClaimResize,RuntimeClass,CertificateApproval,CertificateSigning,ClusterTrustBundleAttest,CertificateSubjectRestriction,NodeDeclaredFeatureValidator,ValidatingAdmissionPolicy,ValidatingAdmissionWebhook,ResourceQuota.
+I1203 08:45:31.651464      15 instance.go:240] Using reconciler: lease
+W1203 08:45:31.652523      15 logging.go:55] [core] [Channel #9 SubChannel #10]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.671827      15 logging.go:55] [core] [Channel #13 SubChannel #14]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:44808->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.677769      15 logging.go:55] [core] [Channel #24 SubChannel #25]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:44850->127.0.0.1:2379: use of closed network connection"
+I1203 08:45:31.680720      15 handler.go:304] Adding GroupVersion apiextensions.k8s.io v1 to ResourceManager
+W1203 08:45:31.680735      15 genericapiserver.go:787] Skipping API apiextensions.k8s.io/v1beta1 because it has no resources.
+I1203 08:45:31.688027      15 cidrallocator.go:198] starting ServiceCIDR Allocator Controller
+W1203 08:45:31.688503      15 logging.go:55] [core] [Channel #29 SubChannel #30]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.689824      15 logging.go:55] [core] [Channel #33 SubChannel #34]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:44894->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.691780      15 logging.go:55] [core] [Channel #38 SubChannel #39]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.692492      15 logging.go:55] [core] [Channel #42 SubChannel #43]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:44918->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.694493      15 logging.go:55] [core] [Channel #47 SubChannel #48]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: failed to write client preface: write tcp 127.0.0.1:44934->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.695180      15 logging.go:55] [core] [Channel #52 SubChannel #53]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:44940->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.695899      15 logging.go:55] [core] [Channel #57 SubChannel #58]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.698019      15 logging.go:55] [core] [Channel #61 SubChannel #62]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.698803      15 logging.go:55] [core] [Channel #65 SubChannel #66]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: failed to write client preface: write tcp 127.0.0.1:44980->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.700107      15 logging.go:55] [core] [Channel #70 SubChannel #71]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.702619      15 logging.go:55] [core] [Channel #74 SubChannel #75]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45016->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.704153      15 logging.go:55] [core] [Channel #79 SubChannel #80]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45026->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.704759      15 logging.go:55] [core] [Channel #84 SubChannel #85]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.708321      15 logging.go:55] [core] [Channel #93 SubChannel #94]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45082->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.712905      15 logging.go:55] [core] [Channel #103 SubChannel #104]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+I1203 08:45:31.735001      15 handler.go:304] Adding GroupVersion  v1 to ResourceManager
+I1203 08:45:31.735416      15 apis.go:112] API group "internal.apiserver.k8s.io" is not enabled, skipping.
+W1203 08:45:31.736433      15 logging.go:55] [core] [Channel #107 SubChannel #108]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45156->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.737407      15 logging.go:55] [core] [Channel #112 SubChannel #113]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: failed to write client preface: write tcp 127.0.0.1:45170->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.738365      15 logging.go:55] [core] [Channel #117 SubChannel #118]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.740779      15 logging.go:55] [core] [Channel #121 SubChannel #122]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45188->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.741646      15 logging.go:55] [core] [Channel #126 SubChannel #127]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.743495      15 logging.go:55] [core] [Channel #130 SubChannel #131]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: failed to write client preface: write tcp 127.0.0.1:45220->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.744946      15 logging.go:55] [core] [Channel #135 SubChannel #136]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45224->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.747034      15 logging.go:55] [core] [Channel #140 SubChannel #141]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.747945      15 logging.go:55] [core] [Channel #144 SubChannel #145]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.749729      15 logging.go:55] [core] [Channel #148 SubChannel #149]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45296->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.750374      15 logging.go:55] [core] [Channel #153 SubChannel #154]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.751956      15 logging.go:55] [core] [Channel #157 SubChannel #158]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45334->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.752888      15 logging.go:55] [core] [Channel #162 SubChannel #163]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: write tcp 127.0.0.1:45352->127.0.0.1:2379: use of closed network connection
+W1203 08:45:31.753915      15 logging.go:55] [core] [Channel #167 SubChannel #168]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.755511      15 logging.go:55] [core] [Channel #171 SubChannel #172]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.760753      15 logging.go:55] [core] [Channel #175 SubChannel #176]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: failed to write client preface: write tcp 127.0.0.1:45384->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.761882      15 logging.go:55] [core] [Channel #180 SubChannel #181]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.769812      15 logging.go:55] [core] [Channel #184 SubChannel #185]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.771840      15 logging.go:55] [core] [Channel #188 SubChannel #189]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45438->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.772633      15 logging.go:55] [core] [Channel #193 SubChannel #194]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.773439      15 logging.go:55] [core] [Channel #197 SubChannel #198]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.774874      15 logging.go:55] [core] [Channel #205 SubChannel #206]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.775495      15 logging.go:55] [core] [Channel #201 SubChannel #202]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.776192      15 logging.go:55] [core] [Channel #209 SubChannel #210]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+I1203 08:45:31.776358      15 apis.go:112] API group "storagemigration.k8s.io" is not enabled, skipping.
+W1203 08:45:31.777148      15 logging.go:55] [core] [Channel #213 SubChannel #214]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45542->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.778154      15 logging.go:55] [core] [Channel #218 SubChannel #219]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.779907      15 logging.go:55] [core] [Channel #222 SubChannel #223]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: failed to write client preface: write tcp 127.0.0.1:45606->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.780132      15 logging.go:55] [core] [Channel #227 SubChannel #228]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.782427      15 logging.go:55] [core] [Channel #231 SubChannel #232]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45628->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.783444      15 logging.go:55] [core] [Channel #236 SubChannel #237]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.796359      15 logging.go:55] [core] [Channel #240 SubChannel #241]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.797267      15 logging.go:55] [core] [Channel #244 SubChannel #245]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45688->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.798690      15 logging.go:55] [core] [Channel #249 SubChannel #250]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45710->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.799792      15 logging.go:55] [core] [Channel #254 SubChannel #255]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45722->127.0.0.1:2379: use of closed network connection"
+W1203 08:45:31.800949      15 logging.go:55] [core] [Channel #259 SubChannel #260]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.804169      15 logging.go:55] [core] [Channel #268 SubChannel #269]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.815473      15 logging.go:55] [core] [Channel #272 SubChannel #273]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+W1203 08:45:31.816810      15 logging.go:55] [core] [Channel #276 SubChannel #277]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45816->127.0.0.1:2379: use of closed network connection"
+I1203 08:45:31.829550      15 handler.go:304] Adding GroupVersion authentication.k8s.io v1 to ResourceManager
+W1203 08:45:31.829573      15 genericapiserver.go:787] Skipping API authentication.k8s.io/v1beta1 because it has no resources.
+W1203 08:45:31.829577      15 genericapiserver.go:787] Skipping API authentication.k8s.io/v1alpha1 because it has no resources.
+I1203 08:45:31.829980      15 handler.go:304] Adding GroupVersion authorization.k8s.io v1 to ResourceManager
+W1203 08:45:31.829985      15 genericapiserver.go:787] Skipping API authorization.k8s.io/v1beta1 because it has no resources.
+I1203 08:45:31.830624      15 handler.go:304] Adding GroupVersion autoscaling v2 to ResourceManager
+I1203 08:45:31.831192      15 handler.go:304] Adding GroupVersion autoscaling v1 to ResourceManager
+W1203 08:45:31.831200      15 genericapiserver.go:787] Skipping API autoscaling/v2beta1 because it has no resources.
+W1203 08:45:31.831237      15 genericapiserver.go:787] Skipping API autoscaling/v2beta2 because it has no resources.
+I1203 08:45:31.832231      15 handler.go:304] Adding GroupVersion batch v1 to ResourceManager
+W1203 08:45:31.832239      15 genericapiserver.go:787] Skipping API batch/v1beta1 because it has no resources.
+I1203 08:45:31.832863      15 handler.go:304] Adding GroupVersion certificates.k8s.io v1 to ResourceManager
+W1203 08:45:31.832870      15 genericapiserver.go:787] Skipping API certificates.k8s.io/v1beta1 because it has no resources.
+W1203 08:45:31.832872      15 genericapiserver.go:787] Skipping API certificates.k8s.io/v1alpha1 because it has no resources.
+I1203 08:45:31.833341      15 handler.go:304] Adding GroupVersion coordination.k8s.io v1 to ResourceManager
+W1203 08:45:31.833347      15 genericapiserver.go:787] Skipping API coordination.k8s.io/v1beta1 because it has no resources.
+W1203 08:45:31.833350      15 genericapiserver.go:787] Skipping API coordination.k8s.io/v1alpha2 because it has no resources.
+I1203 08:45:31.833963      15 handler.go:304] Adding GroupVersion discovery.k8s.io v1 to ResourceManager
+W1203 08:45:31.833970      15 genericapiserver.go:787] Skipping API discovery.k8s.io/v1beta1 because it has no resources.
+I1203 08:45:31.839049      15 handler.go:304] Adding GroupVersion networking.k8s.io v1 to ResourceManager
+W1203 08:45:31.839073      15 genericapiserver.go:787] Skipping API networking.k8s.io/v1beta1 because it has no resources.
+I1203 08:45:31.839938      15 handler.go:304] Adding GroupVersion node.k8s.io v1 to ResourceManager
+W1203 08:45:31.839948      15 genericapiserver.go:787] Skipping API node.k8s.io/v1beta1 because it has no resources.
+W1203 08:45:31.839951      15 genericapiserver.go:787] Skipping API node.k8s.io/v1alpha1 because it has no resources.
+I1203 08:45:31.841362      15 handler.go:304] Adding GroupVersion policy v1 to ResourceManager
+W1203 08:45:31.841372      15 genericapiserver.go:787] Skipping API policy/v1beta1 because it has no resources.
+I1203 08:45:31.845090      15 handler.go:304] Adding GroupVersion rbac.authorization.k8s.io v1 to ResourceManager
+W1203 08:45:31.845105      15 genericapiserver.go:787] Skipping API rbac.authorization.k8s.io/v1beta1 because it has no resources.
+W1203 08:45:31.845115      15 genericapiserver.go:787] Skipping API rbac.authorization.k8s.io/v1alpha1 because it has no resources.
+I1203 08:45:31.845708      15 handler.go:304] Adding GroupVersion scheduling.k8s.io v1 to ResourceManager
+W1203 08:45:31.845718      15 genericapiserver.go:787] Skipping API scheduling.k8s.io/v1beta1 because it has no resources.
+W1203 08:45:31.845720      15 genericapiserver.go:787] Skipping API scheduling.k8s.io/v1alpha1 because it has no resources.
+I1203 08:45:31.849130      15 handler.go:304] Adding GroupVersion storage.k8s.io v1 to ResourceManager
+W1203 08:45:31.849145      15 genericapiserver.go:787] Skipping API storage.k8s.io/v1beta1 because it has no resources.
+W1203 08:45:31.849148      15 genericapiserver.go:787] Skipping API storage.k8s.io/v1alpha1 because it has no resources.
+I1203 08:45:31.849915      15 handler.go:304] Adding GroupVersion flowcontrol.apiserver.k8s.io v1 to ResourceManager
+W1203 08:45:31.849922      15 genericapiserver.go:787] Skipping API flowcontrol.apiserver.k8s.io/v1beta3 because it has no resources.
+W1203 08:45:31.849925      15 genericapiserver.go:787] Skipping API flowcontrol.apiserver.k8s.io/v1beta2 because it has no resources.
+W1203 08:45:31.849928      15 genericapiserver.go:787] Skipping API flowcontrol.apiserver.k8s.io/v1beta1 because it has no resources.
+I1203 08:45:31.855715      15 handler.go:304] Adding GroupVersion apps v1 to ResourceManager
+W1203 08:45:31.855728      15 genericapiserver.go:787] Skipping API apps/v1beta2 because it has no resources.
+W1203 08:45:31.855731      15 genericapiserver.go:787] Skipping API apps/v1beta1 because it has no resources.
+I1203 08:45:31.856809      15 handler.go:304] Adding GroupVersion admissionregistration.k8s.io v1 to ResourceManager
+W1203 08:45:31.856817      15 genericapiserver.go:787] Skipping API admissionregistration.k8s.io/v1beta1 because it has no resources.
+W1203 08:45:31.856820      15 genericapiserver.go:787] Skipping API admissionregistration.k8s.io/v1alpha1 because it has no resources.
+I1203 08:45:31.857091      15 handler.go:304] Adding GroupVersion events.k8s.io v1 to ResourceManager
+W1203 08:45:31.857095      15 genericapiserver.go:787] Skipping API events.k8s.io/v1beta1 because it has no resources.
+I1203 08:45:31.858706      15 handler.go:304] Adding GroupVersion resource.k8s.io v1 to ResourceManager
+W1203 08:45:31.858714      15 genericapiserver.go:787] Skipping API resource.k8s.io/v1beta2 because it has no resources.
+W1203 08:45:31.858716      15 genericapiserver.go:787] Skipping API resource.k8s.io/v1beta1 because it has no resources.
+W1203 08:45:31.858718      15 genericapiserver.go:787] Skipping API resource.k8s.io/v1alpha3 because it has no resources.
+W1203 08:45:31.861264      15 logging.go:55] [core] [Channel #286 SubChannel #287]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "error reading server preface: read tcp 127.0.0.1:45854->127.0.0.1:2379: use of closed network connection"
+I1203 08:45:31.862480      15 handler.go:304] Adding GroupVersion apiregistration.k8s.io v1 to ResourceManager
+W1203 08:45:31.862489      15 genericapiserver.go:787] Skipping API apiregistration.k8s.io/v1beta1 because it has no resources.
+I1203 08:45:32.285468      15 dynamic_cafile_content.go:161] "Starting controller" name="client-ca-bundle::/tmp/ack-native-private-xcvsjnlq/pki/ca.crt"
+I1203 08:45:32.285806      15 dynamic_serving_content.go:135] "Starting controller" name="serving-cert::/tmp/ack-native-private-xcvsjnlq/pki/tls.crt::/tmp/ack-native-private-xcvsjnlq/pki/tls.key"
+I1203 08:45:32.286128      15 secure_serving.go:211] Serving securely on 127.0.0.1:6443
+I1203 08:45:32.286182      15 system_namespaces_controller.go:66] Starting system namespaces controller
+I1203 08:45:32.286192      15 controller.go:113] "Deleting old lease on startup" lease="kube-system/apiserver-mt77fvptjpwoozj3v2i6crdpxq"
+I1203 08:45:32.286282      15 aggregator.go:185] waiting for initial CRD sync...
+I1203 08:45:32.286293      15 apiservice_controller.go:100] Starting APIServiceRegistrationController
+I1203 08:45:32.286309      15 cache.go:32] Waiting for caches to sync for APIServiceRegistrationController controller
+I1203 08:45:32.286323      15 crdregistration_controller.go:114] Starting crd-autoregister controller
+I1203 08:45:32.286327      15 shared_informer.go:349] "Waiting for caches to sync" controller="crd-autoregister"
+I1203 08:45:32.286563      15 apf_controller.go:377] Starting API Priority and Fairness config controller
+I1203 08:45:32.286618      15 gc_controller.go:85] "Starting apiserver lease garbage collector"
+I1203 08:45:32.286623      15 shared_informer.go:370] "Waiting for caches to sync"
+I1203 08:45:32.286637      15 remote_available_controller.go:425] Starting RemoteAvailability controller
+I1203 08:45:32.286641      15 cache.go:32] Waiting for caches to sync for RemoteAvailability controller
+I1203 08:45:32.286649      15 controller.go:127] "Starting legacy_token_tracking_controller"
+I1203 08:45:32.286653      15 controller.go:80] Starting OpenAPI V3 AggregationController
+I1203 08:45:32.286655      15 shared_informer.go:370] "Waiting for caches to sync"
+I1203 08:45:32.286664      15 controller.go:78] Starting OpenAPI AggregationController
+I1203 08:45:32.286711      15 local_available_controller.go:156] Starting LocalAvailability controller
+I1203 08:45:32.286715      15 cache.go:32] Waiting for caches to sync for LocalAvailability controller
+I1203 08:45:32.286198      15 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+I1203 08:45:32.286723      15 customresource_discovery_controller.go:294] Starting DiscoveryController
+I1203 08:45:32.286770      15 cluster_authentication_trust_controller.go:459] Starting cluster_authentication_trust_controller controller
+I1203 08:45:32.286773      15 shared_informer.go:370] "Waiting for caches to sync"
+I1203 08:45:32.287746      15 dynamic_cafile_content.go:161] "Starting controller" name="client-ca-bundle::/tmp/ack-native-private-xcvsjnlq/pki/ca.crt"
+I1203 08:45:32.287899      15 controller.go:90] Starting OpenAPI V3 controller
+I1203 08:45:32.287912      15 naming_controller.go:305] Starting NamingConditionController
+I1203 08:45:32.287936      15 nonstructuralschema_controller.go:202] Starting NonStructuralSchemaConditionController
+I1203 08:45:32.287944      15 apiapproval_controller.go:196] Starting KubernetesAPIApprovalPolicyConformantConditionController
+I1203 08:45:32.287954      15 repairip.go:210] Starting ipallocator-repair-controller
+I1203 08:45:32.287963      15 shared_informer.go:349] "Waiting for caches to sync" controller="ipallocator-repair-controller"
+I1203 08:45:32.287955      15 crd_finalizer.go:273] Starting CRDFinalizer
+I1203 08:45:32.288282      15 controller.go:142] Starting OpenAPI controller
+I1203 08:45:32.288309      15 default_servicecidr_controller.go:110] Starting kubernetes-service-cidr-controller
+I1203 08:45:32.288317      15 shared_informer.go:349] "Waiting for caches to sync" controller="kubernetes-service-cidr-controller"
+I1203 08:45:32.349558      15 shared_informer.go:377] "Caches are synced"
+I1203 08:45:32.349590      15 policy_source.go:248] refreshing policies
+E1203 08:45:32.372297      15 controller.go:201] "Failed to ensure lease exists, will retry" err="namespaces \"kube-system\" not found" interval="200ms"
+I1203 08:45:32.387501      15 cache.go:39] Caches are synced for LocalAvailability controller
+I1203 08:45:32.387552      15 apf_controller.go:382] Running API Priority and Fairness config worker
+I1203 08:45:32.387556      15 apf_controller.go:385] Running API Priority and Fairness periodic rebalancing process
+I1203 08:45:32.387702      15 shared_informer.go:377] "Caches are synced"
+I1203 08:45:32.387795      15 cache.go:39] Caches are synced for RemoteAvailability controller
+I1203 08:45:32.387844      15 shared_informer.go:377] "Caches are synced"
+I1203 08:45:32.387862      15 cache.go:39] Caches are synced for APIServiceRegistrationController controller
+I1203 08:45:32.387895      15 shared_informer.go:377] "Caches are synced"
+I1203 08:45:32.387924      15 shared_informer.go:356] "Caches are synced" controller="crd-autoregister"
+I1203 08:45:32.387961      15 aggregator.go:187] initial CRD sync complete...
+I1203 08:45:32.387968      15 autoregister_controller.go:144] Starting autoregister controller
+I1203 08:45:32.387971      15 cache.go:32] Waiting for caches to sync for autoregister controller
+I1203 08:45:32.387975      15 cache.go:39] Caches are synced for autoregister controller
+I1203 08:45:32.387978      15 handler_discovery.go:451] Starting ResourceDiscoveryManager
+I1203 08:45:32.388530      15 shared_informer.go:356] "Caches are synced" controller="kubernetes-service-cidr-controller"
+I1203 08:45:32.388571      15 default_servicecidr_controller.go:169] Creating default ServiceCIDR with CIDRs: [10.0.0.0/24]
+I1203 08:45:32.388590      15 shared_informer.go:356] "Caches are synced" controller="ipallocator-repair-controller"
+I1203 08:45:32.390690      15 controller.go:667] quota admission added evaluator for: namespaces
+I1203 08:45:32.391570      15 default_servicecidr_controller.go:231] Setting default ServiceCIDR condition Ready to True
+I1203 08:45:32.393613      15 cidrallocator.go:302] created ClusterIP allocator for Service CIDR 10.0.0.0/24
+I1203 08:45:32.396567      15 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.0.0.0/24
+I1203 08:45:32.575757      15 controller.go:667] quota admission added evaluator for: leases.coordination.k8s.io
+I1203 08:45:33.290066      15 storage_scheduling.go:123] created PriorityClass system-node-critical with value 2000001000
+I1203 08:45:33.292280      15 storage_scheduling.go:123] created PriorityClass system-cluster-critical with value 2000000000
+I1203 08:45:33.292292      15 storage_scheduling.go:139] all system priority classes are created successfully or already exist.
+I1203 08:45:33.495808      15 controller.go:667] quota admission added evaluator for: roles.rbac.authorization.k8s.io
+I1203 08:45:33.512669      15 controller.go:667] quota admission added evaluator for: rolebindings.rbac.authorization.k8s.io
+I1203 08:45:33.592915      15 alloc.go:329] "allocated clusterIPs" service="default/kubernetes" clusterIPs={"IPv4":"10.0.0.1"}
+W1203 08:45:33.595951      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:45:33.598392      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+I1203 08:45:34.584055      15 handler.go:304] Adding GroupVersion aws.upbound.io v1beta1 to ResourceManager
+I1203 08:45:35.100728      15 handler.go:304] Adding GroupVersion aws.upbound.io v1beta1 to ResourceManager
+I1203 08:45:35.651629      15 handler.go:304] Adding GroupVersion aws.m.upbound.io v1beta1 to ResourceManager
+I1203 08:45:36.206927      15 handler.go:304] Adding GroupVersion aws.m.upbound.io v1beta1 to ResourceManager
+I1203 08:45:36.722763      15 handler.go:304] Adding GroupVersion aws.m.upbound.io v1beta1 to ResourceManager
+I1203 08:45:37.313111      15 handler.go:304] Adding GroupVersion kms.aws.m.upbound.io v1beta1 to ResourceManager
+W1203 08:45:37.846290      15 logging.go:55] [core] [Channel #291 SubChannel #292]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+I1203 08:45:37.876684      15 controller.go:667] quota admission added evaluator for: providerconfigs.aws.m.upbound.io
+W1203 08:45:43.593490      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:45:43.594573      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+W1203 08:45:53.598168      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:45:53.599273      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+W1203 08:46:01.468820      15 logging.go:55] [core] [Channel #295 SubChannel #296]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: failed to write client preface: write tcp 127.0.0.1:33694->127.0.0.1:2379: use of closed network connection"
+I1203 08:46:01.470070      15 controller.go:667] quota admission added evaluator for: keys.kms.aws.m.upbound.io
+W1203 08:46:01.971756      15 logging.go:55] [core] [Channel #300 SubChannel #301]grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", BalancerAttributes: {"<%!p(pickfirstleaf.managedByPickfirstKeyType={})>": "<%!p(bool=true)>" }}. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: operation was canceled"
+I1203 08:46:03.070301      15 controller.go:667] quota admission added evaluator for: providerconfigusages.aws.m.upbound.io
+W1203 08:46:03.594444      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:46:03.595923      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+W1203 08:46:13.594255      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:46:13.595094      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+W1203 08:46:23.594686      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:46:23.595751      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+W1203 08:46:33.596763      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:46:33.598464      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+W1203 08:46:43.596734      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:46:43.598647      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+W1203 08:46:53.600513      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:46:53.602133      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+W1203 08:47:03.596577      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:47:03.597524      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+W1203 08:47:13.599402      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:47:13.600678      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+W1203 08:47:23.600484      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:47:23.602265      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+W1203 08:47:33.598540      15 lease.go:265] Resetting endpoints for master service "kubernetes" to [127.0.0.1]
+E1203 08:47:33.599796      15 controller.go:163] "Unhandled Error" err="unable to sync kubernetes service: Endpoints \"kubernetes\" is invalid: subsets[0].addresses[0].ip: Invalid value: \"127.0.0.1\": may not be in the loopback range (127.0.0.0/8, ::1/128)" logger="UnhandledError"
+I1203 08:47:33.667875      15 controller.go:136] "Cleaning up lease on exit" lease="kube-system/apiserver-mt77fvptjpwoozj3v2i6crdpxq"
+I1203 08:47:33.670911      15 controller.go:128] Shutting down kubernetes service endpoint reconciler
+I1203 08:47:33.672924      15 controller.go:157] Shutting down quota evaluator
+I1203 08:47:33.672946      15 controller.go:176] quota evaluator worker shutdown
+I1203 08:47:33.672965      15 controller.go:176] quota evaluator worker shutdown
+I1203 08:47:33.672970      15 controller.go:176] quota evaluator worker shutdown
+I1203 08:47:33.672973      15 controller.go:176] quota evaluator worker shutdown
+I1203 08:47:33.672976      15 controller.go:176] quota evaluator worker shutdown
+I1203 08:47:33.673083      15 default_servicecidr_controller.go:113] Shutting down kubernetes-service-cidr-controller
+I1203 08:47:33.673233      15 storage_flowcontrol.go:165] APF bootstrap ensurer is exiting
+I1203 08:47:33.673270      15 cluster_authentication_trust_controller.go:482] Shutting down cluster_authentication_trust_controller controller
+I1203 08:47:33.673325      15 crd_finalizer.go:285] Shutting down CRDFinalizer
+I1203 08:47:33.673341      15 controller.go:170] Shutting down OpenAPI controller
+I1203 08:47:33.673352      15 nonstructuralschema_controller.go:214] Shutting down NonStructuralSchemaConditionController
+I1203 08:47:33.673369      15 naming_controller.go:316] Shutting down NamingConditionController
+I1203 08:47:33.673378      15 controller.go:120] Shutting down OpenAPI V3 controller
+I1203 08:47:33.673390      15 autoregister_controller.go:168] Shutting down autoregister controller
+I1203 08:47:33.673403      15 apiapproval_controller.go:208] Shutting down KubernetesAPIApprovalPolicyConformantConditionController
+I1203 08:47:33.673414      15 customresource_discovery_controller.go:332] Shutting down DiscoveryController
+I1203 08:47:33.673429      15 crdregistration_controller.go:145] Shutting down crd-autoregister controller
+I1203 08:47:33.673444      15 controller.go:140] "Ending legacy_token_tracking_controller"
+I1203 08:47:33.673448      15 controller.go:141] "Shutting down legacy_token_tracking_controller"
+I1203 08:47:33.673459      15 apiservice_controller.go:134] Shutting down APIServiceRegistrationController
+I1203 08:47:33.673470      15 remote_available_controller.go:441] Shutting down RemoteAvailability controller
+I1203 08:47:33.673476      15 controller.go:86] Shutting down OpenAPI V3 AggregationController
+I1203 08:47:33.673483      15 gc_controller.go:98] "Shutting down apiserver lease garbage collector"
+I1203 08:47:33.673500      15 apf_controller.go:389] Shutting down API Priority and Fairness config worker
+I1203 08:47:33.673512      15 local_available_controller.go:172] Shutting down LocalAvailability controller
+I1203 08:47:33.673523      15 system_namespaces_controller.go:76] Shutting down system namespaces controller
+I1203 08:47:33.673834      15 dynamic_cafile_content.go:175] "Shutting down controller" name="client-ca-bundle::/tmp/ack-native-private-xcvsjnlq/pki/ca.crt"
+I1203 08:47:33.673839      15 controller.go:84] Shutting down OpenAPI AggregationController
+I1203 08:47:33.673858      15 object_count_tracker.go:141] "StorageObjectCountTracker pruner is exiting"
+I1203 08:47:33.673854      15 repairip.go:246] Shutting down ipallocator-repair-controller
+I1203 08:47:33.673881      15 dynamic_cafile_content.go:175] "Shutting down controller" name="client-ca-bundle::/tmp/ack-native-private-xcvsjnlq/pki/ca.crt"
+I1203 08:47:33.673914      15 dynamic_serving_content.go:149] "Shutting down controller" name="serving-cert::/tmp/ack-native-private-xcvsjnlq/pki/tls.crt::/tmp/ack-native-private-xcvsjnlq/pki/tls.key"
+I1203 08:47:33.673927      15 secure_serving.go:259] Stopped listening on 127.0.0.1:6443
+I1203 08:47:33.673949      15 tlsconfig.go:258] "Shutting down DynamicServingCertificateController"

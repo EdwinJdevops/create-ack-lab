@@ -1,0 +1,10 @@
+{
+  "library_file_id": "libfile_63a7ca09f66081919ac0e192a21223ce",
+  "current_version_number": 2,
+  "status": "succeeded",
+  "local_metadata_applied": true,
+  "archive_sha256": "90e895958cd6947507bc32c6742955468f6ae1e4359a524e0a7e594a3265d2d0",
+  "archive": "/workspace/scratch/0c44f1740611/native-work/runs/20261203-kms-create-committed-01.zip",
+  "saved_at": "2026-12-03T07:26:18.498486+00:00",
+  "run_status": "command completed"
+}

@@ -1,0 +1,30 @@
+{
+  "started": "2026-12-03T06:47:22.282676+00:00",
+  "command": [
+    "python3",
+    "setup.py",
+    "--tools",
+    "tools",
+    "--record",
+    "runs/20261203-setup/components"
+  ],
+  "cwd": "/workspace/scratch/0c44f1740611/native-work",
+  "timeout_seconds": 600.0,
+  "inputs": [
+    {
+      "original": "/workspace/scratch/0c44f1740611/recovered/create-ack-lab-checkpoint/run_recorded.py",
+      "snapshot": "harness/0-run_recorded.py",
+      "sha256": "700739e470cb03ed37397b83401fcc4cb0fde62212a8471b2c28acf74cbf745e"
+    },
+    {
+      "original": "/workspace/scratch/0c44f1740611/native-work/setup.py",
+      "snapshot": "harness/1-setup.py",
+      "sha256": "cdf1762e9435584f8d09f65c00412ade72d4c15589a3cdbbab615bcdab5046f8"
+    }
+  ],
+  "status": "command completed",
+  "exit_code": 0,
+  "command_started": "2026-12-03T06:47:29.965436+00:00",
+  "finished": "2026-12-03T06:48:57.274796+00:00",
+  "inputs_unchanged": true
+}

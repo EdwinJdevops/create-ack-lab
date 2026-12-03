@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-03T07:27:29.772857+00:00",
+  "command": [
+    "python3",
+    "verify_trace.py",
+    "runs/20261203-kms-create-committed-01/experiment",
+    "--baseline",
+    "runs/20261203-kms-baseline-01/experiment",
+    "--output",
+    "runs/20261203-trace-verification-01/result.json"
+  ],
+  "cwd": "/workspace/scratch/0c44f1740611/native-work",
+  "timeout_seconds": 60.0,
+  "inputs": [
+    {
+      "original": "/workspace/scratch/0c44f1740611/recovered/create-ack-lab-checkpoint/run_recorded.py",
+      "snapshot": "harness/0-run_recorded.py",
+      "sha256": "700739e470cb03ed37397b83401fcc4cb0fde62212a8471b2c28acf74cbf745e"
+    },
+    {
+      "original": "/workspace/scratch/0c44f1740611/native-work/verify_trace.py",
+      "snapshot": "harness/1-verify_trace.py",
+      "sha256": "cdedc9435344b12e17f6104cc6bfb29bfd831032c70c6b68d6cb551d495aa5a3"
+    }
+  ],
+  "status": "command completed",
+  "exit_code": 0,
+  "command_started": "2026-12-03T07:27:37.264577+00:00",
+  "finished": "2026-12-03T07:27:37.328178+00:00",
+  "inputs_unchanged": true
+}

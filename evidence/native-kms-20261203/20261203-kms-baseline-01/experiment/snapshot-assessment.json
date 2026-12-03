@@ -1,0 +1,17 @@
+{
+  "object_uid": "92469b5a-b790-4b8f-b302-fbf7236f4f1e",
+  "metadata_generation": 3,
+  "ready_condition_status": "True",
+  "ready_observed_generation": null,
+  "ready_generation_attestation": "unknown",
+  "ready_for_current_generation": false,
+  "bound_identity": "469cb0c9-db34-4287-bd8e-c31cf66ae29b",
+  "bound_identity_present_in_inventory": true,
+  "distinct_inventory_count": 1,
+  "inventory_identities_not_bound_to_this_object": [],
+  "original_identity_present": null,
+  "evidence_scope": "snapshot observations only",
+  "creation_intent_verified": false,
+  "fault_boundary_verified": false,
+  "causal_safety_verdict": "not established by a snapshot"
+}

@@ -1,0 +1,30 @@
+{
+  "apiVersion": "aws.m.upbound.io/v1beta1",
+  "kind": "ProviderConfig",
+  "metadata": {
+    "name": "fixture",
+    "namespace": "ack-lab"
+  },
+  "spec": {
+    "credentials": {
+      "source": "Secret",
+      "secretRef": {
+        "namespace": "ack-lab",
+        "name": "fixture",
+        "key": "creds"
+      }
+    },
+    "endpoint": {
+      "services": [
+        "kms"
+      ],
+      "url": {
+        "type": "Static",
+        "static": "http://127.0.0.1:8002"
+      }
+    },
+    "skip_credentials_validation": true,
+    "skip_metadata_api_check": true,
+    "skip_requesting_account_id": true
+  }
+}

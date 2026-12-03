@@ -2,6 +2,20 @@
 
 Crossplane recovery investigation for Edwin Jonathan Chibuike · 14 November 2026
 
+## Native execution checkpoint — 3 December 2026
+
+The actual published KMS provider was tested with a genuine Kubernetes API
+server and Moto. Two separately verified response-loss/restart executions
+created a second key while the original remained enabled and unbound. A
+separate pending-update acknowledgment control observed the incomplete-create
+safeguard with zero external creation before manual cleanup.
+
+See [NATIVE_REPORT.md](NATIVE_REPORT.md), the [native reproduction procedure](execution/native/README.md),
+and [raw evidence](evidence/native-kms-20261203). These are native controller
+experiments, not live AWS results or validation of the generated upstream patch.
+Implementation and execution for this checkpoint: ChatGPT/Codex. Original
+upstream issue and patch attribution remains with Ouisticram.
+
 ## Replay the reference experiment
 
 Linux with Python 3.10 or later. No external dependencies, cluster, cloud credentials, or services. The replay uses loopback HTTP, two SQLite stores, and disposable controller child processes.
@@ -45,4 +59,6 @@ The fixture implements one reference recovery strategy and one deliberately unsa
 4. Test the delayed visibility case and verify the provider-assigned-ID safeguard with an emulator that supports the chosen API. Treat a same-name preexisting object separately from a previously committed object. An apparent regression requires review of the emulator and independent rerun before attribution to the provider.
 5. Use the patch review to contribute new evidence. Lead any publication with a trace from the shipped provider and credit the original reporter, patch author, and related research. A fixture result alone does not justify an upstream bug claim.
 
-Actual Crossplane processes, a Kubernetes API server, and AWS did not run in this workspace. The executable evidence is from the local reference fixture. This workspace lacked a container engine and registry access, and the linked DigitalOcean account had no existing Droplets.
+The original November reference replay did not execute a real provider,
+Kubernetes API server or AWS endpoint. The December native cohort is reported
+separately above; it does not retroactively change the reference fixture's scope.

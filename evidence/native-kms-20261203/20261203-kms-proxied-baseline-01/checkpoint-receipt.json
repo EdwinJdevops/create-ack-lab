@@ -1,0 +1,10 @@
+{
+  "library_file_id": "libfile_0634ce8153bc819188995787ed12001f",
+  "current_version_number": 2,
+  "status": "succeeded",
+  "local_metadata_applied": true,
+  "archive_sha256": "b0f729c50c5cd1f138ab0e0da8df9cc22b079c703fac032e34629a46f8ffc6a5",
+  "archive": "/workspace/scratch/0c44f1740611/native-work/runs/20261203-kms-proxied-baseline-01.zip",
+  "saved_at": "2026-12-03T07:45:04.272956+00:00",
+  "run_status": "command completed"
+}

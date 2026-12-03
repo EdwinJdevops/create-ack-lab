@@ -1,0 +1,20 @@
+[
+  {
+    "AWSAccountId": "123456789012",
+    "KeyId": "02a219b5-baeb-4e43-a0a9-9ea29c2a5b04",
+    "Arn": "arn:aws:kms:us-east-1:123456789012:key/02a219b5-baeb-4e43-a0a9-9ea29c2a5b04",
+    "CreationDate": "2026-12-03T08:43:55.399114+01:00",
+    "Enabled": false,
+    "Description": "create-ack-lab assigned identity experiment",
+    "KeyUsage": "ENCRYPT_DECRYPT",
+    "KeyState": "PendingDeletion",
+    "DeletionDate": "2026-12-10T08:44:12.192901+01:00",
+    "Origin": "AWS_KMS",
+    "KeyManager": "CUSTOMER",
+    "CustomerMasterKeySpec": "SYMMETRIC_DEFAULT",
+    "KeySpec": "SYMMETRIC_DEFAULT",
+    "EncryptionAlgorithms": [
+      "SYMMETRIC_DEFAULT"
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "assets": [
+    {
+      "name": "crane",
+      "url": "https://github.com/google/go-containerregistry/releases/download/v0.22.1/go-containerregistry_Linux_x86_64.tar.gz",
+      "sha256": "0ab7a1d6932a213aed964ce97666c3077fe691c8606413674a8b3e0b9ec4cda0"
+    },
+    {
+      "name": "envtest",
+      "url": "https://github.com/kubernetes-sigs/controller-tools/releases/download/envtest-v1.35.0/envtest-v1.35.0-linux-amd64.tar.gz",
+      "sha256": "5716719def14a3fec3ed285e5e8c4280e6268854039b5073a96e8c0adafb1c02"
+    },
+    {
+      "name": "go",
+      "url": "https://dl.google.com/go/go1.27.1.linux-amd64.tar.gz",
+      "sha256": "63d339f0da5ab53635a56f2490a7984dfe12dfcff22ad749f63edaf590168445"
+    }
+  ],
+  "image": "xpkg.upbound.io/upbound/provider-aws-kms@sha256:082d9ef25b61f68b6cc7f3b5e15df86a28dcad1ebabd522e473065d9e9fd74a9",
+  "provider_sha256": "8b01195f2c3df6d132fb727941f409766aac16841682bf623459feab2bc9b940",
+  "versions": {
+    "apiserver": "Kubernetes v1.35.0",
+    "etcd": "etcd Version: 3.6.6\nGit SHA: d2809cf\nGo Version: go1.24.10\nGo OS/Arch: linux/amd64",
+    "moto": "5.2.6"
+  },
+  "scope": "component identity and setup only; no provider experiment"
+}

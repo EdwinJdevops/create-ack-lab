@@ -1,0 +1,41 @@
+{
+  "started": "2026-12-03T07:45:21.750276+00:00",
+  "command": [
+    "tools/moto-venv/bin/python",
+    "kms_experiment.py",
+    "--tools",
+    "tools",
+    "--source",
+    "../provider-source",
+    "--output",
+    "runs/20261203-kms-pending-ack-lost-01/experiment",
+    "--assessor",
+    "../recovered/create-ack-lab-checkpoint/assess_snapshot.py",
+    "--scenario",
+    "pending-ack-lost"
+  ],
+  "cwd": "/workspace/scratch/0c44f1740611/native-work",
+  "timeout_seconds": 660.0,
+  "inputs": [
+    {
+      "original": "/workspace/scratch/0c44f1740611/recovered/create-ack-lab-checkpoint/run_recorded.py",
+      "snapshot": "harness/0-run_recorded.py",
+      "sha256": "700739e470cb03ed37397b83401fcc4cb0fde62212a8471b2c28acf74cbf745e"
+    },
+    {
+      "original": "/workspace/scratch/0c44f1740611/native-work/kms_experiment.py",
+      "snapshot": "harness/1-kms_experiment.py",
+      "sha256": "ab4358883ec814cef692397e77002dfe4acc53f37be98558a04b9ff928adcebf"
+    },
+    {
+      "original": "/workspace/scratch/0c44f1740611/recovered/create-ack-lab-checkpoint/assess_snapshot.py",
+      "snapshot": "harness/2-assess_snapshot.py",
+      "sha256": "57076c2d00d1b77cf685b51278e138a5d237952465de17337584f1bde6e0b844"
+    }
+  ],
+  "status": "command completed",
+  "exit_code": 0,
+  "command_started": "2026-12-03T07:45:30.036716+00:00",
+  "finished": "2026-12-03T07:47:49.247742+00:00",
+  "inputs_unchanged": true
+}

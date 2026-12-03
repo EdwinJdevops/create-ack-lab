@@ -1,0 +1,19 @@
+{
+  "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+  "kind": "Key",
+  "metadata": {
+    "name": "ack-native",
+    "namespace": "ack-lab"
+  },
+  "spec": {
+    "providerConfigRef": {
+      "name": "fixture",
+      "kind": "ProviderConfig"
+    },
+    "forProvider": {
+      "region": "us-east-1",
+      "description": "create-ack-lab assigned identity experiment",
+      "deletionWindowInDays": 7
+    }
+  }
+}

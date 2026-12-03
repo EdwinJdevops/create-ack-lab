@@ -1,0 +1,10 @@
+{
+  "library_file_id": "libfile_7a682022257481918f1452e7ccb33bb0",
+  "current_version_number": 1,
+  "status": "succeeded",
+  "local_metadata_applied": true,
+  "archive_sha256": "091ba72080b5c363f707acea598bec7f590b1a1ce6a37ffc90f3b491be0aad8c",
+  "archive": "/workspace/scratch/0c44f1740611/native-work/runs/20261203-trace-verification-02.zip",
+  "saved_at": "2026-12-03T07:43:25.748387+00:00",
+  "run_status": "command completed"
+}

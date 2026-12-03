@@ -1,0 +1,100 @@
+packagefile strings=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b065/_pkg_.a
+EOF
+/workspace/scratch/0c44f1740611/native-work/tools/go/go/pkg/tool/linux_amd64/compile -o $WORK/b2614/_pkg_.a -trimpath "$WORK/b2614=>" -p github.com/hashicorp/terraform-plugin-framework-validators/objectvalidator -lang=go1.24 -complete -buildid laN7nsqP7tzJhwYxiqLJ/laN7nsqP7tzJhwYxiqLJ -goversion go1.27.1 -c=2 -nolocalimports -importcfg $WORK/b2614/importcfg -pack /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/hashicorp/terraform-plugin-framework-validators@v0.19.0/objectvalidator/all.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/hashicorp/terraform-plugin-framework-validators@v0.19.0/objectvalidator/also_requires.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/hashicorp/terraform-plugin-framework-validators@v0.19.0/objectvalidator/any.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/hashicorp/terraform-plugin-framework-validators@v0.19.0/objectvalidator/any_with_all_warnings.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/hashicorp/terraform-plugin-framework-validators@v0.19.0/objectvalidator/at_least_one_of.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/hashicorp/terraform-plugin-framework-validators@v0.19.0/objectvalidator/conflicts_with.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/hashicorp/terraform-plugin-framework-validators@v0.19.0/objectvalidator/doc.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/hashicorp/terraform-plugin-framework-validators@v0.19.0/objectvalidator/exactly_one_of.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/hashicorp/terraform-plugin-framework-validators@v0.19.0/objectvalidator/is_required.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/hashicorp/terraform-plugin-framework-validators@v0.19.0/objectvalidator/prefer_write_only_attribute.go
+go tool buildid -w $WORK/b2614/_pkg_.a # internal
+cp $WORK/b2614/_pkg_.a /workspace/scratch/0c44f1740611/native-work/tools/gocache/89/89cda69d1565095b383a05dc8eec07548b1415dd359b475a3eb10b1c8a69c660-d # internal
+mkdir -p $WORK/b2613/
+cat >/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2613/importcfg << 'EOF' # internal
+# import config
+packagefile context=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b002/_pkg_.a
+packagefile errors=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b003/_pkg_.a
+packagefile fmt=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b046/_pkg_.a
+packagefile github.com/YakDriver/regexache=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2355/_pkg_.a
+packagefile github.com/YakDriver/smarterr=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1222/_pkg_.a
+packagefile github.com/aws/aws-sdk-go-v2/aws=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1225/_pkg_.a
+packagefile github.com/aws/aws-sdk-go-v2/service/bedrockagent=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1403/_pkg_.a
+packagefile github.com/aws/aws-sdk-go-v2/service/bedrockagent/document=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1404/_pkg_.a
+packagefile github.com/aws/aws-sdk-go-v2/service/bedrockagent/types=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1407/_pkg_.a
+packagefile github.com/aws/smithy-go/endpoints=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1275/_pkg_.a
+packagefile github.com/hashicorp/aws-sdk-go-base/v2/tfawserr=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2357/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2377/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework-timeouts/resource/timeouts=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2420/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2366/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework-validators/int32validator=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2565/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework-validators/int64validator=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2566/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework-validators/listvalidator=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2416/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework-validators/objectvalidator=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2614/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework-validators/setvalidator=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2559/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2368/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/datasource=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1089/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/datasource/schema=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1090/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/diag=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1071/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/path=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1072/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/resource=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1097/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/resource/schema=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1099/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2594/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2570/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/resource/schema/int32planmodifier=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2567/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2587/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2421/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1082/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2560/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2378/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2422/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/schema/validator=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1087/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-framework/types=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1076/_pkg_.a
+packagefile github.com/hashicorp/terraform-plugin-log/tflog=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1052/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/conns=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b1224/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/create=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2406/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/enum=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2367/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/errs=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2356/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/errs/fwdiag=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2375/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/flex=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2438/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/framework=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2417/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/framework/flex=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2364/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/framework/types=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2376/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/framework/validators=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2548/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/framework/validators/objectvalidator=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2549/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/framework/validators/stringvalidator=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2561/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/json=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2382/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/logging=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2403/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/retry=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2426/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/slices=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2359/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/smithy=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2381/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/sweep=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2540/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/sweep/awsv2=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2545/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/sweep/framework=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2552/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/tags=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2404/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/tfresource=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2544/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/types=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2354/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/types/option=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2385/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/internal/vcr=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2407/_pkg_.a
+packagefile github.com/hashicorp/terraform-provider-aws/names=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2360/_pkg_.a
+packagefile net=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b080/_pkg_.a
+packagefile strings=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b065/_pkg_.a
+packagefile time=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b040/_pkg_.a
+packagefile unique=/workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b087/_pkg_.a
+EOF
+/workspace/scratch/0c44f1740611/native-work/tools/go/go/pkg/tool/linux_amd64/compile -o $WORK/b2613/_pkg_.a -trimpath "$WORK/b2613=>" -p github.com/hashicorp/terraform-provider-aws/internal/service/bedrockagent -lang=go1.26 -complete -buildid ZjYYIukX8fuHA1hUgxAz/ZjYYIukX8fuHA1hUgxAz -goversion go1.27.1 -c=2 -nolocalimports -importcfg $WORK/b2613/importcfg -pack /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/agent.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/agent_action_group.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/agent_alias.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/agent_collaborator.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/agent_knowledge_base_association.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/agent_versions_data_source.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/consts.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/data_source.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/errors.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/flow.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/generate.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/knowledge_base.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/prompt.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/service_endpoint_resolver_gen.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/service_package_gen.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/sweep.go /workspace/scratch/0c44f1740611/native-work/tools/gomod/github.com/upbound/terraform-provider-aws@v0.0.0-20261008111617-1f5ae7c90e44/internal/service/bedrockagent/tags_gen.go
+# github.com/hashicorp/terraform-provider-aws/internal/service/bedrock
+compile: writing output: write $WORK/b2611/_pkg_.a: no space left on device
+mkdir -p $WORK/b2617/
+github.com/hashicorp/terraform-provider-aws/internal/framework/planmodifiers: mkdir /workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2617/: no space left on device
+mkdir -p $WORK/b2618/
+github.com/hashicorp/terraform-provider-aws/internal/framework/planmodifiers/internal: mkdir /workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2618/: no space left on device
+mkdir -p $WORK/b2619/
+github.com/hashicorp/terraform-provider-aws/internal/framework/planmodifiers/setplanmodifier: mkdir /workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2619/: no space left on device
+mkdir -p $WORK/b2620/
+github.com/hashicorp/terraform-provider-aws/internal/service/billing: mkdir /workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2620/: no space left on device
+mkdir -p $WORK/b2621/
+github.com/hashicorp/terraform-provider-aws/internal/service/budgets: mkdir /workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2621/: no space left on device
+mkdir -p $WORK/b2622/
+github.com/hashicorp/terraform-provider-aws/internal/service/ce: mkdir /workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2622/: no space left on device
+mkdir -p $WORK/b2623/
+github.com/hashicorp/terraform-provider-aws/internal/service/chatbot: mkdir /workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2623/: no space left on device
+mkdir -p $WORK/b2624/
+github.com/hashicorp/terraform-provider-aws/internal/service/chime: mkdir /workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2624/: no space left on device
+mkdir -p $WORK/b2625/
+github.com/hashicorp/terraform-provider-aws/internal/service/chimesdkmediapipelines: mkdir /workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2625/: no space left on device
+mkdir -p $WORK/b2626/
+github.com/hashicorp/terraform-provider-aws/internal/service/chimesdkvoice: mkdir /workspace/scratch/0c44f1740611/native-work/tools/gotmp/go-build3415635265/b2626/: no space left on devi

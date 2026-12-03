@@ -1,0 +1,11 @@
+2026-12-03T08:46:27+01:00	DEBUG	provider-aws	Starting	{"sync-interval": "1m0s", "poll-interval": "1s", "poll-jitter": "50ms", "max-reconcile-rate": 100}
+2026-12-03T08:46:27+01:00	INFO	provider-aws	Beta feature enabled	{"flag": "EnableBetaManagementPolicies"}
+2026-12-03T08:46:28+01:00	DEBUG	provider-aws	gvk is ready	{"gvk": "aws.upbound.io/v1beta1, Kind=ProviderConfig"}
+2026-12-03T08:46:28+01:00	DEBUG	provider-aws	gvk is ready	{"gvk": "aws.m.upbound.io/v1beta1, Kind=ProviderConfigUsage"}
+2026-12-03T08:46:28+01:00	DEBUG	provider-aws	gvk is ready	{"gvk": "aws.upbound.io/v1beta1, Kind=ProviderConfigUsage"}
+2026-12-03T08:46:28+01:00	DEBUG	provider-aws	gvk is ready	{"gvk": "aws.m.upbound.io/v1beta1, Kind=ClusterProviderConfig"}
+2026-12-03T08:46:28+01:00	DEBUG	provider-aws	gvk is ready	{"gvk": "kms.aws.m.upbound.io/v1beta1, Kind=Key"}
+2026-12-03T08:46:28+01:00	DEBUG	provider-aws	gvk is ready	{"gvk": "aws.m.upbound.io/v1beta1, Kind=ProviderConfig"}
+2026-12-03T08:46:28+01:00	DEBUG	provider-aws	Calling the inner handler for Create event.	{"gvk": "kms.aws.m.upbound.io/v1beta1, Kind=Key", "name": "ack-native", "namespace": "ack-lab", "queueLength": 0}
+2026-12-03T08:46:28+01:00	DEBUG	provider-aws	Reconciling	{"controller": "managed/kms.aws.m.upbound.io/v1beta1, kind=key", "request": {"name":"ack-native","namespace":"ack-lab"}}
+2026-12-03T08:46:28+01:00	DEBUG	provider-aws	cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed	{"controller": "managed/kms.aws.m.upbound.io/v1beta1, kind=key", "request": {"name":"ack-native","namespace":"ack-lab"}, "uid": "7c1df417-b018-4069-90e6-07190d7cbae9", "version": "234", "external-name": ""}
