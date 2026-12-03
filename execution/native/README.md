@@ -53,6 +53,11 @@ make them durable. Copy them to your own persistent storage. Authenticated
 Work checkpointing is optional via --uploader and requires the current trusted
 upload helper. Do not put credentials or private API certificates in Git.
 
+Checkpoint archives are staged beside the destination, verified, then atomically
+replaced. A failed staging write preserves the preceding valid archive. Allow
+disk space for both archives during replacement. This is not a guarantee against
+host loss or a substitute for copying local-only archives to durable storage.
+
 Run checker and cleanup controls:
 
 ```sh

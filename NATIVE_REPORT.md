@@ -113,6 +113,12 @@ A concurrent local-only repetition was also interrupted by the exhausted filesys
 
 The integrated recorder also supports local-only execution without ChatGPT services. Local archives must be copied to durable storage by their operator. The authenticated checkpoint mode used for accepted evidence remains available. The initial local-only checker execution passed; the storage-interrupted provider repetition is not represented as a successful portability experiment.
 
+A subsequent recorder review found another storage failure path: opening the destination archive for replacement could truncate a previous valid checkpoint before the new one was validated. The recorder now streams into a sibling staging archive, validates it and replaces the destination atomically. A synthetic ENOSPC control injects failure after a partial staging write and verifies that the preceding archive remains byte-identical and readable. This unit control is not an additional provider experiment. Replacement requires temporary space for both archives.
+
+The December 3 read-only EC2 capacity check succeeded in all 17 enabled regions. The standard on-demand vCPU quota was 1 in us-east-1, us-east-2 and us-west-2 and 0 in the other enabled regions. This blocks the previously selected 2-vCPU t3.large through that quota; it does not establish that every AWS execution alternative is unavailable. The returned quota values and API success records are preserved under evidence/build-capacity-20261203. No execution host was provisioned by this check.
+
+The existing us-east-1 request for 6 vCPUs still returned CASE_OPENED. DescribeInstanceTypes returned m3.medium with 1 vCPU, 3840 MiB and non-burstable performance; its offering was listed in four us-east-1 availability zones. The pricing API returned USD 0.067 per Linux shared on-demand instance-hour. This is a candidate compute rate, excluding storage, IP, transfer and other charges; neither offering metadata nor pricing proves current launch capacity, AMI compatibility or successful compilation. No fallback host has been launched. The next capacity gate is to verify those requirements, a bounded total estimate and cleanup before provisioning.
+
 Implementation, execution and integration author: ChatGPT/Codex. Original November reference records and attribution are retained. Upstream PR #2265 is not merged or validated by this lab integration.
 
 ## Reproduction outline

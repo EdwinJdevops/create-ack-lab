@@ -1,0 +1,66 @@
+{
+  "recorded_date": "2026-12-03",
+  "scope": "Read-only execution candidate investigation; no provisioning",
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "request_history": [
+      {
+        "DesiredValue": 6,
+        "Status": "CASE_OPENED",
+        "Created": "2026-11-26T10:10:57.292000+00:00",
+        "LastUpdated": "2026-11-26T10:14:07.358000+00:00",
+        "QuotaCode": "L-1216C47A"
+      }
+    ],
+    "candidate_types": [
+      {
+        "type": "t2.medium",
+        "vcpus": 2,
+        "memory_mib": 4096,
+        "architectures": [
+          "i386",
+          "x86_64"
+        ],
+        "burstable": true
+      },
+      {
+        "type": "m3.medium",
+        "vcpus": 1,
+        "memory_mib": 3840,
+        "architectures": [
+          "x86_64"
+        ],
+        "burstable": false
+      },
+      {
+        "type": "t2.small",
+        "vcpus": 1,
+        "memory_mib": 2048,
+        "architectures": [
+          "i386",
+          "x86_64"
+        ],
+        "burstable": true
+      }
+    ]
+  },
+  "api_calls": [
+    {
+      "service": "service-quotas",
+      "operation": "ListRequestedServiceQuotaChangeHistoryByQuota",
+      "status": "success",
+      "n_items": {
+        "RequestedQuotas": 1
+      }
+    },
+    {
+      "service": "ec2",
+      "operation": "DescribeInstanceTypes",
+      "status": "success",
+      "n_items": {
+        "InstanceTypes": 3
+      }
+    }
+  ]
+}

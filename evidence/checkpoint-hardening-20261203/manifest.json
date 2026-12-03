@@ -1,0 +1,72 @@
+{
+  "scope": "Harness regression controls and unchanged reference reproduction; no new native provider experiment",
+  "commands": [
+    {
+      "name": "native-controls",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "execution/native",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started": "2026-12-03T08:39:49.303110+00:00",
+      "finished": "2026-12-03T08:39:49.514564+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "reference-tests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "started": "2026-12-03T08:39:49.514593+00:00",
+      "finished": "2026-12-03T08:39:51.320185+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "reference-replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "replay.py",
+        "--output",
+        "/workspace/scratch/0c44f1740611/create-ack-lab/evidence/checkpoint-hardening-20261203/reference-replay.json"
+      ],
+      "started": "2026-12-03T08:39:51.320223+00:00",
+      "finished": "2026-12-03T08:39:52.950501+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "reference-compare",
+      "argv": [
+        "cmp",
+        "evidence.json",
+        "/workspace/scratch/0c44f1740611/create-ack-lab/evidence/checkpoint-hardening-20261203/reference-replay.json"
+      ],
+      "started": "2026-12-03T08:39:52.950522+00:00",
+      "finished": "2026-12-03T08:39:52.952722+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started": "2026-12-03T08:39:52.952730+00:00",
+      "finished": "2026-12-03T08:39:52.956053+00:00",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "execution/native/run_recorded.py": "4beb625fdbe727be0b7a677a9e13c8a5bb2eb92bb38df9e47f156fe654907f80",
+    "execution/native/test_run_recorded.py": "c2d085f141e47e650d2970a4a4d0e17034ca6cddd2ebb136941d42c2b114ea15"
+  }
+}

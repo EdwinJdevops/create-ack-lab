@@ -1,0 +1,190 @@
+{
+  "recorded_date": "2026-12-03",
+  "scope": "Read-only account capacity check; no provisioning",
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "quotas": [
+      {
+        "region": "ap-south-1",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "eu-north-1",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "eu-west-3",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "eu-west-2",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "eu-west-1",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "ap-northeast-3",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "ap-northeast-2",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "ap-northeast-1",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "ca-central-1",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "sa-east-1",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "ap-southeast-1",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "ap-southeast-2",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "eu-central-1",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "us-east-1",
+        "value": 1,
+        "unit": "None"
+      },
+      {
+        "region": "us-east-2",
+        "value": 1,
+        "unit": "None"
+      },
+      {
+        "region": "us-west-1",
+        "value": 0,
+        "unit": "None"
+      },
+      {
+        "region": "us-west-2",
+        "value": 1,
+        "unit": "None"
+      }
+    ]
+  },
+  "api_calls": [
+    {
+      "service": "ec2",
+      "operation": "DescribeRegions",
+      "status": "success",
+      "n_items": {
+        "Regions": 17
+      }
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    }
+  ]
+}

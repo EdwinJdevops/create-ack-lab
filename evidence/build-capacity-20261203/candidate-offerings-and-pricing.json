@@ -1,0 +1,141 @@
+{
+  "recorded_date": "2026-12-03",
+  "scope": "Read-only execution candidate investigation; no provisioning",
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "offerings": [
+      {
+        "InstanceType": "m3.medium",
+        "LocationType": "availability-zone",
+        "Location": "us-east-1b"
+      },
+      {
+        "InstanceType": "t2.small",
+        "LocationType": "availability-zone",
+        "Location": "us-east-1b"
+      },
+      {
+        "InstanceType": "m3.medium",
+        "LocationType": "availability-zone",
+        "Location": "us-east-1e"
+      },
+      {
+        "InstanceType": "t2.small",
+        "LocationType": "availability-zone",
+        "Location": "us-east-1e"
+      },
+      {
+        "InstanceType": "t2.small",
+        "LocationType": "availability-zone",
+        "Location": "us-east-1f"
+      },
+      {
+        "InstanceType": "t2.small",
+        "LocationType": "availability-zone",
+        "Location": "us-east-1d"
+      },
+      {
+        "InstanceType": "m3.medium",
+        "LocationType": "availability-zone",
+        "Location": "us-east-1c"
+      },
+      {
+        "InstanceType": "m3.medium",
+        "LocationType": "availability-zone",
+        "Location": "us-east-1d"
+      },
+      {
+        "InstanceType": "t2.small",
+        "LocationType": "availability-zone",
+        "Location": "us-east-1c"
+      },
+      {
+        "InstanceType": "t2.small",
+        "LocationType": "availability-zone",
+        "Location": "us-east-1a"
+      }
+    ],
+    "pricing": [
+      {
+        "attributes": {
+          "enhancedNetworkingSupported": "No",
+          "intelTurboAvailable": "Yes",
+          "memory": "3.75 GiB",
+          "vcpu": "1",
+          "classicnetworkingsupport": "true",
+          "capacitystatus": "Used",
+          "locationType": "AWS Region",
+          "storage": "1 x 4 SSD",
+          "instanceFamily": "General purpose",
+          "operatingSystem": "Linux",
+          "intelAvx2Available": "No",
+          "instanceFamilyCategory": "General Purpose",
+          "regionCode": "us-east-1",
+          "physicalProcessor": "Intel Xeon E5-2670 v2 (Ivy Bridge/Sandy Bridge)",
+          "clockSpeed": "2.5 GHz",
+          "ecu": "3",
+          "networkPerformance": "Moderate",
+          "servicename": "Amazon Elastic Compute Cloud",
+          "gpuMemory": "NA",
+          "dedicatedEbsThroughputDescription": "1 Mbps",
+          "vpcnetworkingsupport": "true",
+          "instanceType": "m3.medium",
+          "tenancy": "Shared",
+          "usagetype": "BoxUsage:m3.medium",
+          "normalizationSizeFactor": "2",
+          "intelAvxAvailable": "Yes",
+          "processorFeatures": "Intel AVX; Intel Turbo",
+          "servicecode": "AmazonEC2",
+          "licenseModel": "No License required",
+          "currentGeneration": "No",
+          "preInstalledSw": "NA",
+          "location": "US East (N. Virginia)",
+          "processorArchitecture": "64-bit",
+          "marketoption": "OnDemand",
+          "operation": "RunInstances",
+          "availabilityzone": "NA"
+        },
+        "ondemand": {
+          "ASDZTDFMC5425T7P.JRTCKXETXF": {
+            "priceDimensions": {
+              "ASDZTDFMC5425T7P.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Hrs",
+                "endRange": "Inf",
+                "description": "$0.067 per On Demand Linux m3.medium Instance Hour",
+                "appliesTo": [],
+                "rateCode": "ASDZTDFMC5425T7P.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0670000000"
+                }
+              }
+            },
+            "sku": "ASDZTDFMC5425T7P",
+            "effectiveDate": "2026-11-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      }
+    ]
+  },
+  "api_calls": [
+    {
+      "service": "ec2",
+      "operation": "DescribeInstanceTypeOfferings",
+      "status": "success",
+      "n_items": {
+        "InstanceTypeOfferings": 10
+      }
+    },
+    {
+      "service": "pricing",
+      "operation": "GetProducts",
+      "status": "success",
+      "n_items": {
+        "PriceList": 1
+      }
+    }
+  ]
+}

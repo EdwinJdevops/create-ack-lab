@@ -1,0 +1,11 @@
+normal                                 converged
+pending-write-ack-lost-stall           blocked-before-external-create
+pending-write-ack-lost-recover         converged
+create-never-forwarded-stall           blocked-before-external-create
+create-never-forwarded-recover         converged
+create-committed-stall                 blocked-with-external-resource
+create-committed-adopt                 converged
+create-committed-hidden-read           converged
+same-name-foreign-resource             blocked-with-foreign-resource
+opaque-id-safeguard                    blocked-with-external-resource
+opaque-id-blind-retry                  extra-resource

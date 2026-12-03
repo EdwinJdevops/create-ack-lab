@@ -1,5 +1,6 @@
 """Synthetic unit controls for recorder failure paths, not real upload outages."""
 import contextlib
+import errno
 import io
 import json
 from pathlib import Path
@@ -8,11 +9,39 @@ import sys
 import tempfile
 import unittest
 from unittest import mock
+import zipfile
 
 import run_recorded
 
 
 class RecorderGateTests(unittest.TestCase):
+    def test_failed_archive_write_preserves_previous_checkpoint(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            out = root/'run'
+            out.mkdir()
+            payload = out/'stdout.log'
+            payload.write_text('previous checkpoint\n')
+            archive = root/'run.zip'
+            run_recorded.archive_snapshot(out, archive)
+            previous = archive.read_bytes()
+            payload.write_text('new output\n')
+            original = zipfile.ZipFile.writestr
+
+            def fail_after_partial_write(z, name, data, *args, **kwargs):
+                original(z, name, data, *args, **kwargs)
+                raise OSError(errno.ENOSPC, 'synthetic disk exhaustion')
+
+            with mock.patch.object(zipfile.ZipFile, 'writestr', fail_after_partial_write):
+                with self.assertRaises(OSError) as failure:
+                    run_recorded.archive_snapshot(out, archive)
+            self.assertEqual(failure.exception.errno, errno.ENOSPC)
+            self.assertEqual(archive.read_bytes(), previous)
+            self.assertFalse(root.joinpath('run.zip.pending').exists())
+            with zipfile.ZipFile(archive) as z:
+                self.assertIsNone(z.testzip())
+                self.assertEqual(z.read('stdout.log'), b'previous checkpoint\n')
+
     def arguments(self, root):
         return ['run_recorded.py', '--output', str(root/'run'), '--cwd', str(root),
                 '--uploader', str(Path(__file__)), '--timeout', '30',
