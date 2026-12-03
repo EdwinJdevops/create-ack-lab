@@ -1,0 +1,29 @@
+{
+  "revision": "735590c0d4c328ab3502127c07a5e7c229769733",
+  "argv": [
+    "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+    "build",
+    "-x",
+    "-o",
+    "/workspace/scratch/0c44f1740611/native-work/tools/provider-base-dynamodb",
+    "./cmd/provider/dynamodb"
+  ],
+  "cwd": "/workspace/scratch/0c44f1740611/provider-source",
+  "settings": {
+    "GOTOOLCHAIN": "local",
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "2GiB",
+    "GOGC": "50",
+    "GOPROXY": "https://proxy.golang.org",
+    "GOSUMDB": "sum.golang.org",
+    "GOFLAGS": "-mod=readonly -p=2",
+    "GOMODCACHE": "/workspace/scratch/0c44f1740611/native-work/tools/gomod",
+    "GOCACHE": "/workspace/scratch/0c44f1740611/native-work/tools/gocache",
+    "GOTMPDIR": "/workspace/scratch/0c44f1740611/native-work/tools/gotmp"
+  },
+  "start": "2026-12-03T07:40:06.313415+00:00",
+  "go_mod_sha256": "19894691db58cf51d54219bc2281ff2142a16f7306eac6f16dc036fe1d1ff980",
+  "go_sum_sha256": "00cb8540266306fae47ba2bdf4e3671cc037ede5343fe24a25ccf111e4ca7769",
+  "exit_code": 1,
+  "end": "2026-12-03T07:51:53.356505+00:00"
+}

@@ -1,0 +1,69 @@
+{
+  "commands": [
+    {
+      "name": "reference-tests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "started": "2026-12-03T08:04:32.123379+00:00",
+      "finished": "2026-12-03T08:04:34.111445+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "reference-replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "replay.py",
+        "--output",
+        "/workspace/scratch/0c44f1740611/create-ack-lab/evidence/native-kms-20261203/integration-checks/reference-replay.json"
+      ],
+      "started": "2026-12-03T08:04:34.111471+00:00",
+      "finished": "2026-12-03T08:04:35.730300+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "reference-compare",
+      "argv": [
+        "cmp",
+        "evidence.json",
+        "/workspace/scratch/0c44f1740611/create-ack-lab/evidence/native-kms-20261203/integration-checks/reference-replay.json"
+      ],
+      "started": "2026-12-03T08:04:35.730321+00:00",
+      "finished": "2026-12-03T08:04:35.732641+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "native-controls",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "execution/native",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started": "2026-12-03T08:04:35.732655+00:00",
+      "finished": "2026-12-03T08:04:35.876858+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started": "2026-12-03T08:04:35.876881+00:00",
+      "finished": "2026-12-03T08:04:35.880282+00:00",
+      "exit_code": 0
+    }
+  ],
+  "passed": true,
+  "historical_evidence_sha256": "be193e7dc2bce1f26693be6dc2cb3c95b292af6ae46c34abb2c71399d3f57cd6"
+}

@@ -1,0 +1,249 @@
+{
+  "kind": "EventList",
+  "apiVersion": "v1",
+  "metadata": {
+    "resourceVersion": "269"
+  },
+  "items": [
+    {
+      "metadata": {
+        "name": "ack-native.18edad98652f322d",
+        "namespace": "ack-lab",
+        "uid": "78fd3bd5-70d9-4e32-8d57-99579875871b",
+        "resourceVersion": "236",
+        "creationTimestamp": "2026-12-03T07:24:56Z",
+        "annotations": {
+          "external-name": ""
+        },
+        "managedFields": [
+          {
+            "manager": "provider-kms",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-03T07:24:56Z",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:count": {},
+              "f:firstTimestamp": {},
+              "f:involvedObject": {},
+              "f:lastTimestamp": {},
+              "f:message": {},
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:external-name": {}
+                }
+              },
+              "f:reason": {},
+              "f:reportingComponent": {},
+              "f:source": {
+                "f:component": {}
+              },
+              "f:type": {}
+            }
+          }
+        ]
+      },
+      "involvedObject": {
+        "kind": "Key",
+        "namespace": "ack-lab",
+        "name": "ack-native",
+        "uid": "529c9cba-2e1d-4b4c-a61d-0046fb6fd626",
+        "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+        "resourceVersion": "234"
+      },
+      "reason": "CreatedExternalResource",
+      "message": "Successfully requested creation of external resource",
+      "source": {
+        "component": "managed/kms.aws.m.upbound.io/v1beta1, kind=key"
+      },
+      "firstTimestamp": "2026-12-03T07:24:56Z",
+      "lastTimestamp": "2026-12-03T07:24:56Z",
+      "count": 1,
+      "type": "Normal",
+      "eventTime": null,
+      "reportingComponent": "managed/kms.aws.m.upbound.io/v1beta1, kind=key",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "ack-native.18edad9d6e9923b8",
+        "namespace": "ack-lab",
+        "uid": "ca436583-8aae-404b-a8e2-0092ab0c6a7e",
+        "resourceVersion": "265",
+        "creationTimestamp": "2026-12-03T07:25:18Z",
+        "annotations": {
+          "external-name": ""
+        },
+        "managedFields": [
+          {
+            "manager": "provider-kms",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-03T07:25:55Z",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:count": {},
+              "f:firstTimestamp": {},
+              "f:involvedObject": {},
+              "f:lastTimestamp": {},
+              "f:message": {},
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:external-name": {}
+                }
+              },
+              "f:reason": {},
+              "f:reportingComponent": {},
+              "f:source": {
+                "f:component": {}
+              },
+              "f:type": {}
+            }
+          }
+        ]
+      },
+      "involvedObject": {
+        "kind": "Key",
+        "namespace": "ack-lab",
+        "name": "ack-native",
+        "uid": "529c9cba-2e1d-4b4c-a61d-0046fb6fd626",
+        "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+        "resourceVersion": "235"
+      },
+      "reason": "PendingExternalResource",
+      "message": "Waiting for external resource existence to be confirmed",
+      "source": {
+        "component": "managed/kms.aws.m.upbound.io/v1beta1, kind=key"
+      },
+      "firstTimestamp": "2026-12-03T07:25:18Z",
+      "lastTimestamp": "2026-12-03T07:25:55Z",
+      "count": 7,
+      "type": "Normal",
+      "eventTime": null,
+      "reportingComponent": "managed/kms.aws.m.upbound.io/v1beta1, kind=key",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "ack-native.18edada0eef14b81",
+        "namespace": "ack-lab",
+        "uid": "043ac585-082a-4633-8119-04e8a470c92b",
+        "resourceVersion": "251",
+        "creationTimestamp": "2026-12-03T07:25:33Z",
+        "annotations": {
+          "external-name": ""
+        },
+        "managedFields": [
+          {
+            "manager": "provider-kms",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-03T07:25:33Z",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:count": {},
+              "f:firstTimestamp": {},
+              "f:involvedObject": {},
+              "f:lastTimestamp": {},
+              "f:message": {},
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:external-name": {}
+                }
+              },
+              "f:reason": {},
+              "f:reportingComponent": {},
+              "f:source": {
+                "f:component": {}
+              },
+              "f:type": {}
+            }
+          }
+        ]
+      },
+      "involvedObject": {
+        "kind": "Key",
+        "namespace": "ack-lab",
+        "name": "ack-native",
+        "uid": "529c9cba-2e1d-4b4c-a61d-0046fb6fd626",
+        "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+        "resourceVersion": "250"
+      },
+      "reason": "CreatedExternalResource",
+      "message": "Successfully requested creation of external resource",
+      "source": {
+        "component": "managed/kms.aws.m.upbound.io/v1beta1, kind=key"
+      },
+      "firstTimestamp": "2026-12-03T07:25:33Z",
+      "lastTimestamp": "2026-12-03T07:25:33Z",
+      "count": 1,
+      "type": "Normal",
+      "eventTime": null,
+      "reportingComponent": "managed/kms.aws.m.upbound.io/v1beta1, kind=key",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "ack-native.18edada4ce37fe33",
+        "namespace": "ack-lab",
+        "uid": "6c6c68be-410c-48fd-b9f6-1ae6168a5296",
+        "resourceVersion": "259",
+        "creationTimestamp": "2026-12-03T07:25:49Z",
+        "annotations": {
+          "external-name": "b012c907-e312-4a17-a56b-323bcb517d7d"
+        },
+        "managedFields": [
+          {
+            "manager": "provider-kms",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-03T07:25:49Z",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:count": {},
+              "f:firstTimestamp": {},
+              "f:involvedObject": {},
+              "f:lastTimestamp": {},
+              "f:message": {},
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:external-name": {}
+                }
+              },
+              "f:reason": {},
+              "f:reportingComponent": {},
+              "f:source": {
+                "f:component": {}
+              },
+              "f:type": {}
+            }
+          }
+        ]
+      },
+      "involvedObject": {
+        "kind": "Key",
+        "namespace": "ack-lab",
+        "name": "ack-native",
+        "uid": "529c9cba-2e1d-4b4c-a61d-0046fb6fd626",
+        "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+        "resourceVersion": "258"
+      },
+      "reason": "DeletedExternalResource",
+      "message": "Successfully requested deletion of external resource",
+      "source": {
+        "component": "managed/kms.aws.m.upbound.io/v1beta1, kind=key"
+      },
+      "firstTimestamp": "2026-12-03T07:25:49Z",
+      "lastTimestamp": "2026-12-03T07:25:49Z",
+      "count": 1,
+      "type": "Normal",
+      "eventTime": null,
+      "reportingComponent": "managed/kms.aws.m.upbound.io/v1beta1, kind=key",
+      "reportingInstance": ""
+    }
+  ]
+}

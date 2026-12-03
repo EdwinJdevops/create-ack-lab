@@ -1,0 +1,264 @@
+{
+  "managed": {
+    "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+    "kind": "Key",
+    "metadata": {
+      "annotations": {
+        "crossplane.io/external-create-pending": "2026-12-03T08:25:33+01:00",
+        "crossplane.io/external-create-succeeded": "2026-12-03T08:25:33+01:00",
+        "crossplane.io/external-name": "b012c907-e312-4a17-a56b-323bcb517d7d"
+      },
+      "creationTimestamp": "2026-12-03T07:24:54Z",
+      "finalizers": [
+        "finalizer.managedresource.crossplane.io"
+      ],
+      "generation": 3,
+      "managedFields": [
+        {
+          "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+          "fieldsType": "FieldsV1",
+          "fieldsV1": {
+            "f:spec": {
+              ".": {},
+              "f:forProvider": {
+                ".": {},
+                "f:deletionWindowInDays": {},
+                "f:description": {},
+                "f:region": {}
+              },
+              "f:managementPolicies": {},
+              "f:providerConfigRef": {
+                ".": {},
+                "f:kind": {},
+                "f:name": {}
+              }
+            }
+          },
+          "manager": "Python-urllib",
+          "operation": "Update",
+          "time": "2026-12-03T07:24:54Z"
+        },
+        {
+          "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+          "fieldsType": "FieldsV1",
+          "fieldsV1": {
+            "f:metadata": {
+              "f:annotations": {
+                ".": {},
+                "f:crossplane.io/external-create-pending": {},
+                "f:crossplane.io/external-create-succeeded": {},
+                "f:crossplane.io/external-name": {}
+              },
+              "f:finalizers": {
+                ".": {},
+                "v:\"finalizer.managedresource.crossplane.io\"": {}
+              }
+            },
+            "f:spec": {
+              "f:forProvider": {
+                "f:customerMasterKeySpec": {},
+                "f:isEnabled": {},
+                "f:keyUsage": {},
+                "f:policy": {},
+                "f:tags": {
+                  ".": {},
+                  "f:crossplane-kind": {},
+                  "f:crossplane-name": {},
+                  "f:crossplane-providerconfig": {}
+                }
+              },
+              "f:initProvider": {}
+            }
+          },
+          "manager": "provider-kms",
+          "operation": "Update",
+          "time": "2026-12-03T07:25:37Z"
+        },
+        {
+          "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+          "fieldsType": "FieldsV1",
+          "fieldsV1": {
+            "f:status": {
+              ".": {},
+              "f:atProvider": {
+                ".": {},
+                "f:arn": {},
+                "f:bypassPolicyLockoutSafetyCheck": {},
+                "f:customKeyStoreId": {},
+                "f:customerMasterKeySpec": {},
+                "f:deletionWindowInDays": {},
+                "f:description": {},
+                "f:enableKeyRotation": {},
+                "f:id": {},
+                "f:isEnabled": {},
+                "f:keyId": {},
+                "f:keyUsage": {},
+                "f:multiRegion": {},
+                "f:policy": {},
+                "f:region": {},
+                "f:rotationPeriodInDays": {},
+                "f:tags": {
+                  ".": {},
+                  "f:crossplane-kind": {},
+                  "f:crossplane-name": {},
+                  "f:crossplane-providerconfig": {}
+                },
+                "f:tagsAll": {
+                  ".": {},
+                  "f:crossplane-kind": {},
+                  "f:crossplane-name": {},
+                  "f:crossplane-providerconfig": {}
+                },
+                "f:xksKeyId": {}
+              },
+              "f:conditions": {
+                ".": {},
+                "k:{\"type\":\"LastAsyncOperation\"}": {
+                  ".": {},
+                  "f:lastTransitionTime": {},
+                  "f:reason": {},
+                  "f:status": {},
+                  "f:type": {}
+                },
+                "k:{\"type\":\"Ready\"}": {
+                  ".": {},
+                  "f:lastTransitionTime": {},
+                  "f:reason": {},
+                  "f:status": {},
+                  "f:type": {}
+                },
+                "k:{\"type\":\"Synced\"}": {
+                  ".": {},
+                  "f:lastTransitionTime": {},
+                  "f:observedGeneration": {},
+                  "f:reason": {},
+                  "f:status": {},
+                  "f:type": {}
+                }
+              }
+            }
+          },
+          "manager": "provider-kms",
+          "operation": "Update",
+          "subresource": "status",
+          "time": "2026-12-03T07:25:38Z"
+        }
+      ],
+      "name": "ack-native",
+      "namespace": "ack-lab",
+      "resourceVersion": "255",
+      "uid": "529c9cba-2e1d-4b4c-a61d-0046fb6fd626"
+    },
+    "spec": {
+      "forProvider": {
+        "customerMasterKeySpec": "SYMMETRIC_DEFAULT",
+        "deletionWindowInDays": 7,
+        "description": "create-ack-lab assigned identity experiment",
+        "isEnabled": true,
+        "keyUsage": "ENCRYPT_DECRYPT",
+        "policy": "{\"Id\":\"key-default-1\",\"Statement\":[{\"Action\":\"kms:*\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:root\"},\"Resource\":\"*\",\"Sid\":\"Enable IAM User Permissions\"}],\"Version\":\"2012-10-17\"}",
+        "region": "us-east-1",
+        "tags": {
+          "crossplane-kind": "key.kms.aws.m.upbound.io",
+          "crossplane-name": "ack-native",
+          "crossplane-providerconfig": "fixture"
+        }
+      },
+      "initProvider": {},
+      "managementPolicies": [
+        "*"
+      ],
+      "providerConfigRef": {
+        "kind": "ProviderConfig",
+        "name": "fixture"
+      }
+    },
+    "status": {
+      "atProvider": {
+        "arn": "arn:aws:kms:us-east-1:123456789012:key/b012c907-e312-4a17-a56b-323bcb517d7d",
+        "bypassPolicyLockoutSafetyCheck": false,
+        "customKeyStoreId": "",
+        "customerMasterKeySpec": "SYMMETRIC_DEFAULT",
+        "deletionWindowInDays": 7,
+        "description": "create-ack-lab assigned identity experiment",
+        "enableKeyRotation": false,
+        "id": "b012c907-e312-4a17-a56b-323bcb517d7d",
+        "isEnabled": true,
+        "keyId": "b012c907-e312-4a17-a56b-323bcb517d7d",
+        "keyUsage": "ENCRYPT_DECRYPT",
+        "multiRegion": false,
+        "policy": "{\"Id\":\"key-default-1\",\"Statement\":[{\"Action\":\"kms:*\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:root\"},\"Resource\":\"*\",\"Sid\":\"Enable IAM User Permissions\"}],\"Version\":\"2012-10-17\"}",
+        "region": "us-east-1",
+        "rotationPeriodInDays": 0,
+        "tags": {
+          "crossplane-kind": "key.kms.aws.m.upbound.io",
+          "crossplane-name": "ack-native",
+          "crossplane-providerconfig": "fixture"
+        },
+        "tagsAll": {
+          "crossplane-kind": "key.kms.aws.m.upbound.io",
+          "crossplane-name": "ack-native",
+          "crossplane-providerconfig": "fixture"
+        },
+        "xksKeyId": ""
+      },
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-03T07:25:38Z",
+          "reason": "Available",
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastTransitionTime": "2026-12-03T07:25:37Z",
+          "observedGeneration": 3,
+          "reason": "ReconcileSuccess",
+          "status": "True",
+          "type": "Synced"
+        },
+        {
+          "lastTransitionTime": "2026-12-03T07:25:37Z",
+          "reason": "Success",
+          "status": "True",
+          "type": "LastAsyncOperation"
+        }
+      ]
+    }
+  },
+  "inventory": [
+    {
+      "AWSAccountId": "123456789012",
+      "KeyId": "c92a9a4f-4e8a-47cf-8727-8f1d37f7f3a1",
+      "Arn": "arn:aws:kms:us-east-1:123456789012:key/c92a9a4f-4e8a-47cf-8727-8f1d37f7f3a1",
+      "CreationDate": "2026-12-03T08:24:56.441575+01:00",
+      "Enabled": true,
+      "Description": "create-ack-lab assigned identity experiment",
+      "KeyUsage": "ENCRYPT_DECRYPT",
+      "KeyState": "Enabled",
+      "Origin": "AWS_KMS",
+      "KeyManager": "CUSTOMER",
+      "CustomerMasterKeySpec": "SYMMETRIC_DEFAULT",
+      "KeySpec": "SYMMETRIC_DEFAULT",
+      "EncryptionAlgorithms": [
+        "SYMMETRIC_DEFAULT"
+      ]
+    },
+    {
+      "AWSAccountId": "123456789012",
+      "KeyId": "b012c907-e312-4a17-a56b-323bcb517d7d",
+      "Arn": "arn:aws:kms:us-east-1:123456789012:key/b012c907-e312-4a17-a56b-323bcb517d7d",
+      "CreationDate": "2026-12-03T08:25:33.110030+01:00",
+      "Enabled": true,
+      "Description": "create-ack-lab assigned identity experiment",
+      "KeyUsage": "ENCRYPT_DECRYPT",
+      "KeyState": "Enabled",
+      "Origin": "AWS_KMS",
+      "KeyManager": "CUSTOMER",
+      "CustomerMasterKeySpec": "SYMMETRIC_DEFAULT",
+      "KeySpec": "SYMMETRIC_DEFAULT",
+      "EncryptionAlgorithms": [
+        "SYMMETRIC_DEFAULT"
+      ]
+    }
+  ]
+}

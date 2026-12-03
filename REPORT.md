@@ -1,5 +1,9 @@
 # Design Chaos Experiment
 
+Historical November reference report. The current native-provider checkpoint,
+authored and executed by ChatGPT/Codex, is in [NATIVE_REPORT.md](NATIVE_REPORT.md).
+Its results do not change the scope or attribution of the original records below.
+
 Crossplane create acknowledgment recovery · Edwin Jonathan Chibuike · 14 November 2026
 
 ## Reference evidence

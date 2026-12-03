@@ -1,0 +1,38 @@
+[
+  {
+    "AWSAccountId": "123456789012",
+    "KeyId": "82b50368-5792-4d92-810e-55bbd6ec911b",
+    "Arn": "arn:aws:kms:us-east-1:123456789012:key/82b50368-5792-4d92-810e-55bbd6ec911b",
+    "CreationDate": "2026-12-03T08:39:49.048557+01:00",
+    "Enabled": false,
+    "Description": "create-ack-lab assigned identity experiment",
+    "KeyUsage": "ENCRYPT_DECRYPT",
+    "KeyState": "PendingDeletion",
+    "DeletionDate": "2026-12-10T08:41:12.001035+01:00",
+    "Origin": "AWS_KMS",
+    "KeyManager": "CUSTOMER",
+    "CustomerMasterKeySpec": "SYMMETRIC_DEFAULT",
+    "KeySpec": "SYMMETRIC_DEFAULT",
+    "EncryptionAlgorithms": [
+      "SYMMETRIC_DEFAULT"
+    ]
+  },
+  {
+    "AWSAccountId": "123456789012",
+    "KeyId": "56bd1d65-c895-4011-bc97-cf361e1909e0",
+    "Arn": "arn:aws:kms:us-east-1:123456789012:key/56bd1d65-c895-4011-bc97-cf361e1909e0",
+    "CreationDate": "2026-12-03T08:40:26.122335+01:00",
+    "Enabled": false,
+    "Description": "create-ack-lab assigned identity experiment",
+    "KeyUsage": "ENCRYPT_DECRYPT",
+    "KeyState": "PendingDeletion",
+    "DeletionDate": "2026-12-10T08:40:41.747168+01:00",
+    "Origin": "AWS_KMS",
+    "KeyManager": "CUSTOMER",
+    "CustomerMasterKeySpec": "SYMMETRIC_DEFAULT",
+    "KeySpec": "SYMMETRIC_DEFAULT",
+    "EncryptionAlgorithms": [
+      "SYMMETRIC_DEFAULT"
+    ]
+  }
+]

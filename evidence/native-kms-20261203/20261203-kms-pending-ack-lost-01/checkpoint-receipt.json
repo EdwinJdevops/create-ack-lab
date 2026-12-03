@@ -1,0 +1,10 @@
+{
+  "library_file_id": "libfile_9712fa05778481918a3a47778a2d38bb",
+  "current_version_number": 3,
+  "status": "succeeded",
+  "local_metadata_applied": true,
+  "archive_sha256": "ba9b5d730d9d62c260cc24ae54d9c29bf6f547f67971c07fb15192d9454325e3",
+  "archive": "/workspace/scratch/0c44f1740611/native-work/runs/20261203-kms-pending-ack-lost-01.zip",
+  "saved_at": "2026-12-03T07:47:58.025243+00:00",
+  "run_status": "command completed"
+}

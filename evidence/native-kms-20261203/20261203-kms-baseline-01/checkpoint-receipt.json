@@ -1,0 +1,10 @@
+{
+  "library_file_id": "libfile_d57d6aaf22548191949156ce1ed855f6",
+  "current_version_number": 2,
+  "status": "succeeded",
+  "local_metadata_applied": true,
+  "archive_sha256": "787aa1d0cea20e853b6c1a16f74c95e74d712f8af4969ea589ef12baa1b22580",
+  "archive": "/workspace/scratch/0c44f1740611/native-work/runs/20261203-kms-baseline-01.zip",
+  "saved_at": "2026-12-03T06:51:42.262625+00:00",
+  "run_status": "command completed"
+}

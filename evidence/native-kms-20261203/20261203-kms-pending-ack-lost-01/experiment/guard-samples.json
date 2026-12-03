@@ -1,0 +1,2968 @@
+[
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "234",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  },
+  {
+    "managed": {
+      "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+      "kind": "Key",
+      "metadata": {
+        "annotations": {
+          "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:46:01Z",
+        "finalizers": [
+          "finalizer.managedresource.crossplane.io"
+        ],
+        "generation": 2,
+        "managedFields": [
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:spec": {
+                ".": {},
+                "f:forProvider": {
+                  ".": {},
+                  "f:deletionWindowInDays": {},
+                  "f:description": {},
+                  "f:region": {}
+                },
+                "f:managementPolicies": {},
+                "f:providerConfigRef": {
+                  ".": {},
+                  "f:kind": {},
+                  "f:name": {}
+                }
+              }
+            },
+            "manager": "Python-urllib",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:01Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:crossplane.io/external-create-pending": {}
+                },
+                "f:finalizers": {
+                  ".": {},
+                  "v:\"finalizer.managedresource.crossplane.io\"": {}
+                }
+              },
+              "f:spec": {
+                "f:forProvider": {
+                  "f:tags": {
+                    ".": {},
+                    "f:crossplane-kind": {},
+                    "f:crossplane-name": {},
+                    "f:crossplane-providerconfig": {}
+                  }
+                },
+                "f:initProvider": {}
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "time": "2026-12-03T07:46:03Z"
+          },
+          {
+            "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                ".": {},
+                "f:atProvider": {},
+                "f:conditions": {
+                  ".": {},
+                  "k:{\"type\":\"Ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  },
+                  "k:{\"type\":\"Synced\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:message": {},
+                    "f:observedGeneration": {},
+                    "f:reason": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            },
+            "manager": "provider-kms",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-03T07:46:28Z"
+          }
+        ],
+        "name": "ack-native",
+        "namespace": "ack-lab",
+        "resourceVersion": "240",
+        "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+      },
+      "spec": {
+        "forProvider": {
+          "deletionWindowInDays": 7,
+          "description": "create-ack-lab assigned identity experiment",
+          "region": "us-east-1",
+          "tags": {
+            "crossplane-kind": "key.kms.aws.m.upbound.io",
+            "crossplane-name": "ack-native",
+            "crossplane-providerconfig": "fixture"
+          }
+        },
+        "initProvider": {},
+        "managementPolicies": [
+          "*"
+        ],
+        "providerConfigRef": {
+          "kind": "ProviderConfig",
+          "name": "fixture"
+        }
+      },
+      "status": {
+        "atProvider": {},
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "observedGeneration": 2,
+            "reason": "Creating",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-03T07:46:28Z",
+            "message": "cannot determine creation result - remove the crossplane.io/external-create-pending annotation if it is safe to proceed",
+            "observedGeneration": 2,
+            "reason": "ReconcileError",
+            "status": "False",
+            "type": "Synced"
+          }
+        ]
+      }
+    },
+    "inventory": []
+  }
+]

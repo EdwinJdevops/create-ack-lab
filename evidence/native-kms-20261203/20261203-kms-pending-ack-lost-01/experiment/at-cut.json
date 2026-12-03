@@ -1,0 +1,97 @@
+{
+  "managed": {
+    "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+    "kind": "Key",
+    "metadata": {
+      "annotations": {
+        "crossplane.io/external-create-pending": "2026-12-03T08:46:03+01:00"
+      },
+      "creationTimestamp": "2026-12-03T07:46:01Z",
+      "finalizers": [
+        "finalizer.managedresource.crossplane.io"
+      ],
+      "generation": 2,
+      "managedFields": [
+        {
+          "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+          "fieldsType": "FieldsV1",
+          "fieldsV1": {
+            "f:spec": {
+              ".": {},
+              "f:forProvider": {
+                ".": {},
+                "f:deletionWindowInDays": {},
+                "f:description": {},
+                "f:region": {}
+              },
+              "f:managementPolicies": {},
+              "f:providerConfigRef": {
+                ".": {},
+                "f:kind": {},
+                "f:name": {}
+              }
+            }
+          },
+          "manager": "Python-urllib",
+          "operation": "Update",
+          "time": "2026-12-03T07:46:01Z"
+        },
+        {
+          "apiVersion": "kms.aws.m.upbound.io/v1beta1",
+          "fieldsType": "FieldsV1",
+          "fieldsV1": {
+            "f:metadata": {
+              "f:annotations": {
+                ".": {},
+                "f:crossplane.io/external-create-pending": {}
+              },
+              "f:finalizers": {
+                ".": {},
+                "v:\"finalizer.managedresource.crossplane.io\"": {}
+              }
+            },
+            "f:spec": {
+              "f:forProvider": {
+                "f:tags": {
+                  ".": {},
+                  "f:crossplane-kind": {},
+                  "f:crossplane-name": {},
+                  "f:crossplane-providerconfig": {}
+                }
+              },
+              "f:initProvider": {}
+            }
+          },
+          "manager": "provider-kms",
+          "operation": "Update",
+          "time": "2026-12-03T07:46:03Z"
+        }
+      ],
+      "name": "ack-native",
+      "namespace": "ack-lab",
+      "resourceVersion": "234",
+      "uid": "7c1df417-b018-4069-90e6-07190d7cbae9"
+    },
+    "spec": {
+      "forProvider": {
+        "deletionWindowInDays": 7,
+        "description": "create-ack-lab assigned identity experiment",
+        "region": "us-east-1",
+        "tags": {
+          "crossplane-kind": "key.kms.aws.m.upbound.io",
+          "crossplane-name": "ack-native",
+          "crossplane-providerconfig": "fixture"
+        }
+      },
+      "initProvider": {},
+      "managementPolicies": [
+        "*"
+      ],
+      "providerConfigRef": {
+        "kind": "ProviderConfig",
+        "name": "fixture"
+      }
+    }
+  },
+  "inventory": []
+}

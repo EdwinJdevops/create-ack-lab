@@ -1,0 +1,10 @@
+{
+  "library_file_id": "libfile_50876c11663c81918f690c61b247c4b6",
+  "current_version_number": 1,
+  "status": "succeeded",
+  "local_metadata_applied": true,
+  "archive_sha256": "18f3840005c8e74a3cd2aff9e58cb1a4c5ea1bece1e5280397e1994c4d84f990",
+  "archive": "/workspace/scratch/0c44f1740611/native-work/runs/20261203-pending-verification-01.zip",
+  "saved_at": "2026-12-03T07:49:03.717520+00:00",
+  "run_status": "command completed"
+}

@@ -1,0 +1,21 @@
+test_absent_binding_is_not_correct_binding (test_assess_snapshot.SnapshotAssessmentTests.test_absent_binding_is_not_correct_binding) ... ok
+test_ambiguous_identity_and_ready_conditions_are_rejected (test_assess_snapshot.SnapshotAssessmentTests.test_ambiguous_identity_and_ready_conditions_are_rejected) ... ok
+test_current_ready_still_does_not_establish_creation_intent (test_assess_snapshot.SnapshotAssessmentTests.test_current_ready_still_does_not_establish_creation_intent) ... ok
+test_duplicate_rows_are_rejected (test_assess_snapshot.SnapshotAssessmentTests.test_duplicate_rows_are_rejected) ... ok
+test_false_ready_is_not_current_ready (test_assess_snapshot.SnapshotAssessmentTests.test_false_ready_is_not_current_ready) ... ok
+test_future_or_invalid_generation_is_rejected (test_assess_snapshot.SnapshotAssessmentTests.test_future_or_invalid_generation_is_rejected) ... ok
+test_missing_generation_is_unknown (test_assess_snapshot.SnapshotAssessmentTests.test_missing_generation_is_unknown) ... ok
+test_stale_ready_does_not_discard_inventory_observation (test_assess_snapshot.SnapshotAssessmentTests.test_stale_ready_does_not_discard_inventory_observation) ... ok
+test_disk_full_does_not_prevent_cleanup_from_starting (test_native_cleanup.CleanupRecordingTests.test_disk_full_does_not_prevent_cleanup_from_starting) ... ok
+test_successful_recording_preserves_run_validity (test_native_cleanup.CleanupRecordingTests.test_successful_recording_preserves_run_validity) ... ok
+test_initial_checkpoint_failure_prevents_command (test_run_recorded.RecorderGateTests.test_initial_checkpoint_failure_prevents_command) ... ok
+test_low_disk_reserve_prevents_command_launch (test_run_recorded.RecorderGateTests.test_low_disk_reserve_prevents_command_launch) ... ok
+test_uncertain_periodic_checkpoint_stops_command_without_retry (test_run_recorded.RecorderGateTests.test_uncertain_periodic_checkpoint_stops_command_without_retry) ... ok
+test_duplicate_inventory_rows_are_rejected (test_trace_verifier.TraceVerifierControls.test_duplicate_inventory_rows_are_rejected) ... ok
+test_missing_journal_event_is_rejected (test_trace_verifier.TraceVerifierControls.test_missing_journal_event_is_rejected) ... ok
+test_retained_committed_and_pending_traces_are_accepted (test_trace_verifier.TraceVerifierControls.test_retained_committed_and_pending_traces_are_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.036s
+
+OK

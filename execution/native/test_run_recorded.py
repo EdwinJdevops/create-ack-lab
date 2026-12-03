@@ -1,0 +1,75 @@
+"""Synthetic unit controls for recorder failure paths, not real upload outages."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+import run_recorded
+
+
+class RecorderGateTests(unittest.TestCase):
+    def arguments(self, root):
+        return ['run_recorded.py', '--output', str(root/'run'), '--cwd', str(root),
+                '--uploader', str(Path(__file__)), '--timeout', '30',
+                '--checkpoint-every', '.01', '--', sys.executable, '-c', 'pass']
+
+    def test_initial_checkpoint_failure_prevents_command(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with mock.patch.object(sys, 'argv', self.arguments(root)), \
+                 mock.patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], 1, '', 'synthetic upload failure')) as upload, \
+                 mock.patch.object(subprocess, 'Popen') as command:
+                with self.assertRaisesRegex(RuntimeError, 'checkpoint save failed'):
+                    run_recorded.main()
+                command.assert_not_called()
+                self.assertEqual(upload.call_count, 1)
+
+    def test_uncertain_periodic_checkpoint_stops_command_without_retry(self):
+        # This receipt is explicitly a unit stub; no Library operation occurs.
+        first = {'results': [{'status': 'succeeded', 'local_metadata_applied': True,
+                            'library_file_id': 'unit-test-only', 'current_version_number': 0}]}
+        responses = [subprocess.CompletedProcess([], 0, json.dumps(first), ''),
+                     subprocess.CompletedProcess([], 1, '', 'synthetic uncertain write')]
+        process = mock.Mock()
+        process.pid = 12345
+        process.poll.return_value = None
+        process.wait.side_effect = [subprocess.TimeoutExpired('unit-test-command', .01), 0]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with mock.patch.object(sys, 'argv', self.arguments(root)), \
+                 mock.patch.object(subprocess, 'run', side_effect=responses) as upload, \
+                 mock.patch.object(subprocess, 'Popen', return_value=process), \
+                 mock.patch.object(run_recorded.os, 'killpg') as stop, \
+                 mock.patch.object(run_recorded.time, 'monotonic', side_effect=[0,0,0,1]), \
+                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaisesRegex(RuntimeError, 'checkpoint save failed'):
+                    run_recorded.main()
+                self.assertEqual(upload.call_count, 2, 'uncertain checkpoint must not be retried')
+                stop.assert_called_once()
+            state = json.loads((root/'run/run.json').read_text())
+            self.assertEqual(state['status'], 'interrupted or checkpoint failed; no completion claim')
+            self.assertIsNone(state['exit_code'])
+
+    def test_low_disk_reserve_prevents_command_launch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);argv=self.arguments(root)
+            index=argv.index('--uploader');del argv[index:index+2]
+            argv[1:1]=['--local-only','--min-free-gib','1']
+            with mock.patch.object(sys,'argv',argv), \
+                 mock.patch.object(run_recorded.shutil,'disk_usage',return_value=mock.Mock(free=0)), \
+                 mock.patch.object(subprocess,'Popen') as command, \
+                 contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(run_recorded.main(),1)
+                command.assert_not_called()
+            state=json.loads((root/'run/run.json').read_text())
+            self.assertEqual(state['status'],'not started: disk reserve below threshold')
+            self.assertIn('disk reserve',state['failure'])
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
