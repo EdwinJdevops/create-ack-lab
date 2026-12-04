@@ -70,7 +70,9 @@ same build in this storage configuration is not an accepted capacity solution.
 No successful clean binary, generated-controller verification or matched
 behavioral comparison is claimed. AWS's selected regional standard on-demand quota remains 1 vCPU; its
 existing request for 6 vCPUs remains CASE_OPENED. The read-only response is
-retained under evidence/build-capacity-20261204. No AWS resources were created.
+retained under evidence/build-capacity-20261204. A later temporary-host launch
+was rejected; its dedicated metadata resources were subsequently deleted and
+absence verified, as recorded below.
 
 The recovered pure-classifier execution passed the exact upstream tests plus
 assigned-ID and unknown-type exclusions. Source hashes, test output and the
@@ -80,8 +82,31 @@ does not prove that generated controllers or the reconciler retain the guard.
 The later regional CodeBuild check returned zero concurrent Linux/Small and
 Linux/Medium build quotas. Its pricing lookup was partial and is not used as a
 complete pricing inventory. EC2 still reports a 1-vCPU standard on-demand quota
-and no active instances in us-east-1. An m3.medium execution candidate fits that
-vCPU count; price and offering metadata do not establish successful provisioning.
+and no active instances in us-east-1. An m3.medium candidate fits that vCPU count, but the actual RunInstances call
+was rejected with InvalidParameterCombination: the type is not eligible for
+Free Tier. The preceding DryRun established permission, not account eligibility.
+The account plan readback was FREE/ACTIVE. All ten types returned by the selected
+region's free-tier-eligible filter have two default vCPUs. AWS documents that
+CPU options do not reduce quota usage, which is based on default vCPUs:
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html.
+No billing-plan change was made.
+
+The attempt created a dedicated IAM role, inline policy, instance profile,
+security group and empty private S3 bucket. All were deleted after launch
+rejection. Independent readback returned NoSuchEntity for role and profile,
+InvalidGroup.NotFound for the group, NoSuchBucket for the bucket, and empty
+project instance and volume inventories. No execution host or EBS volume was
+created. Shared network configuration was not changed. These statements do not
+assert an exact zero bill. Selected API responses, with account and network
+parameters omitted, are retained under evidence/build-capacity-20261204.
+
+The local executor temporarily became unavailable with environment_offline.
+Repository cleanup continued through GitHub. After the executor recovered,
+the final active harness passed all 22 native controls, all 7 reference tests,
+byte-identical replay, syntax compilation and whitespace checks. Commands,
+exit statuses and raw outputs are retained under
+evidence/source-cohorts-20261204/final-cleanup-controls. No provider build was
+executed during this cleanup.
 
 ## Prepared, not executed
 
@@ -105,11 +130,41 @@ recovery observation can remain a valid trace. Manual pending removal is
 recorded solely for cleanup and disqualifies autonomous-recovery claims.
 
 These prepared tools have not yet produced accepted provider results. The
-21 native controls pass, including timestamp and termination controls. Their
+22 native controls pass, including timestamp and termination controls. Their
 unit inputs are explicitly synthetic and are not provider experiments. The
 DynamoDB verifier now reports readiness, current-generation Synced status and
 inventory schema separately; a stable Ready field alone does not establish
 autonomous progress.
+
+The recorder's own SIGTERM path now also stops its separate child process
+group. A real process control verifies that the child is reaped and the run is
+recorded as interrupted. The unexecuted cloud transport adapter was removed
+from the active execution directory and preserved on branch
+prototype/cloud-build-transport-20261204 at a5c4ce29c05a81c13c3589260bc2165bccd83287.
+The historical cloud-handoff-controls manifest still identifies the tested
+source state, including that prototype's hash. Its archived outputs are kept
+unchanged. The final-cleanup-controls record separately captures the successful
+rerun after removing the unused adapter. Cloud transport integration has not
+passed validation.
+
+## Open execution gates
+
+1. Obtain sufficient build capacity and finish a clean, pinned base executable.
+   The local staged build and EC2 launch both failed; neither is a completed gate.
+2. Execute baseline generation with byte equality, generate the proposed patch,
+   verify the actual controller options, and compile matched patched and base
+   executables with the same dependency set and build flags.
+3. Pass uninterrupted DynamoDB reconciliation with each actual executable and
+   proxy path before fault experiments. Full Crossplane core/package deployment
+   also remains unexecuted; native reconciler tests do not establish that gate.
+4. Execute the two persistence boundaries, no-commit, stale-observation and
+   conflicting-intent cases. Verify independent inventory, binding, cleanup and
+   assigned-ID safeguards. The prepared DynamoDB verifier still needs validation
+   against these actual traces, including conflict and cleanup boundaries.
+5. Obtain independent reproduction. The preserved same-author KMS repeats do
+   not satisfy this requirement.
+6. Prepare conclusions and a regression proposal from accepted traces. Any
+   upstream submission still requires explicit publication approval.
 
 ## Conditions that reject conclusions
 

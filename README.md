@@ -2,6 +2,15 @@
 
 Crossplane recovery investigation for Edwin Jonathan Chibuike · 14 November 2026
 
+## Matched-build checkpoint — 4 December 2026
+
+The DynamoDB emulator prerequisite and pure upstream classifier tests passed.
+The clean provider source build stopped at its disk reserve before linking.
+A temporary EC2 host launch was rejected; its dedicated temporary resources
+were removed and their absence verified. No matched patched-provider result
+is claimed. See [MATCHED_RESEARCH.md](MATCHED_RESEARCH.md) for the failed-build
+evidence, cleanup record, executed controls and remaining acceptance gates.
+
 ## Native execution checkpoint — 3 December 2026
 
 The actual published KMS provider was tested with a genuine Kubernetes API

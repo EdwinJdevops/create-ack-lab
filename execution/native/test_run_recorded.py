@@ -3,10 +3,13 @@ import contextlib
 import errno
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
+import signal
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 import zipfile
@@ -15,6 +18,33 @@ import run_recorded
 
 
 class RecorderGateTests(unittest.TestCase):
+    def test_terminating_recorder_stops_its_separate_child_group(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);marker=root/'child-pid'
+            child_code='import os,pathlib,time;pathlib.Path('+repr(str(marker))+').write_text(str(os.getpid()));time.sleep(60)'
+            argv=[sys.executable,str(Path(__file__).with_name('run_recorded.py')),
+                  '--local-only','--output',str(root/'run'),'--cwd',str(root),'--timeout','30',
+                  '--',sys.executable,'-c',child_code]
+            child_pid=None
+            with (root/'process.log').open('wb') as log:
+                process=subprocess.Popen(argv,stdout=log,stderr=log)
+                try:
+                    deadline=time.monotonic()+10
+                    while not marker.exists() and process.poll() is None and time.monotonic()<deadline:
+                        time.sleep(.05)
+                    self.assertTrue(marker.exists(),'synthetic child did not start')
+                    child_pid=int(marker.read_text())
+                    process.terminate()
+                    self.assertNotEqual(process.wait(timeout=10),0)
+                    state=json.loads((root/'run/run.json').read_text())
+                    self.assertEqual(state['status'],'interrupted or checkpoint failed; no completion claim')
+                    with self.assertRaises(ProcessLookupError):os.kill(child_pid,0)
+                finally:
+                    if process.poll() is None:process.kill();process.wait(timeout=10)
+                    if child_pid:
+                        try:os.killpg(child_pid,signal.SIGKILL)
+                        except ProcessLookupError:pass
+
     def test_failed_archive_write_preserves_previous_checkpoint(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

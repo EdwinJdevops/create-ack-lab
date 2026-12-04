@@ -1,0 +1,71 @@
+{
+  "recorded_utc": "2026-12-04T18:58:11.164470+00:00",
+  "tested_commit": "a24c4f00f90526c1dab185f25ff111ffbfe2e96a",
+  "scope": "Final active harness after unused cloud adapter removal; not a provider build or behavioral patch validation",
+  "commands": [
+    {
+      "name": "native-controls",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "execution/native",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "reference-tests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "replay.py",
+        "--output",
+        "evidence/source-cohorts-20261204/final-cleanup-controls/replay.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "comparison",
+      "argv": [
+        "cmp",
+        "evidence.json",
+        "evidence/source-cohorts-20261204/final-cleanup-controls/replay.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "syntax",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "compileall",
+        "-q",
+        "execution/native"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "date": "2026-12-04",
+  "region": "us-east-1",
+  "run": "create-ack-lab-20261204-07b74e962d",
+  "provenance": "Selected actual AWS connector responses from this session. Account IDs, subnet parameters, request stderr and credit balances omitted. This is a redacted response extract, not an unmodified AWS response.",
+  "launch": {
+    "status": "error",
+    "error": "ClientError: An error occurred (InvalidParameterCombination) when calling the RunInstances operation: The specified instance type is not eligible for Free Tier. For a list of Free Tier instance types, run 'describe-instance-types' with the filter 'free-tier-eligible=true'.",
+    "api_calls": [
+      {
+        "service": "ec2",
+        "operation": "RunInstances",
+        "status": "error",
+        "error": "ClientError: An error occurred (InvalidParameterCombination) when calling the RunInstances operation: The specified instance type is not eligible for Free Tier. For a list of Free Tier instance types, run 'describe-instance-types' with the filter 'free-tier-eligible=true'."
+      }
+    ]
+  },
+  "eligible_types": {
+    "status": "success",
+    "return_value": {
+      "eligible_types": [
+        {
+          "type": "c7i-flex.large",
+          "cpu": {
+            "DefaultVCpus": 2,
+            "DefaultCores": 1,
+            "DefaultThreadsPerCore": 2,
+            "ValidCores": [
+              1
+            ],
+            "ValidThreadsPerCore": [
+              1,
+              2
+            ]
+          },
+          "memory_mib": 4096,
+          "architectures": [
+            "x86_64"
+          ]
+        },
+        {
+          "type": "m7i-flex.large",
+          "cpu": {
+            "DefaultVCpus": 2,
+            "DefaultCores": 1,
+            "DefaultThreadsPerCore": 2,
+            "ValidCores": [
+              1
+            ],
+            "ValidThreadsPerCore": [
+              1,
+              2
+            ]
+          },
+          "memory_mib": 8192,
+          "architectures": [
+            "x86_64"
+          ]
+        },
+        {
+          "type": "t4g.micro",
+          "cpu": {
+            "DefaultVCpus": 2,
+            "DefaultCores": 2,
+            "DefaultThreadsPerCore": 1,
+            "ValidCores": [
+              1,
+              2
+            ],
+            "ValidThreadsPerCore": [
+              1
+            ]
+          },
+          "memory_mib": 1024,
+          "architectures": [
+            "arm64"
+          ]
+        },
+        {
+          "type": "t3.small",
+          "cpu": {
+            "DefaultVCpus": 2,
+            "DefaultCores": 1,
+            "DefaultThreadsPerCore": 2,
+            "ValidCores": [
+              1
+            ],
+            "ValidThreadsPerCore": [
+              1,
+              2
+            ]
+          },
+          "memory_mib": 2048,
+          "architectures": [
+            "x86_64"
+          ]
+        },
+        {
+          "type": "t3.micro",
+          "cpu": {
+            "DefaultVCpus": 2,
+            "DefaultCores": 1,
+            "DefaultThreadsPerCore": 2,
+            "ValidCores": [
+              1
+            ],
+            "ValidThreadsPerCore": [
+              1,
+              2
+            ]
+          },
+          "memory_mib": 1024,
+          "architectures": [
+            "x86_64"
+          ]
+        },
+        {
+          "type": "t9g.micro",
+          "cpu": {
+            "DefaultVCpus": 2,
+            "DefaultCores": 2,
+            "DefaultThreadsPerCore": 1,
+            "ValidCores": [
+              1,
+              2
+            ],
+            "ValidThreadsPerCore": [
+              1
+            ]
+          },
+          "memory_mib": 1024,
+          "architectures": [
+            "arm64"
+          ]
+        },
+        {
+          "type": "t8i.micro",
+          "cpu": {
+            "DefaultVCpus": 2,
+            "DefaultCores": 1,
+            "DefaultThreadsPerCore": 2,
+            "ValidCores": [
+              1
+            ],
+            "ValidThreadsPerCore": [
+              1,
+              2
+            ]
+          },
+          "memory_mib": 1024,
+          "architectures": [
+            "x86_64"
+          ]
+        },
+        {
+          "type": "t8i.small",
+          "cpu": {
+            "DefaultVCpus": 2,
+            "DefaultCores": 1,
+            "DefaultThreadsPerCore": 2,
+            "ValidCores": [
+              1
+            ],
+            "ValidThreadsPerCore": [
+              1,
+              2
+            ]
+          },
+          "memory_mib": 2048,
+          "architectures": [
+            "x86_64"
+          ]
+        },
+        {
+          "type": "t9g.small",
+          "cpu": {
+            "DefaultVCpus": 2,
+            "DefaultCores": 2,
+            "DefaultThreadsPerCore": 1,
+            "ValidCores": [
+              1,
+              2
+            ],
+            "ValidThreadsPerCore": [
+              1
+            ]
+          },
+          "memory_mib": 2048,
+          "architectures": [
+            "arm64"
+          ]
+        },
+        {
+          "type": "t4g.small",
+          "cpu": {
+            "DefaultVCpus": 2,
+            "DefaultCores": 2,
+            "DefaultThreadsPerCore": 1,
+            "ValidCores": [
+              1,
+              2
+            ],
+            "ValidThreadsPerCore": [
+              1
+            ]
+          },
+          "memory_mib": 2048,
+          "architectures": [
+            "arm64"
+          ]
+        }
+      ],
+      "instances": [],
+      "volumes": []
+    },
+    "api_calls": [
+      {
+        "service": "ec2",
+        "operation": "DescribeInstanceTypes",
+        "status": "success",
+        "n_items": {
+          "InstanceTypes": 10
+        }
+      },
+      {
+        "service": "ec2",
+        "operation": "DescribeInstances",
+        "status": "success",
+        "n_items": {
+          "Reservations": 0
+        }
+      },
+      {
+        "service": "ec2",
+        "operation": "DescribeVolumes",
+        "status": "success",
+        "n_items": {
+          "Volumes": 0
+        }
+      }
+    ]
+  },
+  "cleanup": {
+    "deletions": {
+      "status": "success",
+      "return_value": {
+        "run": "create-ack-lab-20261204-07b74e962d",
+        "preflight_empty": true,
+        "delete_bucket": {},
+        "delete_security_group": {
+          "Return": true,
+          "GroupId": "sg-01d9dff8afc6ce2e4"
+        },
+        "remove_role_from_profile": {},
+        "delete_profile": {},
+        "delete_inline_policy": {},
+        "delete_role": {}
+      },
+      "api_calls": [
+        {
+          "service": "ec2",
+          "operation": "DescribeInstances",
+          "status": "success",
+          "n_items": {
+            "Reservations": 0
+          }
+        },
+        {
+          "service": "ec2",
+          "operation": "DescribeVolumes",
+          "status": "success",
+          "n_items": {
+            "Volumes": 0
+          }
+        },
+        {
+          "service": "s3",
+          "operation": "ListObjectVersions",
+          "status": "success"
+        },
+        {
+          "service": "s3",
+          "operation": "ListMultipartUploads",
+          "status": "success"
+        },
+        {
+          "service": "ec2",
+          "operation": "DescribeNetworkInterfaces",
+          "status": "success",
+          "n_items": {
+            "NetworkInterfaces": 0
+          }
+        },
+        {
+          "service": "s3",
+          "operation": "DeleteBucket",
+          "status": "success"
+        },
+        {
+          "service": "ec2",
+          "operation": "DeleteSecurityGroup",
+          "status": "success"
+        },
+        {
+          "service": "iam",
+          "operation": "RemoveRoleFromInstanceProfile",
+          "status": "success"
+        },
+        {
+          "service": "iam",
+          "operation": "DeleteInstanceProfile",
+          "status": "success"
+        },
+        {
+          "service": "iam",
+          "operation": "DeleteRolePolicy",
+          "status": "success"
+        },
+        {
+          "service": "iam",
+          "operation": "DeleteRole",
+          "status": "success"
+        }
+      ]
+    },
+    "readback": {
+      "status": "success",
+      "return_value": {
+        "role": {
+          "absent": true,
+          "code": "NoSuchEntity"
+        },
+        "profile": {
+          "absent": true,
+          "code": "NoSuchEntity"
+        },
+        "security_group": {
+          "absent": true,
+          "code": "InvalidGroup.NotFound"
+        },
+        "bucket": {
+          "absent": true,
+          "code": "NoSuchBucket"
+        },
+        "instances": [],
+        "volumes": []
+      },
+      "api_calls": [
+        {
+          "service": "iam",
+          "operation": "GetRole",
+          "status": "error",
+          "error": "NoSuchEntityException: An error occurred (NoSuchEntity) when calling the GetRole operation: The role with name create-ack-lab-20261204-07b74e962d cannot be found."
+        },
+        {
+          "service": "iam",
+          "operation": "GetInstanceProfile",
+          "status": "error",
+          "error": "NoSuchEntityException: An error occurred (NoSuchEntity) when calling the GetInstanceProfile operation: Instance Profile create-ack-lab-20261204-07b74e962d cannot be found."
+        },
+        {
+          "service": "ec2",
+          "operation": "DescribeSecurityGroups",
+          "status": "error",
+          "error": "ClientError: An error occurred (InvalidGroup.NotFound) when calling the DescribeSecurityGroups operation: The security group 'sg-01d9dff8afc6ce2e4' does not exist"
+        },
+        {
+          "service": "s3",
+          "operation": "GetBucketVersioning",
+          "status": "error",
+          "error": "NoSuchBucket: An error occurred (NoSuchBucket) when calling the GetBucketVersioning operation: The specified bucket does not exist"
+        },
+        {
+          "service": "ec2",
+          "operation": "DescribeInstances",
+          "status": "success",
+          "n_items": {
+            "Reservations": 0
+          }
+        },
+        {
+          "service": "ec2",
+          "operation": "DescribeVolumes",
+          "status": "success",
+          "n_items": {
+            "Volumes": 0
+          }
+        }
+      ]
+    }
+  },
+  "scope": "Project resources in the selected region and dedicated global IAM resources; not a whole-account inventory. No successful host launch, binary build, or exact-zero-bill claim."
+}

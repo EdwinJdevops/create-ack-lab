@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-12-04T17:09:14.751906+00:00",
+  "scope": "Harness unit controls and syntax; cloud build transport not yet exercised",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "execution/native",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "compileall",
+        "-q",
+        "execution/native"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "cloud_adapter_sha256": "24f424db812d9d76b46099e739af472e818d3af129d1b3c2af80b7e104a4a0a9"
+}

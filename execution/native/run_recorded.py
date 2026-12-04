@@ -82,6 +82,9 @@ def main():
     p.add_argument('--min-free-gib', type=float, default=0)
     p.add_argument('command', nargs=argparse.REMAINDER)
     args = p.parse_args()
+    def interrupted(signum, frame):
+        raise InterruptedError('received '+signal.Signals(signum).name)
+    signal.signal(signal.SIGTERM, interrupted)
     command = args.command[1:] if args.command[:1] == ['--'] else args.command
     if not command or args.timeout <= 0 or args.checkpoint_every <= 0 or args.min_free_gib < 0:
         p.error('supply a command and positive timeout/checkpoint interval')
