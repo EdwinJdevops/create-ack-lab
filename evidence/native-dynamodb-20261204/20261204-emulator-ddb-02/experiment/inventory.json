@@ -1,0 +1,22 @@
+{
+  "TableNames": [
+    "ack-emulator"
+  ],
+  "ResponseMetadata": {
+    "RequestId": "87fEyhdvNlB0LAhMzB1R5KJYEWkO6ODBQfcijC8Cv3sqOkJ1sH3h",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "server": "Werkzeug/3.1.9 Python/3.12.16, amazon.com",
+      "date": "Fri, 04 Dec 2026 06:58:55 GMT",
+      "content-type": "application/x-amz-json-1.0",
+      "status": "200",
+      "x-amzn-requestid": "87fEyhdvNlB0LAhMzB1R5KJYEWkO6ODBQfcijC8Cv3sqOkJ1sH3h",
+      "x-amz-crc32": "2863415582",
+      "content-length": "32",
+      "access-control-allow-origin": "*",
+      "connection": "close"
+    },
+    "MaxAttemptsReached": true,
+    "RetryAttempts": 0
+  }
+}

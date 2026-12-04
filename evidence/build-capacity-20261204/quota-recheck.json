@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04",
+  "scope": "Read-only capacity recheck; no AWS provisioning",
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "quota": 1,
+    "request_statuses": [
+      {
+        "desired": 6,
+        "status": "CASE_OPENED",
+        "updated": "2026-11-26T10:14:07.358000+00:00"
+      }
+    ]
+  },
+  "api_calls": [
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "service-quotas",
+      "operation": "ListRequestedServiceQuotaChangeHistoryByQuota",
+      "status": "success",
+      "n_items": {
+        "RequestedQuotas": 1
+      }
+    }
+  ]
+}

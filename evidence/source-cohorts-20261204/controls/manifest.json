@@ -1,0 +1,63 @@
+{
+  "scope": "unit controls and reference reproduction; no new provider finding",
+  "commands": [
+    {
+      "name": "native-controls",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "execution/native",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started": "2026-12-04T07:03:40.968164+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "reference-tests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "started": "2026-12-04T07:03:41.122955+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "reference-replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "replay.py",
+        "--output",
+        "evidence/source-cohorts-20261204/controls/replay.json"
+      ],
+      "started": "2026-12-04T07:03:42.726381+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "reference-compare",
+      "argv": [
+        "cmp",
+        "evidence.json",
+        "evidence/source-cohorts-20261204/controls/replay.json"
+      ],
+      "started": "2026-12-04T07:03:44.286965+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started": "2026-12-04T07:03:44.289189+00:00",
+      "exit_code": 0
+    }
+  ]
+}

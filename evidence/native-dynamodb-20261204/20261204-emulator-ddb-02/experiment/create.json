@@ -1,0 +1,55 @@
+{
+  "TableDescription": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "pk",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "ack-emulator",
+    "KeySchema": [
+      {
+        "AttributeName": "pk",
+        "KeyType": "HASH"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-12-04T07:58:55.120000+01:00",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 0,
+    "ItemCount": 0,
+    "TableArn": "arn:aws:dynamodb:us-east-1:123456789012:table/ack-emulator",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST"
+    },
+    "LocalSecondaryIndexes": [],
+    "GlobalSecondaryIndexes": [],
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  },
+  "ResponseMetadata": {
+    "RequestId": "s4utgvUSkL5N5LdU7p9dxCLRCoSMBqQ7qZkY1PJiODu7NZ4mkugD",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "server": "Werkzeug/3.1.9 Python/3.12.16, amazon.com",
+      "date": "Fri, 04 Dec 2026 06:58:55 GMT",
+      "content-type": "application/x-amz-json-1.0",
+      "status": "200",
+      "x-amzn-requestid": "s4utgvUSkL5N5LdU7p9dxCLRCoSMBqQ7qZkY1PJiODu7NZ4mkugD",
+      "x-amz-crc32": "184449466",
+      "content-length": "710",
+      "access-control-allow-origin": "*",
+      "connection": "close"
+    },
+    "MaxAttemptsReached": true,
+    "RetryAttempts": 0
+  }
+}

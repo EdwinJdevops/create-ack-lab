@@ -1,0 +1,37 @@
+{
+  "started": "2026-12-04T06:58:45.450246+00:00",
+  "command": [
+    "../native-work/tools/moto-venv/bin/python",
+    "execution/native/emulator_dynamodb.py",
+    "--tools",
+    "../native-work/tools",
+    "--record",
+    "runs/20261204-emulator-ddb-02/experiment"
+  ],
+  "cwd": "/workspace/scratch/0c44f1740611/create-ack-lab",
+  "timeout_seconds": 120.0,
+  "inputs": [
+    {
+      "original": "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/run_recorded.py",
+      "snapshot": "harness/0-run_recorded.py",
+      "sha256": "4beb625fdbe727be0b7a677a9e13c8a5bb2eb92bb38df9e47f156fe654907f80"
+    },
+    {
+      "original": "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/emulator_dynamodb.py",
+      "snapshot": "harness/1-emulator_dynamodb.py",
+      "sha256": "397df957f112c4c6fd67f0b8c899268b71ac2b7e487a4fcddd57ceb1914e0220"
+    },
+    {
+      "original": "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/kms_experiment.py",
+      "snapshot": "harness/2-kms_experiment.py",
+      "sha256": "c1bc65d74e229e4847d2c81af20045e979866044f7a923fede13ffefae20e701"
+    }
+  ],
+  "minimum_free_gib": 2.0,
+  "status": "command completed",
+  "exit_code": 0,
+  "retention": "authenticated checkpoint saves",
+  "command_started": "2026-12-04T06:58:54.033489+00:00",
+  "finished": "2026-12-04T06:58:55.347921+00:00",
+  "inputs_unchanged": true
+}

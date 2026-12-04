@@ -1,0 +1,12 @@
+{
+  "scope": "Uninterrupted Moto DynamoDB API baseline; no controller behavior implied.",
+  "passed": true,
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "routes": ""
+  },
+  "process_returncode": 0,
+  "listener_closed": true
+}

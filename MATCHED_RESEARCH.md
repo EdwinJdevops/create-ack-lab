@@ -1,0 +1,100 @@
+# Matched source-cohort investigation
+
+4 December 2026. Implementation and execution: ChatGPT/Codex.
+
+This extends the accepted KMS evidence in NATIVE_REPORT.md. Prepared code is
+distinguished from executed results; this checkpoint does not validate PR #2265.
+
+## Sources and boundaries
+
+- Starting lab main: e9bcf03bdd2a71ad64a29bcdbb518c0156e0083d.
+- Clean provider base: 735590c0d4c328ab3502127c07a5e7c229769733.
+- Proposed patch: 31dd204828a849ca23012bb0e3a0c7885a7e6ebf, PR #2265,
+  authored by Ouisticram. It remains open and has three changed files, without
+  generated controllers. The exact fetched diff is retained under
+  evidence/source-cohorts-20261204.
+- DynamoDB Table uses NameAsIdentifier; KMS Key uses IdentifierFromProvider in
+  the base's config/externalname.go. These are source-derived classifications,
+  not proofs of ownership or recovery correctness.
+
+Boundary A is a committed Kubernetes pending update with its response withheld
+before external creation. Boundary B is a committed external creation with its
+response withheld before restart. The harness records them separately.
+
+## Executed emulator prerequisite
+
+The existing emulator-check.sh was inspected. It requires Docker and pins Amazon
+DynamoDB Local. Docker is unavailable here. That script was not executed and its
+emulator is not silently substituted in any claim about it.
+
+The native cohort instead uses Moto 5.2.6, as in the accepted KMS experiments.
+The uninterrupted native DynamoDB API check passed creation, description,
+independent inventory, deletion and process/listener cleanup. It ran inside a
+new user/network namespace with only loopback and no IPv4 routes. No AWS service
+was used. Full records are under evidence/native-dynamodb-20261204.
+
+The first preflight failed before starting Moto: the new checker incorrectly
+required a route-file header even when the route file was empty. The corrected
+check rejects actual route entries and accepts an empty route file. The failed
+run is preserved separately; it is not counted as an emulator execution.
+
+Moto omitted TableId in the measured create/describe metadata. The checker can
+corroborate a creation using its name and normalized creation timestamp. This
+is weaker than a globally unique service-assigned identity. Timestamp unit
+controls reject missing timezone information and check equivalent epoch/offset
+representations. Neither timestamps nor fixture intent tags establish ownership.
+
+## Build gate
+
+The earlier ordinary build failed with exhausted storage. The new bounded
+attempt uses build_staged.py to compile dependency batches and populate Go's
+normal cache before linking the unchanged provider target. It records every
+command, exit status, source diff, toolchain environment and module checksums.
+It uses the pinned Go 1.27.1 and a read-only module graph. A supervising recorder
+enforces a deadline and 2 GiB disk reserve. Changing build order is an experiment
+in reducing peak temporary storage, not evidence that compilation succeeded.
+
+At this checkpoint the staged base attempt is running. No successful clean
+binary, generated-controller verification or matched behavioral comparison is
+claimed. AWS's selected regional standard on-demand quota remains 1 vCPU; its
+existing request for 6 vCPUs remains CASE_OPENED. The read-only response is
+retained under evidence/build-capacity-20261204. No AWS resources were created.
+
+## Prepared, not executed
+
+generate_selected.go calls the actual provider configuration and pinned Upjet
+controller generator. Its baseline mode requires byte equality for cluster and
+namespaced Table, Key and BucketVersioning controllers. Patched output must be
+inspected and compiled before any patched behavior is attributed to it. This
+selected generation is not a full provider-package regeneration.
+
+dynamodb_experiment.py prepares uninterrupted, pending-acknowledgment, no-commit,
+committed-create, modeled stale-observation and conflicting-intent cases. It
+uses the real executable, API server and emulator. One modeled stale response
+replaces a successful backend DescribeTable response with ResourceNotFound;
+both responses are journaled. It is not natural emulator or live AWS consistency.
+Fixture intent tags are solely a test device. Conflicting fixture resources
+are disposable Moto tables, not shared infrastructure.
+
+verify_dynamodb.py checks raw ordering, component identity, baseline evidence,
+operation boundaries, independent inventory and cleanup. A bounded unfavorable
+recovery observation can remain a valid trace. Manual pending removal is
+recorded solely for cleanup and disqualifies autonomous-recovery claims.
+
+These prepared tools have not yet produced accepted provider results. The
+existing 17 native controls and three new timestamp controls pass. Their unit
+inputs are explicitly synthetic and are not provider experiments.
+
+## Conditions that reject conclusions
+
+- Unknown executable identity or mismatched source/dependency checksums.
+- Baseline generation differences that have not been explained and resolved.
+- No passing uninterrupted prerequisite for the same cohort and proxy path.
+- Missing journals, unmatched request/response records or a missed fault boundary.
+- A changed managed-resource UID, missing independent inventory or incomplete cleanup.
+- Interpreting a missing Ready observedGeneration as proof of staleness.
+- Inferring ownership from a matching name, fixture tag or successful Ready field.
+- Attributing dependency, emulator or harness differences to the upstream patch.
+
+Outside reproduction and approval for any upstream submission remain separate
+gates. A same-author rerun does not satisfy independent reproduction.

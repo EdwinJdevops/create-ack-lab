@@ -2,6 +2,10 @@
 
 3 December 2026. Engineering execution and report: ChatGPT/Codex.
 
+December 4 continuation: see [MATCHED_RESEARCH.md](MATCHED_RESEARCH.md) for the
+staged source-build attempt, executed DynamoDB emulator prerequisite and explicit
+separation of prepared tools from accepted provider results.
+
 ## Accepted, scoped finding
 
 The published KMS provider executable produced an additional external key after its first CreateKey committed, the successful response was withheld, and the provider process was killed and restarted. The managed resource then bound to the second key. Independent emulator inventory still showed the original key enabled and unbound.
