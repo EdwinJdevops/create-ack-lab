@@ -1,0 +1,18 @@
+=== RUN   TestIsDeterministicExternalName
+=== RUN   TestIsDeterministicExternalName/S3BucketPolicy
+=== RUN   TestIsDeterministicExternalName/NonDeterministicInstance
+=== RUN   TestIsDeterministicExternalName/NonDeterministicVpc
+=== RUN   TestIsDeterministicExternalName/UnknownResource
+=== RUN   TestIsDeterministicExternalName/S3BucketVersioning
+=== RUN   TestIsDeterministicExternalName/S3BucketPublicAccessBlock
+--- PASS: TestIsDeterministicExternalName (0.00s)
+    --- PASS: TestIsDeterministicExternalName/S3BucketPolicy (0.00s)
+    --- PASS: TestIsDeterministicExternalName/NonDeterministicInstance (0.00s)
+    --- PASS: TestIsDeterministicExternalName/NonDeterministicVpc (0.00s)
+    --- PASS: TestIsDeterministicExternalName/UnknownResource (0.00s)
+    --- PASS: TestIsDeterministicExternalName/S3BucketVersioning (0.00s)
+    --- PASS: TestIsDeterministicExternalName/S3BucketPublicAccessBlock (0.00s)
+=== RUN   TestLabAssignedIdentityExclusions
+--- PASS: TestLabAssignedIdentityExclusions (0.00s)
+PASS
+ok  	command-line-arguments	0.002s

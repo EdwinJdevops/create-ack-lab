@@ -1,0 +1,13 @@
+{
+  "harness/0-run_recorded.py": "4beb625fdbe727be0b7a677a9e13c8a5bb2eb92bb38df9e47f156fe654907f80",
+  "harness/1-check_classifier.py": "be6c164e89a2c4d559cca6dace490fe8c149b39fa446f9d3e6e48a870fcfaeec",
+  "run.json": "20c00c11f22b4ccd4e352a4f4fa30912dc3d48f75a6e0bd96083d92d4c9b1a9b",
+  "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/assigned_id_test.go": "a871b47e082e6202cc30972fb96f59fcd9362d6da2d1b1f9d1bf69b4263a1f12",
+  "tests/deterministic.go": "fc2394de6fdf266c18bc1391d6c54e1c7ed0a68b96d230f708aff18a8ed46b6a",
+  "tests/deterministic_test.go": "b35f0776454c83f2112483226c00fcaf42655fa8ec40ad26eee79aa1893fde12",
+  "tests/result.json": "003bf29320154ecf3bad96760fde14dbe97edfa07efe57c6be818168d975faa6",
+  "tests/tests.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/tests.stdout": "a589cbe824ef22a8879e166950b8b40f175e1d2d76941369e9c8de0134bd3abf"
+}

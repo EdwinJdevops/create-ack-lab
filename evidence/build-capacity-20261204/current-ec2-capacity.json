@@ -1,0 +1,57 @@
+{
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "quota": 1,
+    "active_instances": [],
+    "pricing": [
+      {
+        "sku": "ASDZTDFMC5425T7P",
+        "ondemand": {
+          "ASDZTDFMC5425T7P.JRTCKXETXF": {
+            "priceDimensions": {
+              "ASDZTDFMC5425T7P.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Hrs",
+                "endRange": "Inf",
+                "description": "$0.067 per On Demand Linux m3.medium Instance Hour",
+                "appliesTo": [],
+                "rateCode": "ASDZTDFMC5425T7P.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0670000000"
+                }
+              }
+            },
+            "sku": "ASDZTDFMC5425T7P",
+            "effectiveDate": "2026-12-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      }
+    ]
+  },
+  "api_calls": [
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "ec2",
+      "operation": "DescribeInstances",
+      "status": "success",
+      "n_items": {
+        "Reservations": 0
+      }
+    },
+    {
+      "service": "pricing",
+      "operation": "GetProducts",
+      "status": "success",
+      "n_items": {
+        "PriceList": 1
+      }
+    }
+  ]
+}

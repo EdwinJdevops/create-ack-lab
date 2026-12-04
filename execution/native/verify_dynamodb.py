@@ -74,6 +74,17 @@ def validate(directory, baseline, build):
     outcome = read(directory/'outcome.json')
     names = [x['TableName'] for x in outcome['inventory']]
     require(len(names) == len(set(names)), 'duplicate inventory rows')
+    intended_schema = any(x['TableName'] == 'ack-native' and x['KeySchema'] == [{'AttributeName':'pk','KeyType':'HASH'}] for x in outcome['inventory'])
+    require(intended_schema == manifest['intended_key_schema_present'], 'schema assessment disagrees with inventory')
+    conditions = outcome['managed'].get('status', {}).get('conditions') or []
+    ready = [c for c in conditions if c.get('type') == 'Ready']
+    synced = [c for c in conditions if c.get('type') == 'Synced']
+    require(len(ready) <= 1 and len(synced) <= 1, 'ambiguous readiness or reconciliation conditions')
+    generation = outcome['managed']['metadata'].get('generation')
+    synced_current = bool(synced and synced[0].get('status') == 'True' and type(generation) is int and generation > 0 and synced[0].get('observedGeneration') == generation and type(synced[0].get('observedGeneration')) is int)
+    ready_true = bool(ready and ready[0].get('status') == 'True')
+    bound = (outcome['managed']['metadata'].get('annotations') or {}).get('crossplane.io/external-name')
+    active_binding = sum(x['TableName'] == bound and x.get('TableStatus') == 'ACTIVE' for x in outcome['inventory']) == 1
     scenario = manifest['scenario']
     boundary = scenario not in ('baseline', 'api-proxied-baseline', 'conflicting-intent')
     if boundary:
@@ -82,7 +93,8 @@ def validate(directory, baseline, build):
         kills = events('provider_killed')
         require(len(recorded) == len(kills) == 1 and kills[0]['returncode'] == -9, 'controller restart cut missing')
         require(recorded[0]['seq'] < kills[0]['seq'], 'controller stopped before independent cut')
-        require(cut['managed']['metadata']['uid'] == outcome['managed']['metadata']['uid'], 'managed-resource identity changed')
+        uid = cut['managed']['metadata'].get('uid')
+        require(isinstance(uid, str) and bool(uid) and uid == outcome['managed']['metadata'].get('uid'), 'managed-resource identity absent or changed')
         annotations = cut['managed']['metadata'].get('annotations') or {}
         require(annotations.get('crossplane.io/external-name') == 'ack-native', 'deterministic external identity missing at cut')
         if scenario == 'pending-ack-lost':
@@ -114,9 +126,11 @@ def validate(directory, baseline, build):
             'provider_sha256': inputs['provider_sha256'], 'source_diff_sha256': inputs['source_diff_sha256'],
             'create_attempts': len(creates), 'successful_create_responses': len(replies),
             'distinct_terminal_table_names': names, 'terminal_observation': manifest['terminal_observation'],
-            'intended_key_schema_present': manifest['intended_key_schema_present'],
+            'intended_key_schema_present': intended_schema,
+            'ready_condition_status': ready[0].get('status') if ready else None,
+            'synced_true_for_current_generation': synced_current,
             'manual_intervention_for_cleanup': bool(manual),
-            'autonomous_recovery_claim_permitted': manifest['terminal_observation'] == 'stable ready binding observed' and manifest['intended_key_schema_present'] and not manual and scenario != 'conflicting-intent',
+            'autonomous_progress_observed': manifest['terminal_observation'] == 'stable ready binding observed' and ready_true and active_binding and intended_schema and synced_current and not manual and scenario != 'conflicting-intent',
             'ownership_verified': False, 'live_aws_behavior_established': False}
 
 

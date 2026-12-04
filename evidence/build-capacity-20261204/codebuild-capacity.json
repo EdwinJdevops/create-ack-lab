@@ -1,0 +1,430 @@
+{
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "quotas": [
+      {
+        "name": "Concurrently running builds for Linux GPU Small environment",
+        "value": 0,
+        "code": "L-F1FE1B52"
+      },
+      {
+        "name": "Concurrently running builds for Linux/Medium environment",
+        "value": 0,
+        "code": "L-2DC20C30"
+      },
+      {
+        "name": "Concurrently running builds for Linux/Small environment",
+        "value": 0,
+        "code": "L-9D07B6EF"
+      }
+    ],
+    "pricing": [
+      {
+        "attributes": {
+          "memory": "8 GiB",
+          "computeType": "general1.medium",
+          "vcpu": "4",
+          "usagetype": "USE1-Docker-Sec:Linux:g1.medium",
+          "locationType": "AWS Region",
+          "operatingSystem": "Linux",
+          "computeFamily": "OnDemand-Docker",
+          "regionCode": "us-east-1",
+          "servicecode": "CodeBuild",
+          "location": "US East (N. Virginia)",
+          "servicename": "CodeBuild",
+          "operation": "",
+          "architecture": "x86-64"
+        },
+        "ondemand": {
+          "3DGUHSGCYSVZK5SJ.JRTCKXETXF": {
+            "priceDimensions": {
+              "3DGUHSGCYSVZK5SJ.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "seconds",
+                "endRange": "Inf",
+                "description": "$0.00006 per second for Docker-Sec:Linux:g1.medium in US East (N. Virginia)",
+                "appliesTo": [],
+                "rateCode": "3DGUHSGCYSVZK5SJ.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0000600000"
+                }
+              }
+            },
+            "sku": "3DGUHSGCYSVZK5SJ",
+            "effectiveDate": "2026-08-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      },
+      {
+        "attributes": {
+          "memory": "7 GB",
+          "computeType": "reserved.x86-64.g1.medium",
+          "vcpu": "4",
+          "usagetype": "USE1-Build-Min:Linux:Reserved:x86-64.g1.medium",
+          "locationType": "AWS Region",
+          "operatingSystem": "Linux",
+          "computeFamily": "Reserved-EC2",
+          "regionCode": "us-east-1",
+          "servicecode": "CodeBuild",
+          "location": "US East (N. Virginia)",
+          "servicename": "CodeBuild",
+          "operation": "",
+          "architecture": "x86-64"
+        },
+        "ondemand": {
+          "46U5JFHC2B3RKUMQ.JRTCKXETXF": {
+            "priceDimensions": {
+              "46U5JFHC2B3RKUMQ.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "minutes",
+                "endRange": "Inf",
+                "description": "AWS CodeBuild - Build minutes on Reserved capacity for Linux x86-64 g1.medium in US East (N. Virginia)",
+                "appliesTo": [],
+                "rateCode": "46U5JFHC2B3RKUMQ.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0060000000"
+                }
+              }
+            },
+            "sku": "46U5JFHC2B3RKUMQ",
+            "effectiveDate": "2026-08-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      },
+      {
+        "attributes": {
+          "memory": "7 GB",
+          "computeType": "general1.medium",
+          "vcpu": "4",
+          "usagetype": "USE1-Build-Min:Linux:g1.medium",
+          "locationType": "AWS Region",
+          "operatingSystem": "Linux",
+          "computeFamily": "OnDemand-EC2",
+          "regionCode": "us-east-1",
+          "servicecode": "CodeBuild",
+          "location": "US East (N. Virginia)",
+          "servicename": "CodeBuild",
+          "operation": "",
+          "architecture": "x86-64"
+        },
+        "ondemand": {
+          "4ZQKRUHAFVQH8MBM.JRTCKXETXF": {
+            "priceDimensions": {
+              "4ZQKRUHAFVQH8MBM.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "minutes",
+                "endRange": "Inf",
+                "description": "AWS CodeBuild - Build minutes on build.general1.medium - US East (Northern Virginia)",
+                "appliesTo": [],
+                "rateCode": "4ZQKRUHAFVQH8MBM.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0100000000"
+                }
+              }
+            },
+            "sku": "4ZQKRUHAFVQH8MBM",
+            "effectiveDate": "2026-08-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      },
+      {
+        "attributes": {
+          "memory": "8 GiB",
+          "computeType": "reserved.arm.g1.medium",
+          "vcpu": "4",
+          "usagetype": "USE1-Build-Min:Linux:Reserved:arm.g1.medium",
+          "locationType": "AWS Region",
+          "operatingSystem": "Linux",
+          "computeFamily": "Reserved-EC2",
+          "regionCode": "us-east-1",
+          "servicecode": "CodeBuild",
+          "location": "US East (N. Virginia)",
+          "servicename": "CodeBuild",
+          "operation": "",
+          "architecture": "Arm64"
+        },
+        "ondemand": {
+          "52DU2QGBSTXEBUY4.JRTCKXETXF": {
+            "priceDimensions": {
+              "52DU2QGBSTXEBUY4.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "minutes",
+                "endRange": "Inf",
+                "description": "AWS CodeBuild - Build minutes on  reserved.arm.g1.medium in US East (N. Virginia)",
+                "appliesTo": [],
+                "rateCode": "52DU2QGBSTXEBUY4.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0042000000"
+                }
+              }
+            },
+            "sku": "52DU2QGBSTXEBUY4",
+            "effectiveDate": "2026-08-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      },
+      {
+        "attributes": {
+          "memory": "8 GiB",
+          "computeType": "arm1.medium",
+          "vcpu": "4",
+          "usagetype": "USE1-Build-Min:ARM:g1.medium",
+          "locationType": "AWS Region",
+          "operatingSystem": "Linux",
+          "computeFamily": "OnDemand-EC2",
+          "regionCode": "us-east-1",
+          "servicecode": "CodeBuild",
+          "location": "US East (N. Virginia)",
+          "servicename": "CodeBuild",
+          "operation": "",
+          "architecture": "Arm64"
+        },
+        "ondemand": {
+          "8QDB5RFW8XUGMW8Q.JRTCKXETXF": {
+            "priceDimensions": {
+              "8QDB5RFW8XUGMW8Q.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "minutes",
+                "endRange": "Inf",
+                "description": "AWS CodeBuild - Build minutes on arm1.medium in US East (N. Virginia)",
+                "appliesTo": [],
+                "rateCode": "8QDB5RFW8XUGMW8Q.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0070000000"
+                }
+              }
+            },
+            "sku": "8QDB5RFW8XUGMW8Q",
+            "effectiveDate": "2026-08-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      },
+      {
+        "attributes": {
+          "memory": "4 GiB",
+          "computeType": "reserved.linux.t4g.medium",
+          "vcpu": "2",
+          "instanceType": "t4g.medium",
+          "usagetype": "USE1-Build-Min:Linux:Reserved:t4g.medium",
+          "locationType": "AWS Region",
+          "operatingSystem": "Linux",
+          "computeFamily": "Reserved-EC2-Custom",
+          "regionCode": "us-east-1",
+          "servicecode": "CodeBuild",
+          "location": "US East (N. Virginia)",
+          "servicename": "CodeBuild",
+          "operation": "",
+          "architecture": "arm"
+        },
+        "ondemand": {
+          "AY32UPV23CWQCNG8.JRTCKXETXF": {
+            "priceDimensions": {
+              "AY32UPV23CWQCNG8.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "minutes",
+                "endRange": "Inf",
+                "description": "$0.00101 per minutes for USE1-Build-Min:Linux:Reserved:t4g.medium in US East (N. Virginia)",
+                "appliesTo": [],
+                "rateCode": "AY32UPV23CWQCNG8.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0010100000"
+                }
+              }
+            },
+            "sku": "AY32UPV23CWQCNG8",
+            "effectiveDate": "2026-08-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      },
+      {
+        "attributes": {
+          "memory": "8 GiB",
+          "computeType": "arm1.medium",
+          "vcpu": "4",
+          "usagetype": "USE1-Docker-Sec:ARM:g1.medium",
+          "locationType": "AWS Region",
+          "operatingSystem": "Linux",
+          "computeFamily": "OnDemand-Docker",
+          "regionCode": "us-east-1",
+          "servicecode": "CodeBuild",
+          "location": "US East (N. Virginia)",
+          "servicename": "CodeBuild",
+          "operation": "",
+          "architecture": "Arm64"
+        },
+        "ondemand": {
+          "P79G9Q8WRBF7VXW5.JRTCKXETXF": {
+            "priceDimensions": {
+              "P79G9Q8WRBF7VXW5.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "seconds",
+                "endRange": "Inf",
+                "description": "$0.00006 per second for Docker-Sec:ARM:g1.medium in US East (N. Virginia)",
+                "appliesTo": [],
+                "rateCode": "P79G9Q8WRBF7VXW5.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0000600000"
+                }
+              }
+            },
+            "sku": "P79G9Q8WRBF7VXW5",
+            "effectiveDate": "2026-08-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      },
+      {
+        "attributes": {
+          "memory": "8 GiB",
+          "computeType": "general1.medium",
+          "vcpu": "4",
+          "usagetype": "USE1-Sandbox-Sec:Linux:g1.medium",
+          "locationType": "AWS Region",
+          "operatingSystem": "Linux",
+          "computeFamily": "Sandbox",
+          "regionCode": "us-east-1",
+          "servicecode": "CodeBuild",
+          "location": "US East (N. Virginia)",
+          "servicename": "CodeBuild",
+          "operation": "",
+          "architecture": "x86-64"
+        },
+        "ondemand": {
+          "SGHPMAAVM99C289U.JRTCKXETXF": {
+            "priceDimensions": {
+              "SGHPMAAVM99C289U.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "seconds",
+                "endRange": "Inf",
+                "description": "$0.00005 per second for Sandbox-Sec:Linux:g1.medium in US East (N. Virginia)",
+                "appliesTo": [],
+                "rateCode": "SGHPMAAVM99C289U.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0000500000"
+                }
+              }
+            },
+            "sku": "SGHPMAAVM99C289U",
+            "effectiveDate": "2026-08-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      },
+      {
+        "attributes": {
+          "memory": "8 GiB",
+          "computeType": "arm1.medium",
+          "vcpu": "4",
+          "usagetype": "USE1-Sandbox-Sec:ARM:g1.medium",
+          "locationType": "AWS Region",
+          "operatingSystem": "Linux",
+          "computeFamily": "Sandbox",
+          "regionCode": "us-east-1",
+          "servicecode": "CodeBuild",
+          "location": "US East (N. Virginia)",
+          "servicename": "CodeBuild",
+          "operation": "",
+          "architecture": "Arm64"
+        },
+        "ondemand": {
+          "SYNH93E7A4Z3ZY2U.JRTCKXETXF": {
+            "priceDimensions": {
+              "SYNH93E7A4Z3ZY2U.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "seconds",
+                "endRange": "Inf",
+                "description": "$0.00005 per second for Sandbox-Sec:ARM:g1.medium in US East (N. Virginia)",
+                "appliesTo": [],
+                "rateCode": "SYNH93E7A4Z3ZY2U.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0000500000"
+                }
+              }
+            },
+            "sku": "SYNH93E7A4Z3ZY2U",
+            "effectiveDate": "2026-08-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      },
+      {
+        "attributes": {
+          "memory": "4 GiB",
+          "computeType": "reserved.linux.t3a.medium",
+          "vcpu": "2",
+          "instanceType": "t3a.medium",
+          "usagetype": "USE1-Build-Min:Linux:Reserved:t3a.medium",
+          "locationType": "AWS Region",
+          "operatingSystem": "Linux",
+          "computeFamily": "Reserved-EC2-Custom",
+          "regionCode": "us-east-1",
+          "servicecode": "CodeBuild",
+          "location": "US East (N. Virginia)",
+          "servicename": "CodeBuild",
+          "operation": "",
+          "architecture": "x86-64"
+        },
+        "ondemand": {
+          "T83X9J4X6QZJHQCU.JRTCKXETXF": {
+            "priceDimensions": {
+              "T83X9J4X6QZJHQCU.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "minutes",
+                "endRange": "Inf",
+                "description": "$0.00113 per minutes for USE1-Build-Min:Linux:Reserved:t3a.medium in US East (N. Virginia)",
+                "appliesTo": [],
+                "rateCode": "T83X9J4X6QZJHQCU.JRTCKXETXF.6YS6EN2CT7",
+                "beginRange": "0",
+                "pricePerUnit": {
+                  "USD": "0.0011300000"
+                }
+              }
+            },
+            "sku": "T83X9J4X6QZJHQCU",
+            "effectiveDate": "2026-08-01T00:00:00Z",
+            "offerTermCode": "JRTCKXETXF",
+            "termAttributes": {}
+          }
+        }
+      }
+    ]
+  },
+  "warning": "Pagination warning: pricing:GetProducts was capped at 1000 items and the result is PARTIAL — more results exist. The resume token is in the result under NextToken; pass it back in that same parameter to continue.",
+  "api_calls": [
+    {
+      "service": "service-quotas",
+      "operation": "ListServiceQuotas",
+      "status": "success",
+      "n_items": {
+        "Quotas": 31
+      }
+    },
+    {
+      "service": "pricing",
+      "operation": "GetProducts",
+      "status": "success",
+      "n_items": {
+        "PriceList": 1000
+      },
+      "truncated": "max_items",
+      "next_token": {
+        "NextToken": "AAMA-EFRSURBSGhjcnRkSEVFdzNKZlFKYUZHNlFZM0MxMThnS1hVSzBXa0ZESjhyYUQ4U1R3SFZ5OGRESGNCWlZlcVpvNFlIb0lhdkFBQUFmakI4QmdrcWhraUc5dzBCQndhZ2J6QnRBZ0VBTUdnR0NTcUdTSWIzRFFFSEFUQWVCZ2xnaGtnQlpRTUVBUzR3RVFRTVZsdUpFc3dTYlZRSUw2T0pBZ0VRZ0R1NWp4MWZSb3d2QVhIUEF5NEZXRnV4YnRBR043bkRwZ0d0MEtNRDBwN2dUMkhHOHdKcFkxcTUwb01tYlR4SGxmdzVxbHc2Rndza0VMSkZFQT09fWCzgpJg7OBN-iSUBtKSPEOUnX0KN_wGylNsqZQq_FWKFiCpzr5yVoCUJSs66gJqczE5feDFZA52w_aosRu4eRQtdb0HmWGNWrwxBOFWcUicg3ctcLYQNAB2yuabrSjaMnkDzfNmYMQsHSM3BzarzxA4Bj5zqQbNro0DWQIU"
+      }
+    }
+  ]
+}

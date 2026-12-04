@@ -54,11 +54,34 @@ It uses the pinned Go 1.27.1 and a read-only module graph. A supervising recorde
 enforces a deadline and 2 GiB disk reserve. Changing build order is an experiment
 in reducing peak temporary storage, not evidence that compilation succeeded.
 
-At this checkpoint the staged base attempt is running. No successful clean
-binary, generated-controller verification or matched behavioral comparison is
-claimed. AWS's selected regional standard on-demand quota remains 1 vCPU; its
+The staged attempt was stopped at 07:23:50 UTC (08:23:50 Lagos) when the 2 GiB
+reserve was reached during dependency batch 40. The outer recorder reports
+exit -15 and unchanged input sources. No provider link occurred. Its verified
+final checkpoint is retained under evidence/source-cohorts-20261204/staged-base-01.
+The inner build record still said prepared because SIGTERM terminated Python
+before its final status write. The builder now handles SIGTERM and records an
+interrupted outcome; a real process-signal control with an explicitly synthetic
+compiler stub verifies that failure path. This is not a provider experiment.
+
+The later workspace restart restored its initial files and discarded the
+disposable compiler cache. Committed code and saved run checkpoints were
+recovered; unsaved scratch changes are not claimed as preserved. Repeating the
+same build in this storage configuration is not an accepted capacity solution.
+No successful clean binary, generated-controller verification or matched
+behavioral comparison is claimed. AWS's selected regional standard on-demand quota remains 1 vCPU; its
 existing request for 6 vCPUs remains CASE_OPENED. The read-only response is
 retained under evidence/build-capacity-20261204. No AWS resources were created.
+
+The recovered pure-classifier execution passed the exact upstream tests plus
+assigned-ID and unknown-type exclusions. Source hashes, test output and the
+executed helper are under evidence/source-cohorts-20261204/classifier-01. This
+does not prove that generated controllers or the reconciler retain the guard.
+
+The later regional CodeBuild check returned zero concurrent Linux/Small and
+Linux/Medium build quotas. Its pricing lookup was partial and is not used as a
+complete pricing inventory. EC2 still reports a 1-vCPU standard on-demand quota
+and no active instances in us-east-1. An m3.medium execution candidate fits that
+vCPU count; price and offering metadata do not establish successful provisioning.
 
 ## Prepared, not executed
 
@@ -82,8 +105,11 @@ recovery observation can remain a valid trace. Manual pending removal is
 recorded solely for cleanup and disqualifies autonomous-recovery claims.
 
 These prepared tools have not yet produced accepted provider results. The
-existing 17 native controls and three new timestamp controls pass. Their unit
-inputs are explicitly synthetic and are not provider experiments.
+21 native controls pass, including timestamp and termination controls. Their
+unit inputs are explicitly synthetic and are not provider experiments. The
+DynamoDB verifier now reports readiness, current-generation Synced status and
+inventory schema separately; a stable Ready field alone does not establish
+autonomous progress.
 
 ## Conditions that reject conclusions
 

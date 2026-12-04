@@ -1,0 +1,34 @@
+{
+  "started": "2026-12-04T07:05:33.483783+00:00",
+  "command": [
+    "python3",
+    "execution/native/check_classifier.py",
+    "--source",
+    "../provider-source",
+    "--tools",
+    "../native-work/tools",
+    "--record",
+    "runs/20261204-classifier-01/tests"
+  ],
+  "cwd": "/workspace/scratch/0c44f1740611/create-ack-lab",
+  "timeout_seconds": 180.0,
+  "inputs": [
+    {
+      "original": "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/run_recorded.py",
+      "snapshot": "harness/0-run_recorded.py",
+      "sha256": "4beb625fdbe727be0b7a677a9e13c8a5bb2eb92bb38df9e47f156fe654907f80"
+    },
+    {
+      "original": "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/check_classifier.py",
+      "snapshot": "harness/1-check_classifier.py",
+      "sha256": "be6c164e89a2c4d559cca6dace490fe8c149b39fa446f9d3e6e48a870fcfaeec"
+    }
+  ],
+  "minimum_free_gib": 2.0,
+  "status": "command completed",
+  "exit_code": 0,
+  "retention": "authenticated checkpoint saves",
+  "command_started": "2026-12-04T07:05:41.155109+00:00",
+  "finished": "2026-12-04T07:05:43.421927+00:00",
+  "inputs_unchanged": true
+}

@@ -1,0 +1,12 @@
+test_before_create_worlds_leave_no_cloud_resource (test_replay.ReplayTest.test_before_create_worlds_leave_no_cloud_resource) ... ok
+test_lost_create_ack_has_same_controller_view_but_different_cloud_state (test_replay.ReplayTest.test_lost_create_ack_has_same_controller_view_but_different_cloud_state) ... ok
+test_named_resource_converges_after_every_fault (test_replay.ReplayTest.test_named_resource_converges_after_every_fault) ... ok
+test_opaque_id_guard_prevents_second_commit_and_oracle_catches_blind_retry (test_replay.ReplayTest.test_opaque_id_guard_prevents_second_commit_and_oracle_catches_blind_retry) ... ok
+test_oracle_rejects_ready_for_missing_or_wrong_schema (test_replay.ReplayTest.test_oracle_rejects_ready_for_missing_or_wrong_schema) ... ok
+test_same_name_and_schema_do_not_prove_ownership (test_replay.ReplayTest.test_same_name_and_schema_do_not_prove_ownership) ... ok
+test_stale_read_checks_identity_after_conflict (test_replay.ReplayTest.test_stale_read_checks_identity_after_conflict) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.543s
+
+OK

@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 
 
@@ -87,6 +88,10 @@ def main():
         if result.returncode:
             raise RuntimeError(f'{label} failed with exit status {result.returncode}')
 
+    def interrupted(signum, frame):
+        raise InterruptedError('received '+signal.Signals(signum).name)
+
+    signal.signal(signal.SIGTERM, interrupted)
     save()
     try:
         run('toolchain', [go, 'version'])
