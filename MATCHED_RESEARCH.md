@@ -100,9 +100,13 @@ created. Shared network configuration was not changed. These statements do not
 assert an exact zero bill. Selected API responses, with account and network
 parameters omitted, are retained under evidence/build-capacity-20261204.
 
-The local executor subsequently became unavailable with environment_offline.
-The final repository cleanup therefore used GitHub directly. No new build or
-post-cleanup test run is claimed during that outage.
+The local executor temporarily became unavailable with environment_offline.
+Repository cleanup continued through GitHub. After the executor recovered,
+the final active harness passed all 22 native controls, all 7 reference tests,
+byte-identical replay, syntax compilation and whitespace checks. Commands,
+exit statuses and raw outputs are retained under
+evidence/source-cohorts-20261204/final-cleanup-controls. No provider build was
+executed during this cleanup.
 
 ## Prepared, not executed
 
@@ -139,9 +143,28 @@ from the active execution directory and preserved on branch
 prototype/cloud-build-transport-20261204 at a5c4ce29c05a81c13c3589260bc2165bccd83287.
 The historical cloud-handoff-controls manifest still identifies the tested
 source state, including that prototype's hash. Its archived outputs are kept
-unchanged. The 22 controls ran before this documentation-only cleanup and
-removal of the unused adapter; they were not rerun after the executor outage.
-Cloud transport integration has not passed validation.
+unchanged. The final-cleanup-controls record separately captures the successful
+rerun after removing the unused adapter. Cloud transport integration has not
+passed validation.
+
+## Open execution gates
+
+1. Obtain sufficient build capacity and finish a clean, pinned base executable.
+   The local staged build and EC2 launch both failed; neither is a completed gate.
+2. Execute baseline generation with byte equality, generate the proposed patch,
+   verify the actual controller options, and compile matched patched and base
+   executables with the same dependency set and build flags.
+3. Pass uninterrupted DynamoDB reconciliation with each actual executable and
+   proxy path before fault experiments. Full Crossplane core/package deployment
+   also remains unexecuted; native reconciler tests do not establish that gate.
+4. Execute the two persistence boundaries, no-commit, stale-observation and
+   conflicting-intent cases. Verify independent inventory, binding, cleanup and
+   assigned-ID safeguards. The prepared DynamoDB verifier still needs validation
+   against these actual traces, including conflict and cleanup boundaries.
+5. Obtain independent reproduction. The preserved same-author KMS repeats do
+   not satisfy this requirement.
+6. Prepare conclusions and a regression proposal from accepted traces. Any
+   upstream submission still requires explicit publication approval.
 
 ## Conditions that reject conclusions
 
