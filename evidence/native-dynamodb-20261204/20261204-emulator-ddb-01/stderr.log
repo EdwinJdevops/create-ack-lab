@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/emulator_dynamodb.py", line 69, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/emulator_dynamodb.py", line 31, in main
+    raise RuntimeError('isolated loopback namespace required')
+RuntimeError: isolated loopback namespace required

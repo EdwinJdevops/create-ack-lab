@@ -1,0 +1,8 @@
+{
+  "namespace": "net:[4026532491]",
+  "parent_namespace": "net:[4026532566]",
+  "interfaces": [
+    "lo"
+  ],
+  "routes": ""
+}

@@ -1,0 +1,10 @@
+{
+  "library_file_id": "libfile_73a543bb90508191b6f56b3eea611894",
+  "current_version_number": 1,
+  "status": "succeeded",
+  "local_metadata_applied": true,
+  "archive_sha256": "582d91fb5bd389d433ddfc8861428325acf480685e019ea3cb22df63c06e0dfb",
+  "archive": "/workspace/scratch/0c44f1740611/create-ack-lab/runs/20261204-emulator-ddb-01.zip",
+  "saved_at": "2026-12-04T06:57:59.220443+00:00",
+  "run_status": "command failed or timed out"
+}

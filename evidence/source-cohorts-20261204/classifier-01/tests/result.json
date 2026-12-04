@@ -1,0 +1,18 @@
+{
+  "scope": "Run the exact upstream classifier's tests and assigned-ID exclusions.\n\nThis isolates a pure helper. It is not generated-controller or runtime evidence.\n",
+  "upstream_revision": "31dd204828a849ca23012bb0e3a0c7885a7e6ebf",
+  "upstream_files_sha256": {
+    "deterministic.go": "fc2394de6fdf266c18bc1391d6c54e1c7ed0a68b96d230f708aff18a8ed46b6a",
+    "deterministic_test.go": "b35f0776454c83f2112483226c00fcaf42655fa8ec40ad26eee79aa1893fde12"
+  },
+  "argv": [
+    "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+    "test",
+    "-v",
+    "-count=1",
+    "deterministic.go",
+    "deterministic_test.go",
+    "assigned_id_test.go"
+  ],
+  "exit_code": 0
+}

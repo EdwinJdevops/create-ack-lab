@@ -1,0 +1,39 @@
+{
+  "started": "2026-12-04T06:48:49.345855+00:00",
+  "command": [
+    "python3",
+    "execution/native/build_staged.py",
+    "--source",
+    "../provider-source",
+    "--tools",
+    "../native-work/tools",
+    "--record",
+    "runs/20261204-staged-base-01/build",
+    "--revision",
+    "735590c0d4c328ab3502127c07a5e7c229769733",
+    "--output",
+    "../native-work/tools/provider-base-dynamodb"
+  ],
+  "cwd": "/workspace/scratch/0c44f1740611/create-ack-lab",
+  "timeout_seconds": 3600.0,
+  "inputs": [
+    {
+      "original": "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/run_recorded.py",
+      "snapshot": "harness/0-run_recorded.py",
+      "sha256": "4beb625fdbe727be0b7a677a9e13c8a5bb2eb92bb38df9e47f156fe654907f80"
+    },
+    {
+      "original": "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/build_staged.py",
+      "snapshot": "harness/1-build_staged.py",
+      "sha256": "3c4b67cfe434380ab507b8f3584af557a585befadba4495e834f163bc06e58ec"
+    }
+  ],
+  "minimum_free_gib": 2.0,
+  "status": "command failed or timed out",
+  "exit_code": -15,
+  "retention": "authenticated checkpoint saves",
+  "command_started": "2026-12-04T06:48:57.064307+00:00",
+  "failure": "minimum free disk reserve reached",
+  "finished": "2026-12-04T07:23:50.589706+00:00",
+  "inputs_unchanged": true
+}
