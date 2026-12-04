@@ -105,11 +105,19 @@ recovery observation can remain a valid trace. Manual pending removal is
 recorded solely for cleanup and disqualifies autonomous-recovery claims.
 
 These prepared tools have not yet produced accepted provider results. The
-21 native controls pass, including timestamp and termination controls. Their
+22 native controls pass, including timestamp and termination controls. Their
 unit inputs are explicitly synthetic and are not provider experiments. The
 DynamoDB verifier now reports readiness, current-generation Synced status and
 inventory schema separately; a stable Ready field alone does not establish
 autonomous progress.
+
+The recorder's own SIGTERM path now also stops its separate child process
+group. A real process control verifies that the child is reaped and the run is
+recorded as interrupted. The optional cloud_build.py adapter preserves recorder
+archives in a dedicated versioned S3 bucket using the host's scoped role. Its
+transport remains unverified until an actual host execution and artifact
+readback succeed. It refuses account credential environment variables and root
+OS execution. Private account resource inventory is kept separately from Git.
 
 ## Conditions that reject conclusions
 
