@@ -7,6 +7,7 @@ Cache warming changes execution order, not provider source or dependencies.
 """
 import argparse
 import datetime
+import gzip
 import hashlib
 import json
 import os
@@ -31,6 +32,12 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--batch-size', type=int, default=64)
     parser.add_argument('--diff-sha256')
+    parser.add_argument('--module-cache', type=Path,
+                        help='Place downloaded modules on a separate filesystem')
+    parser.add_argument('--no-dwarf', action='store_true',
+                        help='Suppress debug metadata; use identically across compared cohorts')
+    parser.add_argument('--bundle-binary', action='store_true',
+                        help='Include a verified compressed executable in the recorded checkpoint')
     args = parser.parse_args()
     if args.batch_size <= 0:
         parser.error('batch size must be positive')
@@ -55,9 +62,11 @@ def main():
     settings = {'GOTOOLCHAIN': 'local', 'GOMAXPROCS': '2', 'GOMEMLIMIT': '2GiB',
                 'GOGC': '50', 'GOFLAGS': '-mod=readonly -p=1',
                 'GOPROXY': 'https://proxy.golang.org', 'GOSUMDB': 'sum.golang.org'}
+    if args.no_dwarf:
+        settings['GOFLAGS'] += ' -gcflags=all=-dwarf=false'
     for variable, name in [('GOMODCACHE', 'gomod'), ('GOCACHE', 'gocache'), ('GOTMPDIR', 'gotmp')]:
-        path = tools/name
-        path.mkdir(exist_ok=True)
+        path = args.module_cache.resolve() if variable == 'GOMODCACHE' and args.module_cache else tools/name
+        path.mkdir(parents=True, exist_ok=True)
         settings[variable] = str(path)
     env = {**os.environ, **settings}
     go = str(tools/'go/go/bin/go')
@@ -66,6 +75,7 @@ def main():
              'source_diff_sha256': hashlib.sha256(diff).hexdigest(),
              'go_mod_sha256': sha(source/'go.mod'), 'go_sum_sha256': sha(source/'go.sum'),
              'settings': settings, 'target': args.target, 'batch_size': args.batch_size,
+             'debug_metadata_suppressed': args.no_dwarf,
              'status': 'prepared; no build success claim', 'stages': []}
 
     def save():
@@ -101,13 +111,27 @@ def main():
         state['dependency_package_count'] = len(packages)
         for offset in range(0, len(packages), args.batch_size):
             run(f'warm-{offset//args.batch_size:04d}', [go, 'build', *packages[offset:offset+args.batch_size]])
-        run('provider', [go, 'build', '-o', str(output), args.target])
+        link_flags = ['-ldflags=-s -w'] if args.no_dwarf else []
+        run('provider', [go, 'build', *link_flags, '-o', str(output), args.target])
         run('buildinfo', [go, 'version', '-m', str(output)])
         if git('diff', 'HEAD', '--binary') != diff or git('status', '--porcelain').decode() != status:
             raise RuntimeError('source changed while building')
         if sha(source/'go.mod') != state['go_mod_sha256'] or sha(source/'go.sum') != state['go_sum_sha256']:
             raise RuntimeError('dependency manifest changed while building')
-        state.update(status='build completed; behavior not tested', binary_sha256=sha(output), binary_bytes=output.stat().st_size)
+        binary_sha256 = sha(output)
+        if args.bundle_binary:
+            compressed = record/'provider.gz'
+            temporary = record/'provider.gz.pending'
+            with output.open('rb') as original, gzip.open(temporary, 'wb', compresslevel=1) as target:
+                shutil.copyfileobj(original, target, 1024*1024)
+            with gzip.open(temporary, 'rb') as stream:
+                if hashlib.file_digest(stream, 'sha256').hexdigest() != binary_sha256:
+                    raise RuntimeError('compressed executable checksum mismatch')
+            temporary.replace(compressed)
+            state.update(binary_archive=compressed.name,
+                         binary_archive_sha256=sha(compressed),
+                         binary_archive_bytes=compressed.stat().st_size)
+        state.update(status='build completed; behavior not tested', binary_sha256=binary_sha256, binary_bytes=output.stat().st_size)
     except BaseException as error:
         state.update(status='failed or interrupted; no build success claim', error=str(error))
         raise

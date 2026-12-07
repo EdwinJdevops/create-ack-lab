@@ -1,0 +1,11 @@
+create-ack-lab
+
+The original lab harness is licensed under Apache-2.0. Retained third-party
+source snapshots and dependencies keep their original licenses and notices.
+Provider source: https://github.com/crossplane-contrib/provider-upjet-aws
+Pinned source: 735590c0d4c328ab3502127c07a5e7c229769733
+Provider NOTICE: https://github.com/crossplane-contrib/provider-upjet-aws/blob/735590c0d4c328ab3502127c07a5e7c229769733/NOTICE
+
+Original issue #2251 and proposed patch #2265: Ouisticram.
+Implementation and execution of the December engineering checkpoints:
+ChatGPT/Codex, as described in the corresponding reports.
