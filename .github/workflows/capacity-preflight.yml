@@ -1,0 +1,41 @@
+name: Build capacity preflight
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/compact-storage-20261207]
+    paths: [.github/workflows/capacity-preflight.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: capacity-preflight-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  capacity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Record actual runner capacity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, json, os, pathlib, shutil
+          paths = {key: os.environ[key] for key in ('GITHUB_WORKSPACE', 'RUNNER_TEMP')}
+          result = {
+              'scope': 'Runner capacity only; no provider build or recovery experiment',
+              'recorded_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'workflow_sha': os.environ['GITHUB_SHA'],
+              'runner_os': os.environ['RUNNER_OS'],
+              'runner_arch': os.environ['RUNNER_ARCH'],
+              'runner_image_version': os.environ.get('ImageVersion'),
+              'cpu_count': os.cpu_count(),
+              'kernel': list(os.uname()),
+              'meminfo': pathlib.Path('/proc/meminfo').read_text(),
+              'filesystems': {key: {'path': path, **shutil.disk_usage(path)._asdict()} for key, path in paths.items()},
+          }
+          print(json.dumps(result, indent=2))
+          PY

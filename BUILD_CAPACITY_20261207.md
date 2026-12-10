@@ -103,5 +103,6 @@ controls passed again.
 A new run, 20261210-compact-base-01, was started with the same compiler flags,
 deadline and disk reserve, reusing the retained compiled cache and reacquiring
 modules in a new memory-backed directory. No outcome is claimed before its
-final records exist. Approval to save the reviewed evidence privately remains
-pending; no new evidence upload is attempted while it is pending.
+final records exist. The user subsequently approved private checkpoint saves.
+The first reviewed checkpoint and a later replacement were saved successfully
+under the same file identity; these are running checkpoints, not completed builds.
