@@ -1,0 +1,156 @@
+name: Pinned provider source build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/provider-source-build.yml]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pinned-provider-base
+  cancel-in-progress: false
+
+jobs:
+  base:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    outputs:
+      cache_key: ${{ steps.bundle.outputs.cache_key }}
+      bundle_sha256: ${{ steps.bundle.outputs.bundle_sha256 }}
+      binary_sha256: ${{ steps.bundle.outputs.binary_sha256 }}
+    steps:
+      - name: Check out exact lab source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify capacity and included cache limit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, pathlib, shutil, urllib.request
+          endpoint = os.environ['GITHUB_API_URL'] + '/repos/' + os.environ['GITHUB_REPOSITORY']
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10'}
+          def get(path):
+              with urllib.request.urlopen(urllib.request.Request(endpoint + path, headers=headers), timeout=30) as response:
+                  return json.load(response)
+          repository = get('')
+          limit = get('/actions/cache/storage-limit')
+          if repository['private'] or not 2 <= limit['max_cache_size_gb'] <= 10:
+              raise RuntimeError('Public repository with a cache limit within the included 10 GiB is required; no setting will be changed')
+          usage = shutil.disk_usage('.')
+          if usage.free < 32 * 1024**3:
+              raise RuntimeError('Insufficient measured disk capacity; provider build not started')
+          out = pathlib.Path('runs'); out.mkdir(exist_ok=True)
+          record = {'recorded_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'scope': 'Capacity and cache-budget prerequisite only', 'lab_sha': os.environ['GITHUB_SHA'], 'runner_image_version': os.environ.get('ImageVersion'), 'cpu_count': os.cpu_count(), 'meminfo': pathlib.Path('/proc/meminfo').read_text(), 'disk_bytes': usage._asdict(), 'cache_limit': limit}
+          (out / 'github-capacity.json').write_text(json.dumps(record, indent=2) + '\n')
+          print(json.dumps(record, indent=2))
+          PY
+      - name: Acquire checksum-pinned Go and provider source
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          tool_root="$RUNNER_TEMP/ack-tools"
+          mkdir -p "$tool_root/go"
+          curl -fLsS --connect-timeout 15 --max-time 180 -o "$tool_root/go.tar.gz" https://dl.google.com/go/go1.27.1.linux-amd64.tar.gz
+          printf '%s  %s\n' '63d339f0da5ab53635a56f2490a7984dfe12dfcff22ad749f63edaf590168445' "$tool_root/go.tar.gz" | sha256sum -c -
+          tar -xzf "$tool_root/go.tar.gz" -C "$tool_root/go"
+          git init "$RUNNER_TEMP/provider-base"
+          git -C "$RUNNER_TEMP/provider-base" remote add origin https://github.com/crossplane-contrib/provider-upjet-aws.git
+          git -C "$RUNNER_TEMP/provider-base" fetch --depth 1 origin 735590c0d4c328ab3502127c07a5e7c229769733
+          git -C "$RUNNER_TEMP/provider-base" checkout --detach FETCH_HEAD
+          cd "$RUNNER_TEMP/provider-base"
+          printf '%s  %s\n' '19894691db58cf51d54219bc2281ff2142a16f7306eac6f16dc036fe1d1ff980' go.mod '00cb8540266306fae47ba2bdf4e3671cc037ede5343fe24a25ccf111e4ca7769' go.sum | sha256sum -c -
+      - name: Compile clean base with recorded boundaries
+        id: build
+        run: |
+          python3 execution/native/run_recorded.py --local-only --output runs/github-base-01 --cwd . --input execution/native/build_staged.py --timeout 5400 --checkpoint-every 180 --min-free-gib 4 -- python3 execution/native/build_staged.py --source "$RUNNER_TEMP/provider-base" --tools "$RUNNER_TEMP/ack-tools" --record runs/github-base-01/build --revision 735590c0d4c328ab3502127c07a5e7c229769733 --output "$RUNNER_TEMP/provider-base-dynamodb" --module-cache "$RUNNER_TEMP/ack-tools/gomod" --no-dwarf --bundle-binary
+      - name: Verify bundle before temporary cache save
+        id: bundle
+        run: |
+          python3 - <<'PY'
+          import gzip, hashlib, json, os, pathlib, zipfile
+          archive = pathlib.Path('runs/github-base-01.zip')
+          if archive.stat().st_size > 2 * 1024**3:
+              raise RuntimeError('Build bundle exceeds the explicit 2 GiB cache payload limit')
+          with zipfile.ZipFile(archive) as bundle:
+              if bundle.testzip() is not None:
+                  raise RuntimeError('Bundle CRC validation failed')
+              for name, expected in json.loads(bundle.read('SHA256SUMS.json')).items():
+                  with bundle.open(name) as stream:
+                      if hashlib.file_digest(stream, 'sha256').hexdigest() != expected:
+                          raise RuntimeError('Bundle member checksum mismatch: ' + name)
+              run = json.loads(bundle.read('run.json'))
+              build = json.loads(bundle.read('build/result.json'))
+              if run['status'] != 'command completed' or not run['inputs_unchanged'] or build['status'] != 'build completed; behavior not tested':
+                  raise RuntimeError('Incomplete build cannot be cached as an executable')
+              info = bundle.read('build/buildinfo.stdout').decode()
+              if 'vcs.revision=735590c0d4c328ab3502127c07a5e7c229769733' not in info or 'vcs.modified=false' not in info:
+                  raise RuntimeError('Executable build information does not attest the clean pinned base')
+              with bundle.open('build/provider.gz') as packed, gzip.GzipFile(fileobj=packed) as stream:
+                  if hashlib.file_digest(stream, 'sha256').hexdigest() != build['binary_sha256']:
+                      raise RuntimeError('Decompressed executable checksum mismatch')
+          with archive.open('rb') as stream:
+              digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+          key = 'create-ack-base-735590c0-go1.27.1-nodwarf-' + os.environ['GITHUB_RUN_ID']
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('cache_key=' + key + '\n')
+              output.write('bundle_sha256=' + digest + '\n')
+              output.write('binary_sha256=' + build['binary_sha256'] + '\n')
+          print(json.dumps({'scope': 'Verified compilation only; reconciliation not tested', 'bundle_sha256': digest, 'binary_sha256': build['binary_sha256'], 'bundle_bytes': archive.stat().st_size, 'cache_key': key, 'retention': 'Evictible build cache for subsequent integration jobs; not a permanent evidence archive'}, indent=2))
+          PY
+      - name: Cache verified executable for subsequent integration
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 5
+        with:
+          path: runs/github-base-01.zip
+          key: ${{ steps.bundle.outputs.cache_key }}
+      - name: Preserve text records in job logs
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for root in (Path('runs/github-capacity.json'), Path('runs/github-base-01')):
+              paths = [root] if root.is_file() else sorted(root.rglob('*'))
+              for path in paths:
+                  if path.is_file() and path.suffix in ('.json', '.stdout', '.stderr', '.diff', '.log'):
+                      print('\nRECORDED FILE ' + str(path), flush=True)
+                      print(path.read_text(), flush=True)
+          PY
+  readback:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restore exact build bundle on a fresh runner
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: runs/github-base-01.zip
+          key: ${{ needs.base.outputs.cache_key }}
+          fail-on-cache-miss: true
+      - name: Verify transferred bundle and decompressed executable
+        env:
+          EXPECTED_BUNDLE_SHA: ${{ needs.base.outputs.bundle_sha256 }}
+          EXPECTED_BINARY_SHA: ${{ needs.base.outputs.binary_sha256 }}
+        run: |
+          python3 - <<'PY'
+          import gzip, hashlib, json, os, pathlib, zipfile
+          archive = pathlib.Path('runs/github-base-01.zip')
+          with archive.open('rb') as stream:
+              actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+          if actual != os.environ['EXPECTED_BUNDLE_SHA']:
+              raise RuntimeError('Transferred bundle checksum mismatch')
+          with zipfile.ZipFile(archive) as bundle:
+              if bundle.testzip() is not None:
+                  raise RuntimeError('Transferred archive CRC failure')
+              with bundle.open('build/provider.gz') as packed, gzip.GzipFile(fileobj=packed) as stream:
+                  binary = hashlib.file_digest(stream, 'sha256').hexdigest()
+          if binary != os.environ['EXPECTED_BINARY_SHA']:
+              raise RuntimeError('Transferred executable checksum mismatch')
+          print(json.dumps({'scope': 'Fresh-runner artifact readback, not independent human reproduction or provider behavior', 'bundle_sha256': actual, 'binary_sha256': binary, 'verified': True}, indent=2))
+          PY
