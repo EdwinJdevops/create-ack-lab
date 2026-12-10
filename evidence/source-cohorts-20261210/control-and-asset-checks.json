@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-12-10T08:25:05.249502+00:00",
+  "scope": "Native harness controls and pinned asset identity; not provider behavior",
+  "tested_builder_sha256": "711ecadc7592b368598b7692baad7de2226dca64173fd97e2ab435f02e14378f",
+  "native_control_count": 22,
+  "native_control_exit_code": 0,
+  "toolchain_regular_file_hashes_verified": 15639,
+  "provider_revision": "735590c0d4c328ab3502127c07a5e7c229769733",
+  "provider_git_status": "",
+  "go_mod_sha256": "19894691db58cf51d54219bc2281ff2142a16f7306eac6f16dc036fe1d1ff980",
+  "go_sum_sha256": "00cb8540266306fae47ba2bdf4e3671cc037ede5343fe24a25ccf111e4ca7769"
+}

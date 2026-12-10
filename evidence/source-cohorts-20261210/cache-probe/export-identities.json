@@ -1,0 +1,33 @@
+{
+  "scope": "Export cache identity for one unchanged dependency at alternate module paths; not a whole-cache measurement",
+  "runs": [
+    {
+      "label": "current",
+      "argv": [
+        "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+        "list",
+        "-export",
+        "-f",
+        "{{.Export}}",
+        "github.com/alecthomas/units"
+      ],
+      "exit_code": 0,
+      "export": "/workspace/scratch/0c44f1740611/native-work/tools/gocache/96/96d85c97df0cb59f33a0e51c26a2cbc7f5ed0ded1e301264605b37c7a47b3be7-d",
+      "stderr": ""
+    },
+    {
+      "label": "original",
+      "argv": [
+        "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+        "list",
+        "-export",
+        "-f",
+        "{{.Export}}",
+        "github.com/alecthomas/units"
+      ],
+      "exit_code": 0,
+      "export": "/workspace/scratch/0c44f1740611/native-work/tools/gocache/08/08aa7af2bb34d6dfa933a9a776a522cba897a530d6160cf8b81d404ed761ba3c-d",
+      "stderr": ""
+    }
+  ]
+}

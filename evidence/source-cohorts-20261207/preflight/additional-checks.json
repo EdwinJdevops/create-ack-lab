@@ -1,0 +1,44 @@
+{
+  "recorded_utc": "2026-12-07T18:02:02.700002+00:00",
+  "scope": "Reference fixture and actual downloaded-module integrity; not a provider recovery result",
+  "commands": [
+    {
+      "name": "reference-tests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "reference-replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "replay.py",
+        "--output",
+        "/workspace/scratch/0c44f1740611/create-ack-lab/evidence/source-cohorts-20261207/preflight/replay.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "reference-comparison",
+      "argv": [
+        "cmp",
+        "evidence.json",
+        "/workspace/scratch/0c44f1740611/create-ack-lab/evidence/source-cohorts-20261207/preflight/replay.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "module-integrity",
+      "argv": [
+        "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+        "mod",
+        "verify"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

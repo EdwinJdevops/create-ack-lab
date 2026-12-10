@@ -1,0 +1,6 @@
+{
+  "scope": "Synthetic executable used only to check compiler flags and artifact bundling",
+  "archive_sha256": "8cb492f0729889a06bb8657ad80aa9b5f611ccfc20b86aa42dded580505e7580",
+  "local_artifact": "/workspace/scratch/0c44f1740611/native-work/synthetic-build-control.gz",
+  "retention": "Synthetic compiled artifact retained outside Git; control source and outputs retained here"
+}

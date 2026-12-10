@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-12-07T17:56:39.912161+00:00",
+  "archives": [
+    {
+      "name": "20261203-setup.zip",
+      "sha256": "515c947b85e735a30f52ee55a312b8f482d3762fb0098927f3f0a1553dee644d",
+      "member_checksums_verified": 11
+    },
+    {
+      "name": "20261204-staged-base-01.zip",
+      "sha256": "00c257f05488279e1ab3ac636864d6b022da6ba9519ef34c51b176a76df6fa8d",
+      "member_checksums_verified": 95
+    }
+  ],
+  "disk_usage_bytes": {
+    "total": 20957446144,
+    "used": 5252132864,
+    "free": 14614794240
+  },
+  "tmp_usage_bytes": {
+    "total": 5225701376,
+    "used": 331112448,
+    "free": 4894588928
+  },
+  "meminfo": "MemTotal:       10206448 kB\nMemFree:         8407932 kB\nMemAvailable:    9127440 kB\nBuffers:           62952 kB\nCached:          1179132 kB\nSwapCached:            0 kB\nActive:           429580 kB\nInactive:         848676 kB\nActive(anon):      99956 kB\nInactive(anon):   289556 kB\nActive(file):     329624 kB\nInactive(file):   559120 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:             65076 kB\nWriteback:             0 kB\nAnonPages:         66716 kB\nMapped:            69076 kB\nShmem:            323420 kB\nKReclaimable:     119724 kB\nSlab:             188432 kB\nSReclaimable:     119724 kB\nSUnreclaim:        68708 kB\nKernelStack:        3788 kB\nPageTables:         3776 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:     886504 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        5080 kB\nVmallocChunk:          0 kB\nPercpu:             2592 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       63488 kB\nDirectMap2M:     5304320 kB\nDirectMap1G:    22020096 kB\n",
+  "build_script_sha256": "711ecadc7592b368598b7692baad7de2226dca64173fd97e2ab435f02e14378f",
+  "scope": "Recovered archive validation and host snapshot; no provider build outcome"
+}

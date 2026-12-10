@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-10T08:20:50.828327+00:00",
+  "scope": "Go build dry-run with identical compiler flags and module contents at alternate paths; not provider execution",
+  "runs": [
+    {
+      "label": "current",
+      "argv": [
+        "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+        "build",
+        "-n",
+        "github.com/alecthomas/units"
+      ],
+      "module_cache": "/tmp/ack-modules-20261210",
+      "exit_code": 0,
+      "compiler_commands": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "original",
+      "argv": [
+        "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+        "build",
+        "-n",
+        "github.com/alecthomas/units"
+      ],
+      "module_cache": "/tmp/ack-modules-20261207",
+      "exit_code": 0,
+      "compiler_commands": 0,
+      "stderr_bytes": 0
+    }
+  ]
+}

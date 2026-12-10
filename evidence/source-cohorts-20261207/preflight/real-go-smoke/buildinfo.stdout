@@ -1,0 +1,19 @@
+/workspace/scratch/0c44f1740611/native-work/tools/build-option-smoke: go1.27.1
+	path	example.invalid/ack-build-smoke
+	mod	example.invalid/ack-build-smoke	v0.0.0-20261207175430-e8d248bb76cc	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-gcflags=all=-dwarf=false
+	build	-ldflags="-s -w"
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=e8d248bb76ccef2e4c3c69299d2087a13c66dfa2
+	build	vcs.time=2026-12-07T17:54:30Z
+	build	vcs.modified=false

@@ -1,0 +1,5 @@
+{"stage": "toolchain", "status": "starting", "free_bytes": 14676238336}
+{"stage": "environment", "status": "starting", "free_bytes": 14676230144}
+{"stage": "dependencies", "status": "starting", "free_bytes": 14675132416}
+{"stage": "provider", "status": "starting", "free_bytes": 14674018304}
+{"stage": "buildinfo", "status": "starting", "free_bytes": 14660325376}

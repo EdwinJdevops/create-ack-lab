@@ -107,6 +107,15 @@ final records exist. The user subsequently approved private checkpoint saves.
 The first reviewed checkpoint and a later replacement were saved successfully
 under the same file identity; these are running checkpoints, not completed builds.
 
+The December 10 local run subsequently failed at the 2 GiB disk reserve during
+warm-0053. Its final outer record reports exit 1, unchanged inputs and failure
+`minimum free disk reserve reached`; the inner record reports `received SIGTERM`
+and explicitly marks the build failed or interrupted. No provider link or
+executable was produced. The final archive passed all 121 member hashes and was
+saved as a separate version, SHA-256
+428c1897d17c046306525363c7615119a1dcba103b38178a98f1a9edce501e9d.
+This is a measured capacity failure, not a successful build or a provider defect.
+
 ## Executed GitHub runner capacity preflight — December 10
 
 The repository was verified public. A five-minute, read-only workflow was then
@@ -134,3 +143,18 @@ https://docs.github.com/en/billing/concepts/product-billing/github-actions
 This establishes an executed capacity route worth using if the local build
 cannot finish. It does not close the successful-build or independent-reproduction
 gates; the same operator launched the preflight.
+
+## Hosted build execution
+
+The hosted source-build workflow uses the measured standard runner route. It
+checks the current allocation for at least 32 GiB free disk and reads the cache
+policy before compiling; it refuses a cache limit above the included 10 GiB.
+It pins the Go archive, provider base and dependency manifests, records a bounded
+90-minute compilation, and validates a compressed executable bundle before any
+cache write. The cache payload is capped at 2 GiB. A separate fresh-runner job
+must restore it and match both bundle and decompressed executable hashes.
+
+This is an evictible build cache for subsequent integration work, not permanent
+evidence retention or independent human reproduction. No artifact-storage quota
+or paid runner is used, and no account cache limit is changed. Until the actual
+build and readback jobs finish successfully, the source-build gate remains open.
