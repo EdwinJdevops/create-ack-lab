@@ -71,6 +71,14 @@ Relevant official sources inspected on December 7:
 
 No application or upstream publication was submitted.
 
+December 10 readiness check against the current Sandbox README: the project
+does not yet have a MAINTAINERS file with the required identity and employer
+columns, the dependency-license review is incomplete, and a reusable project
+scope distinct from the current focused research study has not been established.
+These remain admission gaps. The Apache-2.0 addition is on this development
+branch; it does not by itself complete CNCF eligibility. TOC approval and a
+signed contribution agreement are separate acceptance steps.
+
 ## Provider build outcome
 
 The first attempt, 20261207-compact-base-01, was interrupted during dependency
@@ -79,10 +87,21 @@ the archive contents and external audience were not established. Its initial
 save succeeded, but no final build or recorder outcome was written. No success
 is inferred from the stale prepared status. Its original records are preserved.
 
-The second attempt, 20261207-compact-base-02, uses local-only checkpoints and
-performs no upload. Separate approval was requested for exporting reviewed
-checkpoints to the user's private saved files. Until that approval arrives,
-the local run does not establish durable off-host preservation.
+The second attempt, 20261207-compact-base-02, used local-only checkpoints. On
+December 10 there was no execution session, final recorder record or provider
+binary. The last retained live build stage was warm-0024. The final available
+checkpoint archive retained earlier stages and passed all 57 member checksums.
+It is an incomplete run, not a successful or still-running build. Its precise
+termination cause cannot be established from these records.
 
-This bounded provider run has been started. Its outcome must be read from the
-final recorder and build records; this sentence is not a success claim.
+The memory-backed module cache was absent on December 10; the compiled Go cache
+retained approximately 2.5 GiB. All 15,639 regular files extracted from the pinned
+Go archive matched their archive member hashes, and the provider checkout and
+dependency-manifest hashes still matched the pinned base. The 22 harness
+controls passed again.
+
+A new run, 20261210-compact-base-01, was started with the same compiler flags,
+deadline and disk reserve, reusing the retained compiled cache and reacquiring
+modules in a new memory-backed directory. No outcome is claimed before its
+final records exist. Approval to save the reviewed evidence privately remains
+pending; no new evidence upload is attempted while it is pending.
