@@ -3,11 +3,12 @@ name: Build capacity preflight
 on:
   workflow_dispatch:
   push:
-    branches: [build/compact-storage-20261207]
+    branches: [build/compact-storage-20261207, fix/hosted-cache-budget-20261210]
     paths: [.github/workflows/capacity-preflight.yml]
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: capacity-preflight-${{ github.ref }}
@@ -19,11 +20,22 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Record actual runner capacity
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import datetime, json, os, pathlib, shutil
+          import datetime, json, os, pathlib, shutil, urllib.error, urllib.request
+          endpoint = os.environ['GITHUB_API_URL'] + '/repos/' + os.environ['GITHUB_REPOSITORY'] + '/actions/cache/usage'
+          request = urllib.request.Request(endpoint, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10'})
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  cache_usage = json.load(response)
+          except urllib.error.HTTPError as error:
+              payload = json.loads(error.read())
+              print(json.dumps({'cache_usage_http_status': error.code, 'message': payload.get('message'), 'documentation_url': payload.get('documentation_url')}), flush=True)
+              raise
           paths = {key: os.environ[key] for key in ('GITHUB_WORKSPACE', 'RUNNER_TEMP')}
           result = {
               'scope': 'Runner capacity only; no provider build or recovery experiment',
@@ -33,6 +45,7 @@ jobs:
               'runner_arch': os.environ['RUNNER_ARCH'],
               'runner_image_version': os.environ.get('ImageVersion'),
               'cpu_count': os.cpu_count(),
+              'cache_usage': cache_usage,
               'kernel': list(os.uname()),
               'meminfo': pathlib.Path('/proc/meminfo').read_text(),
               'filesystems': {key: {'path': path, **shutil.disk_usage(path)._asdict()} for key, path in paths.items()},

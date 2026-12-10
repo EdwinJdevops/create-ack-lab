@@ -147,8 +147,12 @@ gates; the same operator launched the preflight.
 ## Hosted build execution
 
 The hosted source-build workflow uses the measured standard runner route. It
-checks the current allocation for at least 32 GiB free disk and reads the cache
-policy before compiling; it refuses a cache limit above the included 10 GiB.
+checks the current allocation for at least 32 GiB free disk. It reads current
+cache usage before compiling and immediately before saving. The configured
+startup ceiling is 4 GiB already used; the pre-save ceiling is 8 GiB including
+the new bundle, below the documented 10 GiB included allowance. The usage API
+refreshes approximately every five minutes, so these checks retain headroom
+and do not constitute an account-wide billing audit. No cache policy is changed.
 It pins the Go archive, provider base and dependency manifests, records a bounded
 90-minute compilation, and validates a compressed executable bundle before any
 cache write. The cache payload is capped at 2 GiB. A separate fresh-runner job
@@ -158,3 +162,16 @@ This is an evictible build cache for subsequent integration work, not permanent
 evidence retention or independent human reproduction. No artifact-storage quota
 or paid runner is used, and no account cache limit is changed. Until the actual
 build and readback jobs finish successfully, the source-build gate remains open.
+
+The first hosted attempt, run 48626191367, failed before compiler setup. The
+authenticated GET of /actions/cache/storage-limit returned HTTP 402 Payment
+Required. Compilation, cache writing and readback were all skipped. No response
+body explaining that restriction was retained. The compute runner itself did
+start successfully. The correction uses the separately documented basic
+/actions/cache/usage endpoint with the same read credentials and keeps both
+budget checks. It does not retry the restricted operation without credentials
+or change a billing plan. The corrected authenticated read subsequently passed
+in preflight run 48627302416, reporting zero active caches and zero cached bytes.
+That allocation reported 4 CPUs and approximately 88 GiB free disk. Both the
+preflight and existing controls passed on the correction's source head. This
+validates the basic usage read, not a completed compilation or cache write.
