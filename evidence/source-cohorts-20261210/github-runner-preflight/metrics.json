@@ -1,0 +1,31 @@
+{
+  "scope": "Runner capacity only; no provider build or recovery experiment",
+  "recorded_utc": "2026-12-10T08:30:43.158994+00:00",
+  "workflow_sha": "fdf24ea9b6584a2676c2f0d70f8488bc47e0a251",
+  "runner_os": "Linux",
+  "runner_arch": "X64",
+  "runner_image_version": "20261129.29.1",
+  "cpu_count": 4,
+  "kernel": [
+    "Linux",
+    "runnervmdxvd2",
+    "7.0.0-1020-azure",
+    "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+    "x86_64"
+  ],
+  "meminfo": "MemTotal:       16367492 kB\nMemFree:        15016064 kB\nMemAvailable:   15523964 kB\nBuffers:           59404 kB\nCached:           737396 kB\nSwapCached:            0 kB\nActive:           602340 kB\nInactive:         407740 kB\nActive(anon):     259520 kB\nInactive(anon):        0 kB\nActive(file):     342820 kB\nInactive(file):   407740 kB\nUnevictable:       46760 kB\nMlocked:           43688 kB\nSwapTotal:       3145724 kB\nSwapFree:        3145724 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:            223348 kB\nWriteback:             0 kB\nAnonPages:        260064 kB\nMapped:           312764 kB\nShmem:             37460 kB\nKReclaimable:      37740 kB\nSlab:             106200 kB\nSReclaimable:      37740 kB\nSUnreclaim:        68460 kB\nKernelStack:        4064 kB\nPageTables:         6472 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    11329468 kB\nCommitted_AS:    1962332 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       38328 kB\nVmallocChunk:          0 kB\nPercpu:             2336 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:         1466368 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      124032 kB\nDirectMap2M:     3016704 kB\nDirectMap1G:    15728640 kB\n",
+  "filesystems": {
+    "GITHUB_WORKSPACE": {
+      "path": "/home/runner/work/create-ack-lab/create-ack-lab",
+      "total": 154894188544,
+      "used": 63858450432,
+      "free": 91018960896
+    },
+    "RUNNER_TEMP": {
+      "path": "/home/runner/work/_temp",
+      "total": 154894188544,
+      "used": 63858450432,
+      "free": 91018960896
+    }
+  }
+}

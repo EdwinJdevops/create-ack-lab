@@ -106,3 +106,31 @@ modules in a new memory-backed directory. No outcome is claimed before its
 final records exist. The user subsequently approved private checkpoint saves.
 The first reviewed checkpoint and a later replacement were saved successfully
 under the same file identity; these are running checkpoints, not completed builds.
+
+## Executed GitHub runner capacity preflight — December 10
+
+The repository was verified public. A five-minute, read-only workflow was then
+executed on the standard ubuntu-24.04 runner; run 48505277184 and job
+149009453507 completed successfully. No provider compilation or fault experiment
+was part of this job. No artifact upload, secret use or account-plan change was
+introduced by the preflight.
+
+The actual job reported 4 CPUs, MemTotal 16,367,492 KiB and 91,018,960,896 bytes
+free on the workspace filesystem (about 84.8 GiB), with runner image version
+20261129.29.1. These are observations from this particular allocation, not a
+promise about future allocations. GitHub documents a lower storage specification
+for standard runners; every build job still needs its own capacity check.
+
+Raw job logs and the JSON extracted from them are retained under
+evidence/source-cohorts-20261210/github-runner-preflight. The run is visible at:
+https://github.com/EdwinJdevops/create-ack-lab/actions/runs/48505277184.
+
+GitHub documents standard hosted runner compute as free for public repositories.
+Artifact storage has separate billing terms and is not claimed free here. No
+larger paid runner or paid storage allocation was requested.
+https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+https://docs.github.com/en/billing/concepts/product-billing/github-actions
+
+This establishes an executed capacity route worth using if the local build
+cannot finish. It does not close the successful-build or independent-reproduction
+gates; the same operator launched the preflight.

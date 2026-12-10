@@ -1,0 +1,83 @@
+﻿2026-12-10T08:30:42.8707718Z Current runner version: '2.338.2'
+2026-12-10T08:30:42.8746500Z ##[group]Runner Image Provisioner
+2026-12-10T08:30:42.8748048Z Hosted Compute Agent
+2026-12-10T08:30:42.8749258Z Version: 20261111.635
+2026-12-10T08:30:42.8750684Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T08:30:42.8752153Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T08:30:42.8753363Z Worker ID: {7c406f55-a5b2-49f2-aac2-95bf902419ff}
+2026-12-10T08:30:42.8754674Z Region: eastus
+2026-12-10T08:30:42.8755622Z Cloud: Azure
+2026-12-10T08:30:42.8756723Z ##[endgroup]
+2026-12-10T08:30:42.8759343Z ##[group]Operating System
+2026-12-10T08:30:42.8760420Z Ubuntu
+2026-12-10T08:30:42.8761377Z 24.04.5
+2026-12-10T08:30:42.8762235Z LTS
+2026-12-10T08:30:42.8763234Z ##[endgroup]
+2026-12-10T08:30:42.8764284Z ##[group]Runner Image
+2026-12-10T08:30:42.8765233Z Image: ubuntu-24.04
+2026-12-10T08:30:42.8766457Z Version: 20261129.29.1
+2026-12-10T08:30:42.8768748Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T08:30:42.8771816Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T08:30:42.8773597Z ##[endgroup]
+2026-12-10T08:30:42.8775431Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T08:30:42.8779229Z Contents: read
+2026-12-10T08:30:42.8780354Z Metadata: read
+2026-12-10T08:30:42.8781334Z ##[endgroup]
+2026-12-10T08:30:42.8784549Z Secret source: Actions
+2026-12-10T08:30:42.8786050Z Cache mode: write
+2026-12-10T08:30:42.8787751Z Prepare workflow directory
+2026-12-10T08:30:42.9273778Z Prepare all required actions
+2026-12-10T08:30:42.9419588Z Complete job name: capacity
+2026-12-10T08:30:43.0592824Z ##[group]Run set -euo pipefail
+2026-12-10T08:30:43.0593696Z [36;1mset -euo pipefail[0m
+2026-12-10T08:30:43.0594444Z [36;1mpython3 - <<'PY'[0m
+2026-12-10T08:30:43.0595370Z [36;1mimport datetime, json, os, pathlib, shutil[0m
+2026-12-10T08:30:43.0596356Z [36;1mpaths = {key: os.environ[key] for key in ('GITHUB_WORKSPACE', 'RUNNER_TEMP')}[0m
+2026-12-10T08:30:43.0597383Z [36;1mresult = {[0m
+2026-12-10T08:30:43.0598254Z [36;1m    'scope': 'Runner capacity only; no provider build or recovery experiment',[0m
+2026-12-10T08:30:43.0599924Z [36;1m    'recorded_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),[0m
+2026-12-10T08:30:43.0600968Z [36;1m    'workflow_sha': os.environ['GITHUB_SHA'],[0m
+2026-12-10T08:30:43.0601797Z [36;1m    'runner_os': os.environ['RUNNER_OS'],[0m
+2026-12-10T08:30:43.0602686Z [36;1m    'runner_arch': os.environ['RUNNER_ARCH'],[0m
+2026-12-10T08:30:43.0603568Z [36;1m    'runner_image_version': os.environ.get('ImageVersion'),[0m
+2026-12-10T08:30:43.0604569Z [36;1m    'cpu_count': os.cpu_count(),[0m
+2026-12-10T08:30:43.0605339Z [36;1m    'kernel': list(os.uname()),[0m
+2026-12-10T08:30:43.0606188Z [36;1m    'meminfo': pathlib.Path('/proc/meminfo').read_text(),[0m
+2026-12-10T08:30:43.0607435Z [36;1m    'filesystems': {key: {'path': path, **shutil.disk_usage(path)._asdict()} for key, path in paths.items()},[0m
+2026-12-10T08:30:43.0608473Z [36;1m}[0m
+2026-12-10T08:30:43.0609363Z [36;1mprint(json.dumps(result, indent=2))[0m
+2026-12-10T08:30:43.0610082Z [36;1mPY[0m
+2026-12-10T08:30:43.1114980Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T08:30:43.1116573Z ##[endgroup]
+2026-12-10T08:30:43.1618592Z {
+2026-12-10T08:30:43.1620192Z   "scope": "Runner capacity only; no provider build or recovery experiment",
+2026-12-10T08:30:43.1621215Z   "recorded_utc": "2026-12-10T08:30:43.158994+00:00",
+2026-12-10T08:30:43.1622128Z   "workflow_sha": "fdf24ea9b6584a2676c2f0d70f8488bc47e0a251",
+2026-12-10T08:30:43.1622990Z   "runner_os": "Linux",
+2026-12-10T08:30:43.1623597Z   "runner_arch": "X64",
+2026-12-10T08:30:43.1624305Z   "runner_image_version": "20261129.29.1",
+2026-12-10T08:30:43.1625029Z   "cpu_count": 4,
+2026-12-10T08:30:43.1625674Z   "kernel": [
+2026-12-10T08:30:43.1626232Z     "Linux",
+2026-12-10T08:30:43.1626787Z     "runnervmdxvd2",
+2026-12-10T08:30:43.1627476Z     "7.0.0-1020-azure",
+2026-12-10T08:30:43.1628638Z     "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+2026-12-10T08:30:43.1630054Z     "x86_64"
+2026-12-10T08:30:43.1711095Z   ],
+2026-12-10T08:30:43.1723927Z   "meminfo": "MemTotal:       16367492 kB\nMemFree:        15016064 kB\nMemAvailable:   15523964 kB\nBuffers:           59404 kB\nCached:           737396 kB\nSwapCached:            0 kB\nActive:           602340 kB\nInactive:         407740 kB\nActive(anon):     259520 kB\nInactive(anon):        0 kB\nActive(file):     342820 kB\nInactive(file):   407740 kB\nUnevictable:       46760 kB\nMlocked:           43688 kB\nSwapTotal:       3145724 kB\nSwapFree:        3145724 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:            223348 kB\nWriteback:             0 kB\nAnonPages:        260064 kB\nMapped:           312764 kB\nShmem:             37460 kB\nKReclaimable:      37740 kB\nSlab:             106200 kB\nSReclaimable:      37740 kB\nSUnreclaim:        68460 kB\nKernelStack:        4064 kB\nPageTables:         6472 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    11329468 kB\nCommitted_AS:    1962332 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       38328 kB\nVmallocChunk:          0 kB\nPercpu:             2336 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:         1466368 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      124032 kB\nDirectMap2M:     3016704 kB\nDirectMap1G:    15728640 kB\n",
+2026-12-10T08:30:43.1732501Z   "filesystems": {
+2026-12-10T08:30:43.1732997Z     "GITHUB_WORKSPACE": {
+2026-12-10T08:30:43.1733673Z       "path": "/home/runner/work/create-ack-lab/create-ack-lab",
+2026-12-10T08:30:43.1734377Z       "total": 154894188544,
+2026-12-10T08:30:43.1734931Z       "used": 63858450432,
+2026-12-10T08:30:43.1735436Z       "free": 91018960896
+2026-12-10T08:30:43.1735965Z     },
+2026-12-10T08:30:43.1736408Z     "RUNNER_TEMP": {
+2026-12-10T08:30:43.1736929Z       "path": "/home/runner/work/_temp",
+2026-12-10T08:30:43.1737524Z       "total": 154894188544,
+2026-12-10T08:30:43.1738043Z       "used": 63858450432,
+2026-12-10T08:30:43.1738577Z       "free": 91018960896
+2026-12-10T08:30:43.1739335Z     }
+2026-12-10T08:30:43.1739773Z   }
+2026-12-10T08:30:43.1740181Z }
+2026-12-10T08:30:43.1894873Z Cleaning up orphan processes
