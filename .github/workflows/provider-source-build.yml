@@ -40,14 +40,14 @@ jobs:
               with urllib.request.urlopen(urllib.request.Request(endpoint + path, headers=headers), timeout=30) as response:
                   return json.load(response)
           repository = get('')
-          limit = get('/actions/cache/storage-limit')
-          if repository['private'] or not 2 <= limit['max_cache_size_gb'] <= 10:
-              raise RuntimeError('Public repository with a cache limit within the included 10 GiB is required; no setting will be changed')
+          cache_usage = get('/actions/cache/usage')
+          if repository['private'] or cache_usage['active_caches_size_in_bytes'] > 4 * 1024**3:
+              raise RuntimeError('Public repository with sufficient included cache headroom is required; no setting will be changed')
           usage = shutil.disk_usage('.')
           if usage.free < 32 * 1024**3:
               raise RuntimeError('Insufficient measured disk capacity; provider build not started')
           out = pathlib.Path('runs'); out.mkdir(exist_ok=True)
-          record = {'recorded_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'scope': 'Capacity and cache-budget prerequisite only', 'lab_sha': os.environ['GITHUB_SHA'], 'runner_image_version': os.environ.get('ImageVersion'), 'cpu_count': os.cpu_count(), 'meminfo': pathlib.Path('/proc/meminfo').read_text(), 'disk_bytes': usage._asdict(), 'cache_limit': limit}
+          record = {'recorded_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'scope': 'Capacity and cache-budget prerequisite only', 'lab_sha': os.environ['GITHUB_SHA'], 'runner_image_version': os.environ.get('ImageVersion'), 'cpu_count': os.cpu_count(), 'meminfo': pathlib.Path('/proc/meminfo').read_text(), 'disk_bytes': usage._asdict(), 'cache_usage': cache_usage}
           (out / 'github-capacity.json').write_text(json.dumps(record, indent=2) + '\n')
           print(json.dumps(record, indent=2))
           PY
@@ -72,12 +72,21 @@ jobs:
           python3 execution/native/run_recorded.py --local-only --output runs/github-base-01 --cwd . --input execution/native/build_staged.py --input "$RUNNER_TEMP/provider-base/LICENSE" --input "$RUNNER_TEMP/provider-base/NOTICE" --timeout 5400 --checkpoint-every 180 --min-free-gib 4 -- python3 execution/native/build_staged.py --source "$RUNNER_TEMP/provider-base" --tools "$RUNNER_TEMP/ack-tools" --record runs/github-base-01/build --revision 735590c0d4c328ab3502127c07a5e7c229769733 --output "$RUNNER_TEMP/provider-base-dynamodb" --module-cache "$RUNNER_TEMP/ack-tools/gomod" --no-dwarf --bundle-binary
       - name: Verify bundle before temporary cache save
         id: bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import gzip, hashlib, json, os, pathlib, zipfile
+          import gzip, hashlib, json, os, pathlib, urllib.request, zipfile
           archive = pathlib.Path('runs/github-base-01.zip')
           if archive.stat().st_size > 2 * 1024**3:
               raise RuntimeError('Build bundle exceeds the explicit 2 GiB cache payload limit')
+          endpoint = os.environ['GITHUB_API_URL'] + '/repos/' + os.environ['GITHUB_REPOSITORY'] + '/actions/cache/usage'
+          request = urllib.request.Request(endpoint, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10'})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              cache_usage = json.load(response)
+          if cache_usage['active_caches_size_in_bytes'] + archive.stat().st_size > 8 * 1024**3:
+              raise RuntimeError('Included cache headroom is insufficient; no cache write attempted')
+          print(json.dumps({'scope': 'Cache-budget readback before saving', 'cache_usage': cache_usage, 'bundle_bytes': archive.stat().st_size}))
           with zipfile.ZipFile(archive) as bundle:
               if bundle.testzip() is not None:
                   raise RuntimeError('Bundle CRC validation failed')
