@@ -69,7 +69,7 @@ jobs:
       - name: Compile clean base with recorded boundaries
         id: build
         run: |
-          python3 execution/native/run_recorded.py --local-only --output runs/github-base-01 --cwd . --input execution/native/build_staged.py --timeout 5400 --checkpoint-every 180 --min-free-gib 4 -- python3 execution/native/build_staged.py --source "$RUNNER_TEMP/provider-base" --tools "$RUNNER_TEMP/ack-tools" --record runs/github-base-01/build --revision 735590c0d4c328ab3502127c07a5e7c229769733 --output "$RUNNER_TEMP/provider-base-dynamodb" --module-cache "$RUNNER_TEMP/ack-tools/gomod" --no-dwarf --bundle-binary
+          python3 execution/native/run_recorded.py --local-only --output runs/github-base-01 --cwd . --input execution/native/build_staged.py --input "$RUNNER_TEMP/provider-base/LICENSE" --input "$RUNNER_TEMP/provider-base/NOTICE" --timeout 5400 --checkpoint-every 180 --min-free-gib 4 -- python3 execution/native/build_staged.py --source "$RUNNER_TEMP/provider-base" --tools "$RUNNER_TEMP/ack-tools" --record runs/github-base-01/build --revision 735590c0d4c328ab3502127c07a5e7c229769733 --output "$RUNNER_TEMP/provider-base-dynamodb" --module-cache "$RUNNER_TEMP/ack-tools/gomod" --no-dwarf --bundle-binary
       - name: Verify bundle before temporary cache save
         id: bundle
         run: |
