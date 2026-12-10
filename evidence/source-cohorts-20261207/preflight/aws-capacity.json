@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-07",
+  "scope": "Selected current us-east-1 compute capacity reads; not an account-wide inventory",
+  "quota": {
+    "region": "us-east-1",
+    "quota": 1,
+    "quota_code": "L-1216C47A"
+  },
+  "account_plan": {
+    "type": "FREE",
+    "status": "ACTIVE"
+  },
+  "eligible": {
+    "types": [
+      {
+        "type": "c7i-flex.large",
+        "default_vcpus": 2,
+        "memory_mib": 4096
+      },
+      {
+        "type": "m7i-flex.large",
+        "default_vcpus": 2,
+        "memory_mib": 8192
+      },
+      {
+        "type": "t3.micro",
+        "default_vcpus": 2,
+        "memory_mib": 1024
+      },
+      {
+        "type": "t4g.micro",
+        "default_vcpus": 2,
+        "memory_mib": 1024
+      },
+      {
+        "type": "t3.small",
+        "default_vcpus": 2,
+        "memory_mib": 2048
+      },
+      {
+        "type": "t9g.micro",
+        "default_vcpus": 2,
+        "memory_mib": 1024
+      },
+      {
+        "type": "t9g.small",
+        "default_vcpus": 2,
+        "memory_mib": 2048
+      },
+      {
+        "type": "t8i.micro",
+        "default_vcpus": 2,
+        "memory_mib": 1024
+      },
+      {
+        "type": "t4g.small",
+        "default_vcpus": 2,
+        "memory_mib": 2048
+      },
+      {
+        "type": "t8i.small",
+        "default_vcpus": 2,
+        "memory_mib": 2048
+      }
+    ]
+  },
+  "api_calls": [
+    {
+      "service": "service-quotas",
+      "operation": "GetServiceQuota",
+      "status": "success"
+    },
+    {
+      "service": "freetier",
+      "operation": "GetAccountPlanState",
+      "status": "success"
+    },
+    {
+      "service": "ec2",
+      "operation": "DescribeInstanceTypes",
+      "status": "success",
+      "n_items": {
+        "InstanceTypes": 10
+      }
+    }
+  ],
+  "official_endpoint_first_attempt": "Authentication required; AWS Core connector fallback succeeded",
+  "decision": "No cloud provisioning: observed standard quota 1 vCPU while returned eligible types default to 2 vCPUs. No account plan change."
+}

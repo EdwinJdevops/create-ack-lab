@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/build_staged.py", line 145, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/build_staged.py", line 113, in main
+    run(f'warm-{offset//args.batch_size:04d}', [go, 'build', *packages[offset:offset+args.batch_size]])
+  File "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/build_staged.py", line 95, in run
+    result = subprocess.run(argv, cwd=source, env=env, stdout=stdout, stderr=stderr)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1201, in communicate
+    self.wait()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2053, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2011, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/build_staged.py", line 102, in interrupted
+    raise InterruptedError('received '+signal.Signals(signum).name)
+InterruptedError: received SIGTERM

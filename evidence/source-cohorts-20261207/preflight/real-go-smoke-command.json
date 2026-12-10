@@ -1,0 +1,24 @@
+{
+  "scope": "Real pinned Go toolchain compiling an explicitly synthetic program; no Crossplane provider behavior",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/0c44f1740611/create-ack-lab/execution/native/build_staged.py",
+    "--source",
+    "/tmp/ack-real-go-smoke-_aqjag09",
+    "--tools",
+    "/workspace/scratch/0c44f1740611/native-work/tools",
+    "--record",
+    "/workspace/scratch/0c44f1740611/create-ack-lab/evidence/source-cohorts-20261207/preflight/real-go-smoke",
+    "--revision",
+    "e8d248bb76ccef2e4c3c69299d2087a13c66dfa2",
+    "--target",
+    ".",
+    "--output",
+    "/workspace/scratch/0c44f1740611/native-work/tools/build-option-smoke",
+    "--module-cache",
+    "/tmp/ack-module-smoke",
+    "--no-dwarf",
+    "--bundle-binary"
+  ],
+  "exit_code": 0
+}

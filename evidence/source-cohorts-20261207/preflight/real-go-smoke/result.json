@@ -1,0 +1,94 @@
+{
+  "started": "2026-12-07T17:54:30.359160+00:00",
+  "source_revision": "e8d248bb76ccef2e4c3c69299d2087a13c66dfa2",
+  "source_status": "",
+  "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "go_mod_sha256": "7ba9f0f519fdfe1d461041e5da4a96705820b37fc092dd68df1bcc92299e2e2b",
+  "go_sum_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "settings": {
+    "GOTOOLCHAIN": "local",
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "2GiB",
+    "GOGC": "50",
+    "GOFLAGS": "-mod=readonly -p=1 -gcflags=all=-dwarf=false",
+    "GOPROXY": "https://proxy.golang.org",
+    "GOSUMDB": "sum.golang.org",
+    "GOMODCACHE": "/tmp/ack-module-smoke",
+    "GOCACHE": "/workspace/scratch/0c44f1740611/native-work/tools/gocache",
+    "GOTMPDIR": "/workspace/scratch/0c44f1740611/native-work/tools/gotmp"
+  },
+  "target": ".",
+  "batch_size": 64,
+  "debug_metadata_suppressed": true,
+  "status": "build completed; behavior not tested",
+  "stages": [
+    {
+      "label": "toolchain",
+      "argv": [
+        "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+        "version"
+      ],
+      "started": "2026-12-07T17:54:30.360393+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-07T17:54:30.364121+00:00"
+    },
+    {
+      "label": "environment",
+      "argv": [
+        "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+        "env",
+        "-json"
+      ],
+      "started": "2026-12-07T17:54:30.364350+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-07T17:54:30.497197+00:00"
+    },
+    {
+      "label": "dependencies",
+      "argv": [
+        "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+        "list",
+        "-deps",
+        "-f",
+        "{{if not .Standard}}{{if ne .Name \"main\"}}{{.ImportPath}}{{end}}{{end}}",
+        "."
+      ],
+      "started": "2026-12-07T17:54:30.497521+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-07T17:54:30.626986+00:00"
+    },
+    {
+      "label": "provider",
+      "argv": [
+        "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+        "build",
+        "-ldflags=-s -w",
+        "-o",
+        "/workspace/scratch/0c44f1740611/native-work/tools/build-option-smoke",
+        "."
+      ],
+      "started": "2026-12-07T17:54:30.627379+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-07T17:54:34.764804+00:00"
+    },
+    {
+      "label": "buildinfo",
+      "argv": [
+        "/workspace/scratch/0c44f1740611/native-work/tools/go/go/bin/go",
+        "version",
+        "-m",
+        "/workspace/scratch/0c44f1740611/native-work/tools/build-option-smoke"
+      ],
+      "started": "2026-12-07T17:54:34.765283+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-07T17:54:34.768452+00:00"
+    }
+  ],
+  "dependency_package_count": 0,
+  "binary_archive": "provider.gz",
+  "binary_archive_sha256": "8cb492f0729889a06bb8657ad80aa9b5f611ccfc20b86aa42dded580505e7580",
+  "binary_archive_bytes": 608937,
+  "binary_sha256": "c6bde5b74da15e56d72256557f5be257d93412eaf6c072ec247f85583fa63ef9",
+  "binary_bytes": 1228960,
+  "finished": "2026-12-07T17:54:34.799294+00:00"
+}

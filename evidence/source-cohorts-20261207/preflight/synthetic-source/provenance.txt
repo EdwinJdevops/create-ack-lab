@@ -1,0 +1,1 @@
+Literal synthetic fixture source from the executed smoke command, saved after its temporary directory was removed. This is not a recovered provider source snapshot.

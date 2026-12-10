@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-10T08:16:09.428983+00:00",
+  "scope": "Independent disposition after resuming the session; not an original final run record",
+  "run": "20261207-compact-base-02",
+  "disposition": "incomplete; no completion claim",
+  "observations": {
+    "execution_session_available": false,
+    "final_recorder_record_present": false,
+    "provider_binary_present": false,
+    "last_live_stage": "warm-0024",
+    "checkpoint_archive_sha256": "2a7ac91cdf4b84a3325f59e8cbbc57a2a5672415a3f7dba88e8a92077caf7623",
+    "checkpoint_member_hashes_verified": 57,
+    "memory_backed_module_cache_present": false
+  },
+  "termination_cause": "Cannot establish from retained records",
+  "original_records_modified": false
+}

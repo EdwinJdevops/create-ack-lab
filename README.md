@@ -2,6 +2,13 @@
 
 Crossplane recovery investigation for Edwin Jonathan Chibuike · 14 November 2026
 
+The original lab harness is licensed under [Apache-2.0](LICENSE). Upstream
+snapshots and dependencies retain their licenses; see [NOTICE](NOTICE).
+
+The [December 7 capacity experiment](BUILD_CAPACITY_20261207.md) records recovered
+asset verification, current capacity checks and a bounded build with changed
+cache placement and debug flags. It does not establish patched recovery.
+
 ## Matched-build checkpoint — 4 December 2026
 
 The DynamoDB emulator prerequisite and pure upstream classifier tests passed.
