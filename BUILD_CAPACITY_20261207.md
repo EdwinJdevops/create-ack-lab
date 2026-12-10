@@ -170,5 +170,8 @@ body explaining that restriction was retained. The compute runner itself did
 start successfully. The correction uses the separately documented basic
 /actions/cache/usage endpoint with the same read credentials and keeps both
 budget checks. It does not retry the restricted operation without credentials
-or change a billing plan. The corrected read still requires actual execution
-before being called available.
+or change a billing plan. The corrected authenticated read subsequently passed
+in preflight run 48627302416, reporting zero active caches and zero cached bytes.
+That allocation reported 4 CPUs and approximately 88 GiB free disk. Both the
+preflight and existing controls passed on the correction's source head. This
+validates the basic usage read, not a completed compilation or cache write.
