@@ -1,0 +1,78 @@
+﻿2026-12-10T20:26:30.4059505Z Current runner version: '2.338.2'
+2026-12-10T20:26:30.4088019Z ##[group]Runner Image Provisioner
+2026-12-10T20:26:30.4088987Z Hosted Compute Agent
+2026-12-10T20:26:30.4089710Z Version: 20261111.635
+2026-12-10T20:26:30.4090756Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T20:26:30.4091501Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T20:26:30.4092295Z Worker ID: {442d9d6a-5d23-447e-81b6-40ec4c14a7be}
+2026-12-10T20:26:30.4093030Z Region: northcentralus
+2026-12-10T20:26:30.4093672Z Cloud: Azure
+2026-12-10T20:26:30.4094241Z ##[endgroup]
+2026-12-10T20:26:30.4095835Z ##[group]Operating System
+2026-12-10T20:26:30.4097079Z Ubuntu
+2026-12-10T20:26:30.4097629Z 24.04.5
+2026-12-10T20:26:30.4098216Z LTS
+2026-12-10T20:26:30.4098759Z ##[endgroup]
+2026-12-10T20:26:30.4099318Z ##[group]Runner Image
+2026-12-10T20:26:30.4099981Z Image: ubuntu-24.04
+2026-12-10T20:26:30.4100948Z Version: 20261129.29.1
+2026-12-10T20:26:30.4102356Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T20:26:30.4103925Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T20:26:30.4104951Z ##[endgroup]
+2026-12-10T20:26:30.4106192Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T20:26:30.4108486Z Actions: read
+2026-12-10T20:26:30.4109129Z Contents: read
+2026-12-10T20:26:30.4109697Z Metadata: read
+2026-12-10T20:26:30.4110607Z ##[endgroup]
+2026-12-10T20:26:30.4112863Z Secret source: Actions
+2026-12-10T20:26:30.4113910Z Cache mode: write
+2026-12-10T20:26:30.4114914Z Prepare workflow directory
+2026-12-10T20:26:30.4591440Z Prepare all required actions
+2026-12-10T20:26:30.4664576Z Getting action download info
+2026-12-10T20:26:30.8159324Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-10T20:26:31.0816255Z Complete job name: readback
+2026-12-10T20:26:31.1861709Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-10T20:26:31.1862990Z with:
+2026-12-10T20:26:31.1863498Z   path: runs/github-base-01.zip
+2026-12-10T20:26:31.1864208Z   key: create-ack-base-735590c0-go1.27.1-nodwarf-48628083723
+2026-12-10T20:26:31.1864943Z   fail-on-cache-miss: true
+2026-12-10T20:26:31.1865516Z   enableCrossOsArchive: false
+2026-12-10T20:26:31.1866085Z   lookup-only: false
+2026-12-10T20:26:31.1866822Z ##[endgroup]
+2026-12-10T20:26:31.7084413Z Cache hit for: create-ack-base-735590c0-go1.27.1-nodwarf-48628083723
+2026-12-10T20:26:32.8336188Z Received 134217728 of 257248196 (52.2%), 127.1 MBs/sec
+2026-12-10T20:26:33.2807538Z Received 257248196 of 257248196 (100.0%), 168.2 MBs/sec
+2026-12-10T20:26:33.2814596Z Cache Size: ~245 MB (257248196 B)
+2026-12-10T20:26:33.2875690Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8ae9adab-fadf-4397-ac24-e99fcffd9074/cache.tzst -P -C /home/runner/work/create-ack-lab/create-ack-lab --use-compress-program unzstd
+2026-12-10T20:26:33.6386051Z Cache restored successfully
+2026-12-10T20:26:33.6643558Z Cache restored from key: create-ack-base-735590c0-go1.27.1-nodwarf-48628083723
+2026-12-10T20:26:33.6984885Z ##[group]Run python3 - <<'PY'
+2026-12-10T20:26:33.6985345Z [36;1mpython3 - <<'PY'[0m
+2026-12-10T20:26:33.6985755Z [36;1mimport gzip, hashlib, json, os, pathlib, zipfile[0m
+2026-12-10T20:26:33.6986234Z [36;1marchive = pathlib.Path('runs/github-base-01.zip')[0m
+2026-12-10T20:26:33.6986655Z [36;1mwith archive.open('rb') as stream:[0m
+2026-12-10T20:26:33.6987088Z [36;1m    actual = hashlib.file_digest(stream, 'sha256').hexdigest()[0m
+2026-12-10T20:26:33.6987580Z [36;1mif actual != os.environ['EXPECTED_BUNDLE_SHA']:[0m
+2026-12-10T20:26:33.6988053Z [36;1m    raise RuntimeError('Transferred bundle checksum mismatch')[0m
+2026-12-10T20:26:33.6988520Z [36;1mwith zipfile.ZipFile(archive) as bundle:[0m
+2026-12-10T20:26:33.6988910Z [36;1m    if bundle.testzip() is not None:[0m
+2026-12-10T20:26:33.6989339Z [36;1m        raise RuntimeError('Transferred archive CRC failure')[0m
+2026-12-10T20:26:33.6990605Z [36;1m    with bundle.open('build/provider.gz') as packed, gzip.GzipFile(fileobj=packed) as stream:[0m
+2026-12-10T20:26:33.6991267Z [36;1m        binary = hashlib.file_digest(stream, 'sha256').hexdigest()[0m
+2026-12-10T20:26:33.6991802Z [36;1mif binary != os.environ['EXPECTED_BINARY_SHA']:[0m
+2026-12-10T20:26:33.6992301Z [36;1m    raise RuntimeError('Transferred executable checksum mismatch')[0m
+2026-12-10T20:26:33.6993279Z [36;1mprint(json.dumps({'scope': 'Fresh-runner artifact readback, not independent human reproduction or provider behavior', 'bundle_sha256': actual, 'binary_sha256': binary, 'verified': True}, indent=2))[0m
+2026-12-10T20:26:33.6994130Z [36;1mPY[0m
+2026-12-10T20:26:33.7043902Z shell: /usr/bin/bash -e {0}
+2026-12-10T20:26:33.7044241Z env:
+2026-12-10T20:26:33.7044666Z   EXPECTED_BUNDLE_SHA: 4537569b2ab46c3aa7920ce7895fb3d4558e8b3d99e3579b3cc6c6d38253de9a
+2026-12-10T20:26:33.7045328Z   EXPECTED_BINARY_SHA: 518f46c6b38a46218de33a43ec4de13cc203609c5911f0b6d99721efb29733f2
+2026-12-10T20:26:33.7045843Z ##[endgroup]
+2026-12-10T20:26:39.1934787Z {
+2026-12-10T20:26:39.1935914Z   "scope": "Fresh-runner artifact readback, not independent human reproduction or provider behavior",
+2026-12-10T20:26:39.1937522Z   "bundle_sha256": "4537569b2ab46c3aa7920ce7895fb3d4558e8b3d99e3579b3cc6c6d38253de9a",
+2026-12-10T20:26:39.1938878Z   "binary_sha256": "518f46c6b38a46218de33a43ec4de13cc203609c5911f0b6d99721efb29733f2",
+2026-12-10T20:26:39.1939884Z   "verified": true
+2026-12-10T20:26:39.1940777Z }
+2026-12-10T20:26:39.2101624Z Cleaning up orphan processes
+

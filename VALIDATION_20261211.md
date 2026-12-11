@@ -1,0 +1,87 @@
+# Validation checkpoint: 11 December 2026
+
+Starting lab commit: `78e1eae9f9297c2e9d096d9ce34c2a1a7b7f1086`.
+Attribution is recorded in [PROVENANCE.md](PROVENANCE.md).
+
+## Executed clean source build
+
+[Hosted run 48628083723](https://github.com/EdwinJdevops/create-ack-lab/actions/runs/48628083723)
+completed both the source build and fresh-runner artifact readback. The source
+was clean provider revision `735590c0d4c328ab3502127c07a5e7c229769733`.
+Target: `./cmd/provider/dynamodb`; Go 1.27.1; debug metadata suppressed with
+the recorded flags. All 87 dependency batches and the link completed.
+
+| Measurement | Value |
+|---|---|
+| Recorder command interval, UTC | 10 December 19:26:25.149558–20:25:50.453861 |
+| Recorder command duration | 3565.304303 seconds |
+| Executable bytes | 1,075,568,903 |
+| Executable SHA-256 | `518f46c6b38a46218de33a43ec4de13cc203609c5911f0b6d99721efb29733f2` |
+| Bundle SHA-256 | `4537569b2ab46c3aa7920ce7895fb3d4558e8b3d99e3579b3cc6c6d38253de9a` |
+| Fresh-runner hash verification | Passed, 10 December 20:26:39 UTC |
+| Temporary cache key | `create-ack-base-735590c0-go1.27.1-nodwarf-48628083723` |
+
+The bundle is held in an evictible Actions cache, not permanent artifact
+storage. The successful readback proves that runner received the measured
+executable. It does not prove provider behavior, reproducible compilation,
+independent operator reproduction or permanent binary retention.
+
+[Raw job logs and checksums](evidence/source-cohorts-20261211/hosted-base-build)
+are preserved. JSON files labelled `derived` were decoded from timestamped
+job logs; they are not reconstructed original archive bytes. Previous failed
+build records remain unchanged.
+
+## Upstream revision change
+
+[PR #2265](https://github.com/crossplane-contrib/provider-upjet-aws/pull/2265)
+was open, unmerged and reported mergeable when rechecked on 11 December.
+Head: `781cecebd6f7c4d111c47b2c95fae8af8f833ff1`.
+Base: `eb4d9c2f0dceaca809d42203dd7533b266e5b5ce`.
+
+The PR now contains generated controllers and `HasDeterministicIdentity`,
+which inspects Terraform framework/SDK identity schemas. The author's build,
+test and classification claims are upstream reports, not results executed
+by this lab. The [retrieved metadata](evidence/source-cohorts-20261211/upstream-pr-2265.json)
+records that distinction. Comparing this head only with v2.9.0 would not
+isolate the patch from changes in its newer base.
+
+## Harness corrections and bounded review
+
+The DynamoDB verifier now rejects missing or reordered baseline journals,
+proxy errors, nonempty raw cleanup inventory, stale baseline reconciliation
+conditions, unknown scenarios, missing conflicting-fixture records and
+mismatched no-commit or withheld-response attribution. Added tests exercise
+rejection using explicitly synthetic fixtures. These are correctness defects
+in the evidence checker; no production Crossplane vulnerability is claimed.
+
+Local checks passed: 29 native harness unit tests, seven reference tests,
+byte-identical reference replay, Python compilation and whitespace checks.
+
+The review covers the changed checker, execution wrapper and workflow trust
+boundaries: pinned executable and component digests; no arbitrary archive
+extraction for the executable; hash-locked emulator dependencies; separate
+network namespace; synthetic credentials; read-only repository permissions;
+no persistent checkout credentials; no cloud provisioning; bounded runtime;
+baseline verification before faults; evidence retention on failure.
+
+A managed security-scan service was not available among the discovered
+tools, and its shared runtime instructions could not be loaded. No managed
+scan completion or vulnerability-free certification is claimed. This manual
+review does not audit the complete upstream dependency tree or establish
+production performance, availability or security.
+
+## Remaining gates
+
+| Gate | Evidence required |
+|---|---|
+| Native DynamoDB baseline | Actual clean-source executable creates, observes and deletes the intended table; independent inventory and checker agree. |
+| Current patch comparison | Verify regenerated configuration and identity classes; build current patch and exact base with matched dependencies and flags. |
+| Fault matrix | Separately prove committed pending update, no external commit, committed external create, modeled stale observation, conflicting resource and assigned-ID behavior. Reject unproven boundaries. |
+| Full deployment | Genuine Crossplane core/provider package deployment; existing native processes do not satisfy this requirement. |
+| Independent reproduction | A separate operator recreates decisive experiments from the documented inputs. |
+| Publication | Evidence-backed maintainer report and regression proposal, remaining licensing/governance checks and explicit approval before upstream submission. |
+
+The newly prepared hosted DynamoDB workflow restores only the accepted build,
+verifies every archived member and executable hash, installs the recorded
+emulator lock and runs baselines before faults. Its presence is not evidence
+of a successful execution; the run outcome must be added separately.

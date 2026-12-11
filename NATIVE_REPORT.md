@@ -129,7 +129,7 @@ Implementation, execution and integration author: ChatGPT/Codex. Original Novemb
 
 The bundle includes `setup.py`, `kms_experiment.py`, `verify_trace.py`, the recovered `assess_snapshot.py` and `run_recorded.py`, exact executed source snapshots, and raw run directories.
 
-Use a clean checkout of the recorded provider CRD source. Acquire native components with setup.py and compare its hashes with the preserved setup evidence. Use the lock file when reproducing the emulator dependency set. The command recorder requires the current authenticated upload helper available in ChatGPT Work; it must save successfully before launching a command.
+Use a clean checkout of the recorded provider CRD source. Acquire native components with setup.py and compare its hashes with the preserved setup evidence. Use the lock file when reproducing the emulator dependency set. The recorder supports local-only execution; its archives must be copied to persistent storage by the operator. Authenticated Work checkpointing is optional and must save successfully before launching a command when selected.
 
 Run the uninterrupted baseline before selecting `--scenario create-committed`. Run verify_trace.py against the completed fault directory with its completed baseline directory. Each output directory must be new. The exact argv and working directory from this execution are stored in each outer run.json. User-specific private paths are not universal installation instructions.
 

@@ -1,0 +1,56 @@
+{
+  "provenance": "JSON decoded from timestamp-prefixed GitHub job log; not original archive bytes",
+  "recorded_path": "runs/github-base-01/run.json",
+  "value": {
+    "started": "2026-12-10T19:26:25.116053+00:00",
+    "command": [
+      "python3",
+      "execution/native/build_staged.py",
+      "--source",
+      "/home/runner/work/_temp/provider-base",
+      "--tools",
+      "/home/runner/work/_temp/ack-tools",
+      "--record",
+      "runs/github-base-01/build",
+      "--revision",
+      "735590c0d4c328ab3502127c07a5e7c229769733",
+      "--output",
+      "/home/runner/work/_temp/provider-base-dynamodb",
+      "--module-cache",
+      "/home/runner/work/_temp/ack-tools/gomod",
+      "--no-dwarf",
+      "--bundle-binary"
+    ],
+    "cwd": "/home/runner/work/create-ack-lab/create-ack-lab",
+    "timeout_seconds": 5400.0,
+    "inputs": [
+      {
+        "original": "/home/runner/work/create-ack-lab/create-ack-lab/execution/native/run_recorded.py",
+        "snapshot": "harness/0-run_recorded.py",
+        "sha256": "a58da8c648b6d9ca2450147a61c1b061b658aa87c2696900f4a661a4bd47a9fc"
+      },
+      {
+        "original": "/home/runner/work/create-ack-lab/create-ack-lab/execution/native/build_staged.py",
+        "snapshot": "harness/1-build_staged.py",
+        "sha256": "711ecadc7592b368598b7692baad7de2226dca64173fd97e2ab435f02e14378f"
+      },
+      {
+        "original": "/home/runner/work/_temp/provider-base/LICENSE",
+        "snapshot": "harness/2-LICENSE",
+        "sha256": "6cf5ac83bdef379bb5116970e50718d8c6a0a259f8f50622bfb8f78891230037"
+      },
+      {
+        "original": "/home/runner/work/_temp/provider-base/NOTICE",
+        "snapshot": "harness/3-NOTICE",
+        "sha256": "91f669a1b7847f7442bbeaace07146fcab89c8dfb7cb0d639ee21d8a4d7283a1"
+      }
+    ],
+    "minimum_free_gib": 4.0,
+    "status": "command completed",
+    "exit_code": 0,
+    "retention": "local-only; caller must preserve the bundle",
+    "command_started": "2026-12-10T19:26:25.149558+00:00",
+    "finished": "2026-12-10T20:25:50.453861+00:00",
+    "inputs_unchanged": true
+  }
+}
