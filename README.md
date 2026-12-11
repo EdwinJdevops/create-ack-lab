@@ -13,6 +13,12 @@ runner. A second runner restored its bundle and verified the executable hash.
 This closes the clean base-build and artifact-readback gate. It does not
 establish provider recovery or independent operator reproduction.
 
+The native DynamoDB baseline and API-proxied baseline subsequently passed:
+one create request, one successful create, one table with the intended schema,
+current successful reconciliation and verified cleanup. The first pending
+fault run remains invalid because of unclassified TLS EOF errors in the
+proxy. This is not a successful patch or recovery comparison.
+
 The upstream patch has changed: PR #2265 now includes regenerated controllers
 and Terraform identity-based classification. Its current head and exact base
 need a new matched comparison. The previously inspected patch remains a

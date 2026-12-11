@@ -1,0 +1,321 @@
+{
+  "managed": {
+    "apiVersion": "dynamodb.aws.m.upbound.io/v1beta1",
+    "kind": "Table",
+    "metadata": {
+      "annotations": {
+        "crossplane.io/external-create-pending": "2026-12-11T12:16:56Z",
+        "crossplane.io/external-create-succeeded": "2026-12-11T12:16:56Z",
+        "crossplane.io/external-name": "ack-native"
+      },
+      "creationTimestamp": "2026-12-11T12:16:53Z",
+      "finalizers": [
+        "finalizer.managedresource.crossplane.io"
+      ],
+      "generation": 3,
+      "managedFields": [
+        {
+          "apiVersion": "dynamodb.aws.m.upbound.io/v1beta1",
+          "fieldsType": "FieldsV1",
+          "fieldsV1": {
+            "f:spec": {
+              ".": {},
+              "f:forProvider": {
+                ".": {},
+                "f:attribute": {},
+                "f:billingMode": {},
+                "f:hashKey": {},
+                "f:region": {},
+                "f:tags": {
+                  ".": {},
+                  "f:ack-lab-intent": {}
+                }
+              },
+              "f:managementPolicies": {},
+              "f:providerConfigRef": {
+                ".": {},
+                "f:kind": {},
+                "f:name": {}
+              }
+            }
+          },
+          "manager": "Python-urllib",
+          "operation": "Update",
+          "time": "2026-12-11T12:16:53Z"
+        },
+        {
+          "apiVersion": "dynamodb.aws.m.upbound.io/v1beta1",
+          "fieldsType": "FieldsV1",
+          "fieldsV1": {
+            "f:metadata": {
+              "f:annotations": {
+                ".": {},
+                "f:crossplane.io/external-create-pending": {},
+                "f:crossplane.io/external-create-succeeded": {},
+                "f:crossplane.io/external-name": {}
+              },
+              "f:finalizers": {
+                ".": {},
+                "v:\"finalizer.managedresource.crossplane.io\"": {}
+              }
+            },
+            "f:spec": {
+              "f:forProvider": {
+                "f:pointInTimeRecovery": {
+                  ".": {},
+                  "f:enabled": {}
+                },
+                "f:tableClass": {},
+                "f:tags": {
+                  "f:crossplane-kind": {},
+                  "f:crossplane-name": {},
+                  "f:crossplane-providerconfig": {}
+                },
+                "f:ttl": {}
+              },
+              "f:initProvider": {}
+            }
+          },
+          "manager": "provider-dynamodb",
+          "operation": "Update",
+          "time": "2026-12-11T12:17:02Z"
+        },
+        {
+          "apiVersion": "dynamodb.aws.m.upbound.io/v1beta1",
+          "fieldsType": "FieldsV1",
+          "fieldsV1": {
+            "f:status": {
+              ".": {},
+              "f:atProvider": {
+                ".": {},
+                "f:arn": {},
+                "f:attribute": {},
+                "f:billingMode": {},
+                "f:deletionProtectionEnabled": {},
+                "f:hashKey": {},
+                "f:id": {},
+                "f:pointInTimeRecovery": {
+                  ".": {},
+                  "f:enabled": {},
+                  "f:recoveryPeriodInDays": {}
+                },
+                "f:readCapacity": {},
+                "f:region": {},
+                "f:streamArn": {},
+                "f:streamEnabled": {},
+                "f:streamLabel": {},
+                "f:streamViewType": {},
+                "f:tableClass": {},
+                "f:tags": {
+                  ".": {},
+                  "f:ack-lab-intent": {},
+                  "f:crossplane-kind": {},
+                  "f:crossplane-name": {},
+                  "f:crossplane-providerconfig": {}
+                },
+                "f:tagsAll": {
+                  ".": {},
+                  "f:ack-lab-intent": {},
+                  "f:crossplane-kind": {},
+                  "f:crossplane-name": {},
+                  "f:crossplane-providerconfig": {}
+                },
+                "f:ttl": {
+                  ".": {},
+                  "f:attributeName": {},
+                  "f:enabled": {}
+                },
+                "f:writeCapacity": {}
+              },
+              "f:conditions": {
+                ".": {},
+                "k:{\"type\":\"LastAsyncOperation\"}": {
+                  ".": {},
+                  "f:lastTransitionTime": {},
+                  "f:reason": {},
+                  "f:status": {},
+                  "f:type": {}
+                },
+                "k:{\"type\":\"Ready\"}": {
+                  ".": {},
+                  "f:lastTransitionTime": {},
+                  "f:reason": {},
+                  "f:status": {},
+                  "f:type": {}
+                },
+                "k:{\"type\":\"Synced\"}": {
+                  ".": {},
+                  "f:lastTransitionTime": {},
+                  "f:observedGeneration": {},
+                  "f:reason": {},
+                  "f:status": {},
+                  "f:type": {}
+                }
+              }
+            }
+          },
+          "manager": "provider-dynamodb",
+          "operation": "Update",
+          "subresource": "status",
+          "time": "2026-12-11T12:17:03Z"
+        }
+      ],
+      "name": "ack-native",
+      "namespace": "ack-lab",
+      "resourceVersion": "243",
+      "uid": "e96e12fc-c2be-46fc-9101-d691913f3d68"
+    },
+    "spec": {
+      "forProvider": {
+        "attribute": [
+          {
+            "name": "pk",
+            "type": "S"
+          }
+        ],
+        "billingMode": "PAY_PER_REQUEST",
+        "hashKey": "pk",
+        "pointInTimeRecovery": {
+          "enabled": false
+        },
+        "region": "us-east-1",
+        "tableClass": "STANDARD",
+        "tags": {
+          "ack-lab-intent": "desired",
+          "crossplane-kind": "table.dynamodb.aws.m.upbound.io",
+          "crossplane-name": "ack-native",
+          "crossplane-providerconfig": "fixture"
+        },
+        "ttl": {}
+      },
+      "initProvider": {},
+      "managementPolicies": [
+        "*"
+      ],
+      "providerConfigRef": {
+        "kind": "ProviderConfig",
+        "name": "fixture"
+      }
+    },
+    "status": {
+      "atProvider": {
+        "arn": "arn:aws:dynamodb:us-east-1:123456789012:table/ack-native",
+        "attribute": [
+          {
+            "name": "pk",
+            "type": "S"
+          }
+        ],
+        "billingMode": "PAY_PER_REQUEST",
+        "deletionProtectionEnabled": false,
+        "hashKey": "pk",
+        "id": "ack-native",
+        "pointInTimeRecovery": {
+          "enabled": false,
+          "recoveryPeriodInDays": 0
+        },
+        "readCapacity": 0,
+        "region": "us-east-1",
+        "streamArn": "",
+        "streamEnabled": false,
+        "streamLabel": "",
+        "streamViewType": "",
+        "tableClass": "STANDARD",
+        "tags": {
+          "ack-lab-intent": "desired",
+          "crossplane-kind": "table.dynamodb.aws.m.upbound.io",
+          "crossplane-name": "ack-native",
+          "crossplane-providerconfig": "fixture"
+        },
+        "tagsAll": {
+          "ack-lab-intent": "desired",
+          "crossplane-kind": "table.dynamodb.aws.m.upbound.io",
+          "crossplane-name": "ack-native",
+          "crossplane-providerconfig": "fixture"
+        },
+        "ttl": {
+          "attributeName": "",
+          "enabled": false
+        },
+        "writeCapacity": 0
+      },
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-11T12:17:03Z",
+          "reason": "Available",
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastTransitionTime": "2026-12-11T12:17:02Z",
+          "observedGeneration": 3,
+          "reason": "ReconcileSuccess",
+          "status": "True",
+          "type": "Synced"
+        },
+        {
+          "lastTransitionTime": "2026-12-11T12:17:02Z",
+          "reason": "Success",
+          "status": "True",
+          "type": "LastAsyncOperation"
+        }
+      ]
+    }
+  },
+  "inventory": [
+    {
+      "AttributeDefinitions": [
+        {
+          "AttributeName": "pk",
+          "AttributeType": "S"
+        }
+      ],
+      "TableName": "ack-native",
+      "KeySchema": [
+        {
+          "AttributeName": "pk",
+          "KeyType": "HASH"
+        }
+      ],
+      "TableStatus": "ACTIVE",
+      "CreationDateTime": "2026-12-11T12:16:56.319000+00:00",
+      "ProvisionedThroughput": {
+        "NumberOfDecreasesToday": 0,
+        "ReadCapacityUnits": 0,
+        "WriteCapacityUnits": 0
+      },
+      "TableSizeBytes": 0,
+      "ItemCount": 0,
+      "TableArn": "arn:aws:dynamodb:us-east-1:123456789012:table/ack-native",
+      "BillingModeSummary": {
+        "BillingMode": "PAY_PER_REQUEST"
+      },
+      "LocalSecondaryIndexes": [],
+      "GlobalSecondaryIndexes": [],
+      "DeletionProtectionEnabled": false,
+      "WarmThroughput": {
+        "ReadUnitsPerSecond": 12000,
+        "WriteUnitsPerSecond": 4000,
+        "Status": "ACTIVE"
+      },
+      "InventoryTags": [
+        {
+          "Key": "crossplane-name",
+          "Value": "ack-native"
+        },
+        {
+          "Key": "crossplane-providerconfig",
+          "Value": "fixture"
+        },
+        {
+          "Key": "crossplane-kind",
+          "Value": "table.dynamodb.aws.m.upbound.io"
+        },
+        {
+          "Key": "ack-lab-intent",
+          "Value": "desired"
+        }
+      ]
+    }
+  ]
+}

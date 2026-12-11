@@ -1,0 +1,189 @@
+{
+  "kind": "EventList",
+  "apiVersion": "v1",
+  "metadata": {
+    "resourceVersion": "255"
+  },
+  "items": [
+    {
+      "metadata": {
+        "name": "ack-native.18f0321dd04b7b79",
+        "namespace": "ack-lab",
+        "uid": "726894a1-1a70-424f-ae47-f4b1114f2715",
+        "resourceVersion": "237",
+        "creationTimestamp": "2026-12-11T12:15:54Z",
+        "annotations": {
+          "external-name": "ack-native"
+        },
+        "managedFields": [
+          {
+            "manager": "provider-dynamodb",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-11T12:15:54Z",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:count": {},
+              "f:firstTimestamp": {},
+              "f:involvedObject": {},
+              "f:lastTimestamp": {},
+              "f:message": {},
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:external-name": {}
+                }
+              },
+              "f:reason": {},
+              "f:reportingComponent": {},
+              "f:source": {
+                "f:component": {}
+              },
+              "f:type": {}
+            }
+          }
+        ]
+      },
+      "involvedObject": {
+        "kind": "Table",
+        "namespace": "ack-lab",
+        "name": "ack-native",
+        "uid": "5a46093c-7b09-4f1f-8e8b-942648dd4aa5",
+        "apiVersion": "dynamodb.aws.m.upbound.io/v1beta1",
+        "resourceVersion": "235"
+      },
+      "reason": "CreatedExternalResource",
+      "message": "Successfully requested creation of external resource",
+      "source": {
+        "component": "managed/dynamodb.aws.m.upbound.io/v1beta1, kind=table"
+      },
+      "firstTimestamp": "2026-12-11T12:15:54Z",
+      "lastTimestamp": "2026-12-11T12:15:54Z",
+      "count": 1,
+      "type": "Normal",
+      "eventTime": null,
+      "reportingComponent": "managed/dynamodb.aws.m.upbound.io/v1beta1, kind=table",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "ack-native.18f03221d8e8730f",
+        "namespace": "ack-lab",
+        "uid": "661b950b-827d-49fa-9718-ef7c1d77685c",
+        "resourceVersion": "247",
+        "creationTimestamp": "2026-12-11T12:16:12Z",
+        "annotations": {
+          "external-name": "ack-native"
+        },
+        "managedFields": [
+          {
+            "manager": "provider-dynamodb",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-11T12:16:12Z",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:count": {},
+              "f:firstTimestamp": {},
+              "f:involvedObject": {},
+              "f:lastTimestamp": {},
+              "f:message": {},
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:external-name": {}
+                }
+              },
+              "f:reason": {},
+              "f:reportingComponent": {},
+              "f:source": {
+                "f:component": {}
+              },
+              "f:type": {}
+            }
+          }
+        ]
+      },
+      "involvedObject": {
+        "kind": "Table",
+        "namespace": "ack-lab",
+        "name": "ack-native",
+        "uid": "5a46093c-7b09-4f1f-8e8b-942648dd4aa5",
+        "apiVersion": "dynamodb.aws.m.upbound.io/v1beta1",
+        "resourceVersion": "246"
+      },
+      "reason": "DeletedExternalResource",
+      "message": "Successfully requested deletion of external resource",
+      "source": {
+        "component": "managed/dynamodb.aws.m.upbound.io/v1beta1, kind=table"
+      },
+      "firstTimestamp": "2026-12-11T12:16:12Z",
+      "lastTimestamp": "2026-12-11T12:16:12Z",
+      "count": 1,
+      "type": "Normal",
+      "eventTime": null,
+      "reportingComponent": "managed/dynamodb.aws.m.upbound.io/v1beta1, kind=table",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "ack-native.18f03221def30796",
+        "namespace": "ack-lab",
+        "uid": "d831e358-9ed1-4b19-b320-adb5e84b960a",
+        "resourceVersion": "251",
+        "creationTimestamp": "2026-12-11T12:16:12Z",
+        "annotations": {
+          "external-name": "ack-native"
+        },
+        "managedFields": [
+          {
+            "manager": "provider-dynamodb",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-11T12:16:18Z",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:count": {},
+              "f:firstTimestamp": {},
+              "f:involvedObject": {},
+              "f:lastTimestamp": {},
+              "f:message": {},
+              "f:metadata": {
+                "f:annotations": {
+                  ".": {},
+                  "f:external-name": {}
+                }
+              },
+              "f:reason": {},
+              "f:reportingComponent": {},
+              "f:source": {
+                "f:component": {}
+              },
+              "f:type": {}
+            }
+          }
+        ]
+      },
+      "involvedObject": {
+        "kind": "Table",
+        "namespace": "ack-lab",
+        "name": "ack-native",
+        "uid": "5a46093c-7b09-4f1f-8e8b-942648dd4aa5",
+        "apiVersion": "dynamodb.aws.m.upbound.io/v1beta1",
+        "resourceVersion": "248"
+      },
+      "reason": "PendingExternalResource",
+      "message": "Waiting for external resource existence to be confirmed",
+      "source": {
+        "component": "managed/dynamodb.aws.m.upbound.io/v1beta1, kind=table"
+      },
+      "firstTimestamp": "2026-12-11T12:16:12Z",
+      "lastTimestamp": "2026-12-11T12:16:18Z",
+      "count": 3,
+      "type": "Normal",
+      "eventTime": null,
+      "reportingComponent": "managed/dynamodb.aws.m.upbound.io/v1beta1, kind=table",
+      "reportingInstance": ""
+    }
+  ]
+}

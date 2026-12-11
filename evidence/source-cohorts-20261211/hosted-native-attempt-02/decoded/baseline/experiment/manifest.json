@@ -1,0 +1,76 @@
+{
+  "scenario": "baseline",
+  "experiment_valid": true,
+  "scope": "Native DynamoDB controller comparison in an isolated loopback environment.\n\nUses a real API server, actual provider executable and Moto. A single modeled\nstale DescribeTable is explicitly injected; no natural AWS consistency result\nor ownership mechanism is claimed. Based on the retained KMS boundary harness.\n",
+  "observation_windows_seconds": {
+    "api_startup": 45,
+    "provider_startup": 90,
+    "async_marker": 10,
+    "recovery": 120,
+    "stable_binding": 10
+  },
+  "isolation": {
+    "namespace": "net:[4026532756]",
+    "parent_namespace": "net:[4026531833]",
+    "interfaces": [
+      "lo"
+    ],
+    "routes": "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       \n"
+  },
+  "crd_sha256": {
+    "aws.upbound.io_providerconfigs.yaml": "4ef2794fd66e3fc8b9446b08d014fe1d0a69fce73676a17a232311c4adf3f0cc",
+    "aws.upbound.io_providerconfigusages.yaml": "a01784eb9ba033eebf74e49a63d91bd158cc5f12743397ac7d0a4f9259b204f3",
+    "aws.m.upbound.io_providerconfigs.yaml": "0d6e3edf1356e1448729146d3166c9ffd1e1bbfeb48be9b6e23fbd99c442987d",
+    "aws.m.upbound.io_clusterproviderconfigs.yaml": "6bf5e711e8131599be9eca73800fb0fe14133ee25538150ec3b54f6a48bf0516",
+    "aws.m.upbound.io_providerconfigusages.yaml": "e30adcbb0187fc0bfeb57ce072dfcde662048b0ce9c29a1e609f3ae5ee807631",
+    "dynamodb.aws.m.upbound.io_tables.yaml": "a4f43ddc5ad62f8087c045d83a1413a1837710e66826d71f72be8c52a763e996"
+  },
+  "terminal_observation": "stable ready binding observed",
+  "observations": {
+    "object_uid": "5a46093c-7b09-4f1f-8e8b-942648dd4aa5",
+    "metadata_generation": 3,
+    "ready_condition_status": "True",
+    "ready_observed_generation": null,
+    "ready_generation_attestation": "unknown",
+    "ready_for_current_generation": false,
+    "bound_identity": "ack-native",
+    "bound_identity_present_in_inventory": true,
+    "distinct_inventory_count": 1,
+    "inventory_identities_not_bound_to_this_object": [],
+    "original_identity_present": null,
+    "evidence_scope": "snapshot observations only",
+    "creation_intent_verified": false,
+    "fault_boundary_verified": false,
+    "causal_safety_verdict": "not established by a snapshot"
+  },
+  "create_attempts": 1,
+  "successful_create_responses": 1,
+  "response_table_names": [
+    "ack-native"
+  ],
+  "inventory_table_names": [
+    "ack-native"
+  ],
+  "modeled_stale_observation_injected": false,
+  "intended_key_schema_present": true,
+  "cleanup": {
+    "ports_closed": {
+      "2379": true,
+      "2380": true,
+      "6443": true,
+      "7443": true,
+      "8000": true,
+      "8002": true,
+      "8080": true,
+      "8081": true,
+      "9443": true
+    },
+    "process_returncodes": [
+      -15,
+      0,
+      0,
+      0
+    ],
+    "private_state_removed": true
+  }
+}

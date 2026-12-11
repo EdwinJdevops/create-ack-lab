@@ -1,0 +1,44 @@
+[
+  {
+    "trace_valid": true,
+    "scenario": "baseline",
+    "boundary_verified": false,
+    "provider_sha256": "518f46c6b38a46218de33a43ec4de13cc203609c5911f0b6d99721efb29733f2",
+    "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "create_attempts": 1,
+    "successful_create_responses": 1,
+    "distinct_terminal_table_names": [
+      "ack-native"
+    ],
+    "terminal_observation": "stable ready binding observed",
+    "intended_key_schema_present": true,
+    "ready_condition_status": "True",
+    "synced_true_for_current_generation": true,
+    "manual_intervention_for_cleanup": false,
+    "autonomous_progress_observed": true,
+    "ownership_verified": false,
+    "live_aws_behavior_established": false,
+    "verifier_sha256": "589154d19a10f2b0fd09931711107ef29733bf39dfba1499d528f3d301d55365"
+  },
+  {
+    "trace_valid": true,
+    "scenario": "api-proxied-baseline",
+    "boundary_verified": false,
+    "provider_sha256": "518f46c6b38a46218de33a43ec4de13cc203609c5911f0b6d99721efb29733f2",
+    "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "create_attempts": 1,
+    "successful_create_responses": 1,
+    "distinct_terminal_table_names": [
+      "ack-native"
+    ],
+    "terminal_observation": "stable ready binding observed",
+    "intended_key_schema_present": true,
+    "ready_condition_status": "True",
+    "synced_true_for_current_generation": true,
+    "manual_intervention_for_cleanup": false,
+    "autonomous_progress_observed": true,
+    "ownership_verified": false,
+    "live_aws_behavior_established": false,
+    "verifier_sha256": "589154d19a10f2b0fd09931711107ef29733bf39dfba1499d528f3d301d55365"
+  }
+]
