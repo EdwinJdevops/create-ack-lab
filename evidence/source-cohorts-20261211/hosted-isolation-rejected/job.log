@@ -1,0 +1,235 @@
+﻿2026-12-11T06:15:06.8164843Z Current runner version: '2.338.2'
+2026-12-11T06:15:06.8185489Z ##[group]Runner Image Provisioner
+2026-12-11T06:15:06.8186149Z Hosted Compute Agent
+2026-12-11T06:15:06.8186555Z Version: 20261111.635
+2026-12-11T06:15:06.8187318Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T06:15:06.8187851Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T06:15:06.8188318Z Worker ID: {6ad32f9c-1132-4530-bbef-8fb31f1e5068}
+2026-12-11T06:15:06.8188819Z Region: southcentralus
+2026-12-11T06:15:06.8189223Z Cloud: Azure
+2026-12-11T06:15:06.8189597Z ##[endgroup]
+2026-12-11T06:15:06.8190539Z ##[group]Operating System
+2026-12-11T06:15:06.8190967Z Ubuntu
+2026-12-11T06:15:06.8191345Z 24.04.5
+2026-12-11T06:15:06.8191725Z LTS
+2026-12-11T06:15:06.8192091Z ##[endgroup]
+2026-12-11T06:15:06.8192478Z ##[group]Runner Image
+2026-12-11T06:15:06.8192885Z Image: ubuntu-24.04
+2026-12-11T06:15:06.8193294Z Version: 20261129.29.1
+2026-12-11T06:15:06.8194145Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T06:15:06.8195623Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T06:15:06.8196262Z ##[endgroup]
+2026-12-11T06:15:06.8197277Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T06:15:06.8198984Z Actions: read
+2026-12-11T06:15:06.8199408Z Contents: read
+2026-12-11T06:15:06.8199853Z Metadata: read
+2026-12-11T06:15:06.8200253Z ##[endgroup]
+2026-12-11T06:15:06.8201769Z Secret source: Actions
+2026-12-11T06:15:06.8202411Z Cache mode: write
+2026-12-11T06:15:06.8202906Z Prepare workflow directory
+2026-12-11T06:15:06.8474295Z Prepare all required actions
+2026-12-11T06:15:06.8521581Z Getting action download info
+2026-12-11T06:15:07.1905776Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-11T06:15:07.3403793Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-11T06:15:07.6307005Z Complete job name: native
+2026-12-11T06:15:07.6921906Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-11T06:15:07.6922625Z with:
+2026-12-11T06:15:07.6923048Z   persist-credentials: false
+2026-12-11T06:15:07.6923487Z   repository: EdwinJdevops/create-ack-lab
+2026-12-11T06:15:07.6927741Z   token: ***
+2026-12-11T06:15:07.6928136Z   ssh-strict: true
+2026-12-11T06:15:07.6928522Z   ssh-user: git
+2026-12-11T06:15:07.6928889Z   clean: true
+2026-12-11T06:15:07.6929260Z   sparse-checkout-cone-mode: true
+2026-12-11T06:15:07.6929690Z   fetch-depth: 1
+2026-12-11T06:15:07.6930056Z   fetch-tags: false
+2026-12-11T06:15:07.6930405Z   show-progress: true
+2026-12-11T06:15:07.6930788Z   lfs: false
+2026-12-11T06:15:07.6931161Z   submodules: false
+2026-12-11T06:15:07.6931532Z   set-safe-directory: true
+2026-12-11T06:15:07.6932161Z   allow-unsafe-pr-checkout: false
+2026-12-11T06:15:07.6932820Z ##[endgroup]
+2026-12-11T06:15:07.9294329Z Syncing repository: EdwinJdevops/create-ack-lab
+2026-12-11T06:15:07.9296132Z ##[group]Getting Git version info
+2026-12-11T06:15:07.9297001Z Working directory is '/home/runner/work/create-ack-lab/create-ack-lab'
+2026-12-11T06:15:07.9297913Z [command]/usr/bin/git version
+2026-12-11T06:15:07.9382715Z git version 2.56.1
+2026-12-11T06:15:07.9396574Z ##[endgroup]
+2026-12-11T06:15:07.9406229Z Temporarily overriding HOME='/home/runner/work/_temp/8eac7482-f55a-4680-bd97-199a782de150' before making global git config changes
+2026-12-11T06:15:07.9408035Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:15:07.9412115Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/create-ack-lab/create-ack-lab
+2026-12-11T06:15:07.9453316Z Deleting the contents of '/home/runner/work/create-ack-lab/create-ack-lab'
+2026-12-11T06:15:07.9458879Z ##[group]Determining repository object format
+2026-12-11T06:15:07.9460145Z ##[endgroup]
+2026-12-11T06:15:07.9460973Z ##[group]Initializing the repository
+2026-12-11T06:15:07.9462705Z [command]/usr/bin/git init /home/runner/work/create-ack-lab/create-ack-lab
+2026-12-11T06:15:07.9563630Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T06:15:07.9565059Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T06:15:07.9566295Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T06:15:07.9567482Z hint: call:
+2026-12-11T06:15:07.9567948Z hint:
+2026-12-11T06:15:07.9568558Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T06:15:07.9569266Z hint:
+2026-12-11T06:15:07.9570163Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T06:15:07.9571409Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T06:15:07.9572232Z hint:
+2026-12-11T06:15:07.9572803Z hint: 	git branch -m <name>
+2026-12-11T06:15:07.9573552Z hint:
+2026-12-11T06:15:07.9574348Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T06:15:07.9575577Z Initialized empty Git repository in /home/runner/work/create-ack-lab/create-ack-lab/.git/
+2026-12-11T06:15:07.9580337Z [command]/usr/bin/git remote add origin https://github.com/EdwinJdevops/create-ack-lab
+2026-12-11T06:15:07.9623466Z ##[endgroup]
+2026-12-11T06:15:07.9624568Z ##[group]Disabling automatic garbage collection
+2026-12-11T06:15:07.9625374Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T06:15:07.9674215Z ##[endgroup]
+2026-12-11T06:15:07.9675351Z ##[group]Setting up auth
+2026-12-11T06:15:07.9676261Z Removing SSH command configuration
+2026-12-11T06:15:07.9689990Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:15:07.9726219Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:15:08.0031617Z Removing HTTP extra header
+2026-12-11T06:15:08.0038002Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:15:08.0073806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:15:08.0260213Z Removing includeIf entries pointing to credentials config files
+2026-12-11T06:15:08.0272902Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:15:08.0299782Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:15:08.0460964Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-06823396-a5a4-4c99-b886-376e8732f1b7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T06:15:08.0492278Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/create-ack-lab/create-ack-lab/.git.path /home/runner/work/_temp/git-credentials-06823396-a5a4-4c99-b886-376e8732f1b7.config
+2026-12-11T06:15:08.0517949Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/create-ack-lab/create-ack-lab/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-06823396-a5a4-4c99-b886-376e8732f1b7.config
+2026-12-11T06:15:08.0544460Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-06823396-a5a4-4c99-b886-376e8732f1b7.config
+2026-12-11T06:15:08.0574639Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-06823396-a5a4-4c99-b886-376e8732f1b7.config
+2026-12-11T06:15:08.0601885Z ##[endgroup]
+2026-12-11T06:15:08.0602845Z ##[group]Fetching the repository
+2026-12-11T06:15:08.0607505Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e0034d0c5511ee4457bbc8022207b8b4a15f9e8b:refs/remotes/origin/main
+2026-12-11T06:15:08.6082178Z From https://github.com/EdwinJdevops/create-ack-lab
+2026-12-11T06:15:08.6084064Z  * [new ref]         e0034d0c5511ee4457bbc8022207b8b4a15f9e8b -> origin/main
+2026-12-11T06:15:08.6088285Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-11T06:15:08.6121055Z   origin/main
+2026-12-11T06:15:08.6126312Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-11T06:15:08.6149010Z e0034d0c5511ee4457bbc8022207b8b4a15f9e8b
+2026-12-11T06:15:08.6152230Z ##[endgroup]
+2026-12-11T06:15:08.6153497Z ##[group]Determining the checkout info
+2026-12-11T06:15:08.6154994Z ##[endgroup]
+2026-12-11T06:15:08.6156039Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T06:15:08.6863436Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T06:15:08.6949431Z ##[group]Checking out the ref
+2026-12-11T06:15:08.6952297Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-11T06:15:08.7578919Z Switched to a new branch 'main'
+2026-12-11T06:15:08.7580494Z branch 'main' set up to track 'origin/main'.
+2026-12-11T06:15:08.7588965Z ##[endgroup]
+2026-12-11T06:15:08.7629430Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T06:15:08.7657501Z e0034d0c5511ee4457bbc8022207b8b4a15f9e8b
+2026-12-11T06:15:08.7666275Z ##[group]Removing auth
+2026-12-11T06:15:08.7668157Z Removing SSH command configuration
+2026-12-11T06:15:08.7669896Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:15:08.7699131Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:15:08.7870765Z Removing HTTP extra header
+2026-12-11T06:15:08.7872571Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:15:08.7898811Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:15:08.8062271Z Removing includeIf entries pointing to credentials config files
+2026-12-11T06:15:08.8064862Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:15:08.8091261Z includeif.gitdir:/home/runner/work/create-ack-lab/create-ack-lab/.git.path
+2026-12-11T06:15:08.8093922Z includeif.gitdir:/home/runner/work/create-ack-lab/create-ack-lab/.git/worktrees/*.path
+2026-12-11T06:15:08.8096489Z includeif.gitdir:/github/workspace/.git.path
+2026-12-11T06:15:08.8098695Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T06:15:08.8103350Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/create-ack-lab/create-ack-lab/.git.path
+2026-12-11T06:15:08.8122049Z /home/runner/work/_temp/git-credentials-06823396-a5a4-4c99-b886-376e8732f1b7.config
+2026-12-11T06:15:08.8137578Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/create-ack-lab/create-ack-lab/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-06823396\-a5a4\-4c99\-b886\-376e8732f1b7\.config
+2026-12-11T06:15:08.8168469Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/create-ack-lab/create-ack-lab/.git/worktrees/*.path
+2026-12-11T06:15:08.8188144Z /home/runner/work/_temp/git-credentials-06823396-a5a4-4c99-b886-376e8732f1b7.config
+2026-12-11T06:15:08.8196444Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/create-ack-lab/create-ack-lab/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-06823396\-a5a4\-4c99\-b886\-376e8732f1b7\.config
+2026-12-11T06:15:08.8294478Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-11T06:15:08.8314927Z /github/runner_temp/git-credentials-06823396-a5a4-4c99-b886-376e8732f1b7.config
+2026-12-11T06:15:08.8322754Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-06823396\-a5a4\-4c99\-b886\-376e8732f1b7\.config
+2026-12-11T06:15:08.8351420Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T06:15:08.8370374Z /github/runner_temp/git-credentials-06823396-a5a4-4c99-b886-376e8732f1b7.config
+2026-12-11T06:15:08.8377722Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-06823396\-a5a4\-4c99\-b886\-376e8732f1b7\.config
+2026-12-11T06:15:08.8407150Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:15:08.8567399Z Removing credentials config '/home/runner/work/_temp/git-credentials-06823396-a5a4-4c99-b886-376e8732f1b7.config'
+2026-12-11T06:15:08.8575987Z ##[endgroup]
+2026-12-11T06:15:08.8810279Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-11T06:15:08.8811516Z with:
+2026-12-11T06:15:08.8812216Z   path: runs/github-base-01.zip
+2026-12-11T06:15:08.8813229Z   key: create-ack-base-735590c0-go1.27.1-nodwarf-48628083723
+2026-12-11T06:15:08.8814369Z   fail-on-cache-miss: true
+2026-12-11T06:15:08.8815203Z   enableCrossOsArchive: false
+2026-12-11T06:15:08.8816056Z   lookup-only: false
+2026-12-11T06:15:08.8816927Z ##[endgroup]
+2026-12-11T06:15:09.1392836Z Cache hit for: create-ack-base-735590c0-go1.27.1-nodwarf-48628083723
+2026-12-11T06:15:10.3259420Z Received 62914560 of 257248196 (24.5%), 59.9 MBs/sec
+2026-12-11T06:15:11.3235779Z Received 226492416 of 257248196 (88.0%), 107.9 MBs/sec
+2026-12-11T06:15:11.4568365Z Received 257248196 of 257248196 (100.0%), 115.0 MBs/sec
+2026-12-11T06:15:11.4569180Z Cache Size: ~245 MB (257248196 B)
+2026-12-11T06:15:11.4669876Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8f70d695-a3cb-4130-b61b-ca7f7ac54258/cache.tzst -P -C /home/runner/work/create-ack-lab/create-ack-lab --use-compress-program unzstd
+2026-12-11T06:15:11.6886458Z Cache restored successfully
+2026-12-11T06:15:11.9675152Z Cache restored from key: create-ack-base-735590c0-go1.27.1-nodwarf-48628083723
+2026-12-11T06:15:11.9874726Z ##[group]Run set -euo pipefail
+2026-12-11T06:15:11.9875251Z [36;1mset -euo pipefail[0m
+2026-12-11T06:15:11.9875677Z [36;1mgit init "$RUNNER_TEMP/provider-release"[0m
+2026-12-11T06:15:11.9876328Z [36;1mgit -C "$RUNNER_TEMP/provider-release" remote add origin https://github.com/crossplane-contrib/provider-upjet-aws.git[0m
+2026-12-11T06:15:11.9877375Z [36;1mgit -C "$RUNNER_TEMP/provider-release" fetch --depth 1 origin 735590c0d4c328ab3502127c07a5e7c229769733[0m
+2026-12-11T06:15:11.9877984Z [36;1mgit -C "$RUNNER_TEMP/provider-release" checkout --detach FETCH_HEAD[0m
+2026-12-11T06:15:11.9909078Z shell: /usr/bin/bash -e {0}
+2026-12-11T06:15:11.9909450Z ##[endgroup]
+2026-12-11T06:15:12.0002579Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T06:15:12.0003401Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T06:15:12.0004178Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T06:15:12.0004675Z hint: call:
+2026-12-11T06:15:12.0005024Z hint:
+2026-12-11T06:15:12.0005462Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T06:15:12.0005861Z hint:
+2026-12-11T06:15:12.0006354Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T06:15:12.0007051Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T06:15:12.0007467Z hint:
+2026-12-11T06:15:12.0007732Z hint: 	git branch -m <name>
+2026-12-11T06:15:12.0007997Z hint:
+2026-12-11T06:15:12.0008437Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T06:15:12.0009202Z Initialized empty Git repository in /home/runner/work/_temp/provider-release/.git/
+2026-12-11T06:15:17.1453976Z From https://github.com/crossplane-contrib/provider-upjet-aws
+2026-12-11T06:15:17.1455340Z  * branch              735590c0d4c328ab3502127c07a5e7c229769733 -> FETCH_HEAD
+2026-12-11T06:15:17.9185187Z HEAD is now at 735590c0 Merge pull request #2264 from jonasz-lasut/dynamodb-transitions-rawstate
+2026-12-11T06:15:17.9259905Z ##[group]Run python3 --version
+2026-12-11T06:15:17.9260306Z [36;1mpython3 --version[0m
+2026-12-11T06:15:17.9260966Z [36;1mpython3 execution/native/hosted_dynamodb.py --tools "$RUNNER_TEMP/dynamodb-tools" --source "$RUNNER_TEMP/provider-release" --bundle runs/github-base-01.zip --output runs/github-dynamodb-release[0m
+2026-12-11T06:15:17.9288650Z shell: /usr/bin/bash -e {0}
+2026-12-11T06:15:17.9288930Z ##[endgroup]
+2026-12-11T06:15:17.9340506Z Python 3.12.3
+2026-12-11T06:15:17.9973068Z unshare: write failed /proc/self/uid_map: Operation not permitted
+2026-12-11T06:15:18.1130179Z Traceback (most recent call last):
+2026-12-11T06:15:18.1131064Z   File "/home/runner/work/create-ack-lab/create-ack-lab/execution/native/hosted_dynamodb.py", line 102, in <module>
+2026-12-11T06:15:18.1131844Z     raise SystemExit(main())
+2026-12-11T06:15:18.1132216Z                      ^^^^^^
+2026-12-11T06:15:18.1132930Z   File "/home/runner/work/create-ack-lab/create-ack-lab/execution/native/hosted_dynamodb.py", line 41, in main
+2026-12-11T06:15:18.1133639Z     run(['unshare', '--user', '--map-root-user', '--net', 'true'], timeout=10)
+2026-12-11T06:15:18.1134199Z   File "/home/runner/work/create-ack-lab/create-ack-lab/execution/native/hosted_dynamodb.py", line 27, in run
+2026-12-11T06:15:18.1134726Z     subprocess.run([str(x) for x in argv], check=True, **kwargs)
+2026-12-11T06:15:18.1135123Z   File "/usr/lib/python3.12/subprocess.py", line 571, in run
+2026-12-11T06:15:18.1136455Z     raise CalledProcessError(retcode, process.args,
+2026-12-11T06:15:18.1137284Z subprocess.CalledProcessError: Command '['unshare', '--user', '--map-root-user', '--net', 'true']' returned non-zero exit status 1.
+2026-12-11T06:15:18.1317569Z ##[error]Process completed with exit code 1.
+2026-12-11T06:15:18.1366346Z ##[group]Run python3 - <<'PY'
+2026-12-11T06:15:18.1366935Z [36;1mpython3 - <<'PY'[0m
+2026-12-11T06:15:18.1367245Z [36;1mfrom pathlib import Path[0m
+2026-12-11T06:15:18.1367644Z [36;1mfor path in sorted(Path('runs/github-dynamodb-release').rglob('*')):[0m
+2026-12-11T06:15:18.1368189Z [36;1m    if path.is_file() and path.suffix in ('.json', '.jsonl', '.log', '.stdout', '.stderr', '.txt'):[0m
+2026-12-11T06:15:18.1368717Z [36;1m        print('\nRECORDED FILE ' + str(path), flush=True)[0m
+2026-12-11T06:15:18.1369133Z [36;1m        print(path.read_text(), flush=True)[0m
+2026-12-11T06:15:18.1369451Z [36;1mPY[0m
+2026-12-11T06:15:18.1396284Z shell: /usr/bin/bash -e {0}
+2026-12-11T06:15:18.1396635Z ##[endgroup]
+2026-12-11T06:15:18.1779843Z Post job cleanup.
+2026-12-11T06:15:18.2544759Z [command]/usr/bin/git version
+2026-12-11T06:15:18.2595014Z git version 2.56.1
+2026-12-11T06:15:18.2629290Z Temporarily overriding HOME='/home/runner/work/_temp/28489b56-4bd6-4af8-a9ca-b11ea817846b' before making global git config changes
+2026-12-11T06:15:18.2630297Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:15:18.2634422Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/create-ack-lab/create-ack-lab
+2026-12-11T06:15:18.2664375Z Removing SSH command configuration
+2026-12-11T06:15:18.2669679Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:15:18.2700947Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:15:18.2929785Z Removing HTTP extra header
+2026-12-11T06:15:18.2936812Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:15:18.2960081Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:15:18.3153583Z Removing includeIf entries pointing to credentials config files
+2026-12-11T06:15:18.3159127Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:15:18.3186220Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:15:18.3569815Z Cleaning up orphan processes
+

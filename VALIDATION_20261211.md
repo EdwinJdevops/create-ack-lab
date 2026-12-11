@@ -85,3 +85,21 @@ The newly prepared hosted DynamoDB workflow restores only the accepted build,
 verifies every archived member and executable hash, installs the recorded
 emulator lock and runs baselines before faults. Its presence is not evidence
 of a successful execution; the run outcome must be added separately.
+
+## First hosted native attempt: isolation prerequisite rejected
+
+[Run 48726819751](https://github.com/EdwinJdevops/create-ack-lab/actions/runs/48726819751)
+restored the accepted cache but stopped at `unshare`: writing
+`/proc/self/uid_map` returned `Operation not permitted`. No API server,
+emulator, provider reconciliation or fault scenario ran. The
+[job log](evidence/source-cohorts-20261211/hosted-isolation-rejected/job.log)
+preserves the failure.
+
+The replacement route uses Docker's `none` network, a nonroot runtime user,
+read-only root and input mounts, all capabilities dropped and no new
+privileges. It does not change host AppArmor, seccomp or namespace settings.
+The harness still requires a distinct network namespace, only loopback and
+no external IPv4 route before starting services. A resolved Ubuntu base
+digest, local image ID and installed package inventory are recorded. The
+APT resolution is not a permanent, hash-locked OS dependency archive.
+Compatibility and successful provider behavior remain execution gates.

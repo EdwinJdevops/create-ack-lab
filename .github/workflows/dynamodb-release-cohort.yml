@@ -39,8 +39,15 @@ jobs:
           git -C "$RUNNER_TEMP/provider-release" checkout --detach FETCH_HEAD
       - name: Verify inputs and execute gated native scenarios
         run: |
+          set -euo pipefail
+          docker version
+          docker pull ubuntu:24.04
+          base_ref="$(docker image inspect ubuntu:24.04 --format '{{index .RepoDigests 0}}')"
+          case "$base_ref" in ubuntu@sha256:*) ;; *) exit 1 ;; esac
+          docker build --build-arg BASE_REF="$base_ref" --tag ack-native-runtime --file execution/native/Dockerfile.runtime execution/native
+          image_id="$(docker image inspect ack-native-runtime --format '{{.Id}}')"
           python3 --version
-          python3 execution/native/hosted_dynamodb.py --tools "$RUNNER_TEMP/dynamodb-tools" --source "$RUNNER_TEMP/provider-release" --bundle runs/github-base-01.zip --output runs/github-dynamodb-release
+          python3 execution/native/hosted_dynamodb.py --tools "$RUNNER_TEMP/dynamodb-tools" --source "$RUNNER_TEMP/provider-release" --bundle runs/github-base-01.zip --output runs/github-dynamodb-release --container-image "$image_id"
       - name: Preserve text evidence in job logs
         if: always()
         run: |

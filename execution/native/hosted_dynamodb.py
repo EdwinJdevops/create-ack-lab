@@ -33,12 +33,19 @@ def main():
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--bundle', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--container-image', help='Immutable local Docker image ID for network-none execution')
     args = parser.parse_args()
     tools, source, output = args.tools.resolve(), args.source.resolve(), args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     tools.mkdir(parents=True, exist_ok=False)
     # Probe isolation before acquiring or running the provider. No host policy changes.
-    run(['unshare', '--user', '--map-root-user', '--net', 'true'], timeout=10)
+    if args.container_image:
+        with (output/'container-inspect.json').open('wb') as record:
+            run(['docker', 'image', 'inspect', args.container_image], stdout=record, timeout=10)
+        with (output/'container-packages.txt').open('wb') as record:
+            run(['docker','run','--rm','--network','none','--read-only','--cap-drop','ALL',args.container_image,'dpkg-query','-W'],stdout=record,timeout=30)
+    else:
+        run(['unshare', '--user', '--map-root-user', '--net', 'true'], timeout=10)
     if sha(args.bundle) != BUNDLE_SHA:
         raise RuntimeError('Cached bundle differs from accepted build')
     provider = tools/'provider-dynamodb'
@@ -88,7 +95,8 @@ def main():
              '--timeout', '600', '--min-free-gib', '2', '--', tools/'moto-venv/bin/python',
              'execution/native/dynamodb_experiment.py', '--tools', tools, '--source', source,
              '--provider', provider, '--output', case/'experiment', '--assessor',
-             'execution/native/assess_snapshot.py', '--scenario', scenario], timeout=650)
+             'execution/native/assess_snapshot.py', '--scenario', scenario,
+             *(['--container-image',args.container_image] if args.container_image else [])], timeout=650)
         prerequisite = output/('api-proxied-baseline' if scenario == 'pending-ack-lost' else 'baseline')/'experiment'
         verification = output/(scenario+'-verification.json')
         run([sys.executable, 'execution/native/verify_dynamodb.py', case/'experiment',
