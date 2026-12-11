@@ -1,0 +1,3 @@
+ARG BASE_REF
+FROM ${BASE_REF}
+RUN apt-get update && apt-get install -y --no-install-recommends python3 git openssl ca-certificates && rm -rf /var/lib/apt/lists/*

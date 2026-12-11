@@ -124,10 +124,15 @@ def child(args):
     try:
         ns=os.readlink('/proc/self/ns/net');devices=Path('/proc/net/dev').read_text();routes=Path('/proc/net/route').read_text()
         interfaces=[x.split(':')[0].strip() for x in devices.splitlines() if ':' in x]
-        assert ns!=args.parent_namespace and interfaces==['lo']
-        assert not [x for x in routes.splitlines() if x.strip() and not x.startswith('Iface')]
+        if ns==args.parent_namespace or interfaces!=['lo']:
+            raise RuntimeError('separate loopback-only network namespace required')
+        if [x for x in routes.splitlines() if x.strip() and not x.startswith('Iface')]:
+            raise RuntimeError('external route present in experiment namespace')
         result['isolation']={'namespace':ns,'parent_namespace':args.parent_namespace,'interfaces':interfaces,'routes':routes}
-        s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);flags=struct.unpack('16sH',fcntl.ioctl(s.fileno(),0x8913,struct.pack('16sH',b'lo',0))[:18])[1];fcntl.ioctl(s.fileno(),0x8914,struct.pack('16sH',b'lo',flags|1));s.close()
+        with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as s:
+            flags=struct.unpack('16sH',fcntl.ioctl(s.fileno(),0x8913,struct.pack('16sH',b'lo',0))[:18])[1]
+            if not flags & 1:
+                fcntl.ioctl(s.fileno(),0x8914,struct.pack('16sH',b'lo',flags|1))
         certs(private/'pki');pki=private/'pki'
         ctx=ssl.create_default_context(cafile=str(pki/'ca.crt'));ctx.load_cert_chain(str(pki/'admin.crt'),str(pki/'admin.key'))
         binaries=tools/'envtest/controller-tools/envtest'
@@ -376,6 +381,7 @@ def main():
     for name in ('tools','source','output','assessor','provider'):parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--scenario',choices=['baseline','api-proxied-baseline','create-committed','create-not-committed','stale-observation','pending-ack-lost','conflicting-intent'],required=True)
     parser.add_argument('--child',action='store_true');parser.add_argument('--parent-namespace')
+    parser.add_argument('--container-image',help='Immutable local sha256 image ID; Docker network none replaces unshare')
     parser.add_argument('--source-revision',default='735590c0d4c328ab3502127c07a5e7c229769733')
     args=parser.parse_args()
     for key in ('tools','source','output','assessor','provider'):setattr(args,key,getattr(args,key).resolve())
@@ -390,9 +396,34 @@ def main():
             'etcd_sha256':sha(args.tools/'envtest/controller-tools/envtest/etcd'),
             'emulator_version':importlib.metadata.version('moto'),
             'emulator_packages':subprocess.check_output([sys.executable,'-m','pip','freeze','--all'],text=True).splitlines()}
-    argv=['unshare','--user','--map-root-user','--net',sys.executable,str(Path(__file__).resolve()),*sys.argv[1:],'--child','--parent-namespace',os.readlink('/proc/self/ns/net')]
+    argv=[sys.executable,str(Path(__file__).resolve()),*sys.argv[1:],'--child','--parent-namespace',os.readlink('/proc/self/ns/net')]
+    container_name=None
+    if args.container_image:
+        if len(args.container_image)!=71 or not args.container_image.startswith('sha256:') or any(c not in '0123456789abcdef' for c in args.container_image[7:]):
+            raise RuntimeError('container image must be an immutable local image ID')
+        container_name='ack-native-'+uuid.uuid4().hex
+        lab=Path(__file__).resolve().parents[2]
+        argv=['docker','run','--rm','--init','--name',container_name,'--network','none',
+              '--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true',
+              '--user',str(os.getuid())+':'+str(os.getgid()),'--cpus','2','--memory','6g','--pids-limit','512',
+              '--tmpfs','/tmp:rw,nosuid,nodev,size=1073741824',
+              '--volume',str(lab)+':'+str(lab)+':ro',
+              '--volume',str(args.source)+':'+str(args.source)+':ro',
+              '--volume',str(args.tools)+':'+str(args.tools)+':ro',
+              '--volume',str(args.output.parent)+':'+str(args.output.parent)+':rw',
+              '--workdir',str(lab),args.container_image,*argv]
+        inputs['isolation_mode']='docker-network-none'
+        inputs['container_image_id']=args.container_image
+    else:
+        argv=['unshare','--user','--map-root-user','--net',*argv]
+        inputs['isolation_mode']='unprivileged-user-and-network-namespace'
     env={k:v for k,v in os.environ.items() if k in ('PATH','LANG','LC_ALL')};env['PYTHONDONTWRITEBYTECODE']='1'
-    r=subprocess.run(argv,env=env)
+    def interrupted(signum,frame):raise InterruptedError('received '+signal.Signals(signum).name)
+    signal.signal(signal.SIGTERM,interrupted)
+    try:
+        r=subprocess.run(argv,env=env)
+    finally:
+        if container_name:subprocess.run(['docker','rm','--force',container_name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=30)
     if args.output.exists():save(args.output/'inputs.json',inputs)
     return r.returncode
 
