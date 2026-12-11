@@ -1,0 +1,45 @@
+name: Full Crossplane deployment baseline
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/full-deployment.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-crossplane-deployment
+  cancel-in-progress: false
+
+jobs:
+  baseline:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out exact lab revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Execute full package-manager baseline
+        run: python3 execution/cluster/baseline.py --tools "$RUNNER_TEMP/full-cluster-tools" --output runs/full-cluster-baseline
+      - name: Preserve text evidence
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for path in sorted(Path('runs/full-cluster-baseline').rglob('*')):
+              if path.is_file():
+                  print('\nRECORDED FILE '+str(path),flush=True)
+                  print(path.read_text(),flush=True)
+          PY
+      - name: Verify cluster absence after any interruption
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ -f runs/full-cluster-baseline/cluster-creation-authorized.json ] && [ -x "$RUNNER_TEMP/full-cluster-tools/kind" ]; then
+            "$RUNNER_TEMP/full-cluster-tools/kind" delete cluster --name ack-full
+          fi
+          test -z "$(docker ps --all --filter label=io.x-k8s.kind.cluster=ack-full --format '{{.ID}}')"

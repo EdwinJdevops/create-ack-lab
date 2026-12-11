@@ -149,3 +149,21 @@ Upjet generator for selected controllers, requires byte equality with each
 cohort's checked-in output, and runs the patch's helper tests and vet.
 Successful executables are eligible for a bounded temporary cache save and
 fresh-runner hash readback. Workflow preparation is not build success.
+
+## Full deployment check prepared
+
+The separate full-cluster workflow uses checksum-pinned Kind 0.33.0 and the
+official Kubernetes 1.35.8 node-image digest. It installs Crossplane 2.3.3
+through the Helm chart and resolves the released AWS family/DynamoDB 2.9.0
+package digests before asking the real package manager to install them.
+The emulator uses synthetic credentials behind a ClusterIP service.
+
+Acceptance combines current reconciliation, Ready, stable managed-resource
+UID/generation and observed table incarnation, exact inventory/schema, and
+provider-driven deletion with empty external inventory. The API endpoint
+must be loopback-bound. Kubeconfig/client keys are excluded from evidence.
+Cleanup refuses a preexisting cluster and deletes only a cluster whose
+creation was authorized after checking its absence. Seven synthetic oracle
+controls pass. No actual full-deployment result is claimed until the hosted
+execution and cleanup records are reviewed. This route does not inject
+faults or establish live AWS/production behavior.
