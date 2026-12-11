@@ -1,13 +1,23 @@
-# The cloud created it. The controller never found out.
+# create-ack-lab
 
-Crossplane recovery investigation for Edwin Jonathan Chibuike · 14 November 2026
+Crossplane ambiguous-creation and recovery experiments. This is a research
+harness; production readiness has not been established.
 
 The original lab harness is licensed under [Apache-2.0](LICENSE). Upstream
 snapshots and dependencies retain their licenses; see [NOTICE](NOTICE).
 
-The [December 7 capacity experiment](BUILD_CAPACITY_20261207.md) records recovered
-asset verification, current capacity checks and a bounded build with changed
-cache placement and debug flags. It does not establish patched recovery.
+## Current checkpoint — 11 December 2026
+
+The clean v2.9.0-source DynamoDB executable built successfully on a hosted
+runner. A second runner restored its bundle and verified the executable hash.
+This closes the clean base-build and artifact-readback gate. It does not
+establish provider recovery or independent operator reproduction.
+
+The upstream patch has changed: PR #2265 now includes regenerated controllers
+and Terraform identity-based classification. Its current head and exact base
+need a new matched comparison. The previously inspected patch remains a
+historical cohort. See [the current validation record](VALIDATION_20261211.md)
+for measured results, immutable revisions and open gates.
 
 ## Matched-build checkpoint — 4 December 2026
 
@@ -29,8 +39,7 @@ safeguard with zero external creation before manual cleanup.
 See [NATIVE_REPORT.md](NATIVE_REPORT.md), the [native reproduction procedure](execution/native/README.md),
 and [raw evidence](evidence/native-kms-20261203). These are native controller
 experiments, not live AWS results or validation of the generated upstream patch.
-Implementation and execution for this checkpoint: ChatGPT/Codex. Original
-upstream issue and patch attribution remains with Ouisticram.
+See [provenance and attribution](PROVENANCE.md).
 
 ## Replay the reference experiment
 
@@ -61,7 +70,7 @@ The fixture implements one reference recovery strategy and one deliberately unsa
 ## Where this adds evidence upstream
 
 - [AWS provider issue #2251](https://github.com/crossplane-contrib/provider-upjet-aws/issues/2251) independently reports a Kubernetes API write that committed the pending annotation and lost its acknowledgment. The reporter says CloudTrail showed no external write for the affected S3 operations.
-- [AWS provider PR #2265](https://github.com/crossplane-contrib/provider-upjet-aws/pull/2265) proposes enabling the existing recovery option for deterministic identifiers. The PR describes resource matching unit tests and compilation of an S3 controller. The changed-file list has the template and matching helper and tests, with no regenerated controller files. A comparison must therefore generate the patched controllers and confirm their compiled options.
+- [AWS provider PR #2265](https://github.com/crossplane-contrib/provider-upjet-aws/pull/2265) proposes enabling the existing recovery option for deterministic identifiers. The initially inspected revision had no regenerated controllers. As rechecked on 11 December, head `781cecebd6f7c4d111c47b2c95fae8af8f833ff1` includes them and derives classification from Terraform resource identities. The lab must verify those changes against its exact base before attributing behavior to the patch.
 - The [v2.9.0 generated DynamoDB controller](https://github.com/crossplane-contrib/provider-upjet-aws/blob/v2.9.0/internal/controller/namespaced/dynamodb/table/zz_controller.go) does not pass the option. Neither does the [generated controller at inspected main commit 80fc406](https://github.com/crossplane-contrib/provider-upjet-aws/blob/80fc406268c7c82805e8f1660b5aad32683f239b/internal/controller/namespaced/dynamodb/table/zz_controller.go). The [external-name config](https://github.com/crossplane-contrib/provider-upjet-aws/blob/v2.9.0/config/externalname.go) uses `NameAsIdentifier` for DynamoDB Table and `IdentifierFromProvider` for KMS Key.
 - The [runtime used by that release](https://github.com/crossplane/crossplane-runtime/blob/9b2fb6b1d1ff/pkg/reconciler/managed/reconciler.go#L1197) checks for an incomplete create before external observation. It persists the pending marker before calling external Create. [Runtime unit tests](https://github.com/crossplane/crossplane-runtime/blob/9b2fb6b1d1ff/pkg/reconciler/managed/reconciler_modern_test.go#L1157) already exercise deterministic-name recovery from a pending object and also cover the pending safeguard. The missing evidence in the inspected PR is behavior across process restart and actual external inventory.
 - [AWS describes the stale-read case](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DescribeTable.html). An immediate DescribeTable after CreateTable can return ResourceNotFoundException. The reference run simulates one such read, without claiming a real AWS consistency window.

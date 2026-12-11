@@ -1,0 +1,22 @@
+{
+  "provenance": "JSON decoded from timestamp-prefixed GitHub job log; not original archive bytes",
+  "recorded_path": "runs/github-capacity.json",
+  "value": {
+    "recorded_utc": "2026-12-10T19:26:17.372025+00:00",
+    "scope": "Capacity and cache-budget prerequisite only",
+    "lab_sha": "78e1eae9f9297c2e9d096d9ce34c2a1a7b7f1086",
+    "runner_image_version": "20261129.29.1",
+    "cpu_count": 4,
+    "meminfo": "MemTotal:       16366476 kB\nMemFree:        14854856 kB\nMemAvailable:   15441392 kB\nBuffers:           60880 kB\nCached:           817860 kB\nSwapCached:            0 kB\nActive:           679416 kB\nInactive:         436500 kB\nActive(anon):     288476 kB\nInactive(anon):        0 kB\nActive(file):     390940 kB\nInactive(file):   436500 kB\nUnevictable:       46760 kB\nMlocked:           43688 kB\nSwapTotal:       3145724 kB\nSwapFree:        3145724 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              9592 kB\nWriteback:             0 kB\nAnonPages:        283976 kB\nMapped:           324400 kB\nShmem:             42568 kB\nKReclaimable:      41204 kB\nSlab:             115576 kB\nSReclaimable:      41204 kB\nSUnreclaim:        74372 kB\nKernelStack:        4160 kB\nPageTables:         6440 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    11328960 kB\nCommitted_AS:    2011904 kB\nVmallocTotal:   13743895347199 kB\nVmallocUsed:       38968 kB\nVmallocChunk:          0 kB\nPercpu:             2336 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:         1468416 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      117888 kB\nDirectMap2M:     3022848 kB\nDirectMap1G:    15728640 kB\n",
+    "disk_bytes": {
+      "total": 154894188544,
+      "used": 63882620928,
+      "free": 90994790400
+    },
+    "cache_usage": {
+      "full_name": "EdwinJdevops/create-ack-lab",
+      "active_caches_size_in_bytes": 0,
+      "active_caches_count": 0
+    }
+  }
+}
