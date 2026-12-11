@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-11T12:16:28.404881+00:00",
+  "command": [
+    "/home/runner/work/_temp/dynamodb-tools/moto-venv/bin/python",
+    "execution/native/dynamodb_experiment.py",
+    "--tools",
+    "/home/runner/work/_temp/dynamodb-tools",
+    "--source",
+    "/home/runner/work/_temp/provider-release",
+    "--provider",
+    "/home/runner/work/_temp/dynamodb-tools/provider-dynamodb",
+    "--output",
+    "/home/runner/work/create-ack-lab/create-ack-lab/runs/github-dynamodb-release/api-proxied-baseline/experiment",
+    "--assessor",
+    "execution/native/assess_snapshot.py",
+    "--scenario",
+    "api-proxied-baseline",
+    "--container-image",
+    "sha256:3586bf4eb6da5d81bbae2c81a48b47838002fcf2cb5f87166d1e294d6073ee8c"
+  ],
+  "cwd": "/home/runner/work/create-ack-lab/create-ack-lab",
+  "timeout_seconds": 600.0,
+  "inputs": [
+    {
+      "original": "/home/runner/work/create-ack-lab/create-ack-lab/execution/native/run_recorded.py",
+      "snapshot": "harness/0-run_recorded.py",
+      "sha256": "a58da8c648b6d9ca2450147a61c1b061b658aa87c2696900f4a661a4bd47a9fc"
+    },
+    {
+      "original": "/home/runner/work/create-ack-lab/create-ack-lab/execution/native/dynamodb_experiment.py",
+      "snapshot": "harness/1-dynamodb_experiment.py",
+      "sha256": "fb8abef52ef794c319ac6bc69b2d9a22c5cf78d6df0cf358a2d1fe3ee5c7a8bb"
+    },
+    {
+      "original": "/home/runner/work/create-ack-lab/create-ack-lab/execution/native/assess_snapshot.py",
+      "snapshot": "harness/2-assess_snapshot.py",
+      "sha256": "57076c2d00d1b77cf685b51278e138a5d237952465de17337584f1bde6e0b844"
+    },
+    {
+      "original": "/home/runner/work/create-ack-lab/create-ack-lab/execution/native/verify_dynamodb.py",
+      "snapshot": "harness/3-verify_dynamodb.py",
+      "sha256": "589154d19a10f2b0fd09931711107ef29733bf39dfba1499d528f3d301d55365"
+    }
+  ],
+  "minimum_free_gib": 2.0,
+  "status": "command completed",
+  "exit_code": 0,
+  "retention": "local-only; caller must preserve the bundle",
+  "command_started": "2026-12-11T12:16:28.409623+00:00",
+  "finished": "2026-12-11T12:17:42.038364+00:00",
+  "inputs_unchanged": true
+}

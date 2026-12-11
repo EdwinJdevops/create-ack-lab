@@ -103,3 +103,49 @@ no external IPv4 route before starting services. A resolved Ubuntu base
 digest, local image ID and installed package inventory are recorded. The
 APT resolution is not a permanent, hash-locked OS dependency archive.
 Compatibility and successful provider behavior remain execution gates.
+
+## Second hosted attempt: native baselines passed, pending trace rejected
+
+[Run 48780464790](https://github.com/EdwinJdevops/create-ack-lab/actions/runs/48780464790)
+successfully executed the actual clean-source DynamoDB provider with genuine
+API server/etcd and Moto inside the restricted container. Both uninterrupted
+and API-proxied baselines passed the raw-record verifier: one create request,
+one successful response, one independently inventoried table with the desired
+key schema, current Synced condition, stable Ready/binding observation and
+empty external inventory after cleanup. All recorded listeners closed and
+temporary private state was removed. This closes the native release-source
+DynamoDB baseline, not the full Crossplane deployment gate.
+
+The pending-update fault attempt was rejected. It recorded TLS EOF errors
+without enough transport context to distinguish watch-client disconnects
+from proxy/backend faults. Its manifest is invalid; it is excluded from
+accepted recovery findings. The other fault cases were not reached.
+
+The [complete job log](evidence/source-cohorts-20261211/hosted-native-attempt-02/job.log)
+is preserved. Files under `decoded` were extracted from the timestamped log
+with trailing whitespace normalized; they are analysis copies, not original
+archive bytes. Local verification of those baseline copies also passed.
+
+The revised proxy records method, path, transport phase, backend status and
+whether the response is an established watch. Only a frontend write failure
+of a successful streaming watch can be classified as a watch-client
+disconnect. Backend EOF, write-acknowledgment failures, unsuccessful watch
+responses and other TLS errors remain fatal. Five synthetic controls test
+these distinctions; a fresh actual rerun is still required.
+
+The local 34-test harness run initially failed its synthetic compiler-start
+control while `/tmp` had only 1.1 GiB free, below the builder's 2 GiB reserve.
+Using a project temporary directory on the filesystem with sufficient space
+passed all 34 tests without disabling the reserve. This is an environment
+prerequisite, not a provider result.
+
+## Current upstream matched build execution
+
+The new bounded hosted workflow pins Go 1.27.5 using the official download
+checksum and exact current upstream base/head revisions. Both revisions have
+identical recorded go.mod/go.sum hashes. It builds DynamoDB and KMS for each
+cohort with the same flags and dependency cache, invokes the real pinned
+Upjet generator for selected controllers, requires byte equality with each
+cohort's checked-in output, and runs the patch's helper tests and vet.
+Successful executables are eligible for a bounded temporary cache save and
+fresh-runner hash readback. Workflow preparation is not build success.

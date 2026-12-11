@@ -40,6 +40,12 @@ def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 
 
+def watch_client_disconnect(error, streaming, phase, backend_status):
+    """Only an established watch's frontend write can be a client disconnect."""
+    return (streaming and phase == 'frontend_write' and backend_status == 200
+            and isinstance(error, (BrokenPipeError, ConnectionResetError, ssl.SSLEOFError)))
+
+
 def encode(value):
     if isinstance(value,dt.datetime):return value.isoformat()
     raise TypeError(type(value).__name__)
@@ -204,12 +210,12 @@ def child(args):
                 def log_message(self,*a):pass
                 def handle_request(self):
                     nonlocal used
-                    connection=None
+                    connection=None;streaming=False;phase='backend_request';backend_status=None
                     try:
                         body=self.rfile.read(int(self.headers.get('Content-Length',0)))
                         connection=http.client.HTTPSConnection('127.0.0.1',6443,context=ctx,timeout=600)
                         headers={k:v for k,v in self.headers.items() if k.lower() not in ('host','connection','transfer-encoding')}
-                        connection.request(self.command,self.path,body,headers);response=connection.getresponse()
+                        connection.request(self.command,self.path,body,headers);response=connection.getresponse();backend_status=response.status
                         watch=urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get('watch',['false'])[0].lower() in ('true','1')
                         streaming=response.chunked and self.command=='GET' and watch
                         data=None if streaming else response.read()
@@ -226,21 +232,26 @@ def child(args):
                             journal('pending_response_withheld',status=response.status,method=self.command,path=self.path,committed_response=committed);cut.set()
                             if not release.wait(120):raise RuntimeError('pending response release deadline')
                             journal('withheld_connection_closed');self.close_connection=True;return
-                        self.send_response(response.status)
+                        phase='frontend_write';self.send_response(response.status)
                         for k,v in response.getheaders():
                             if k.lower() not in ('connection','transfer-encoding','content-length'):self.send_header(k,v)
                         self.send_header('Transfer-Encoding','chunked') if streaming else self.send_header('Content-Length',str(len(data)))
                         self.end_headers()
                         if streaming:
-                            while chunk:=response.read1(16384):
+                            while True:
+                                phase='backend_read';chunk=response.read1(16384)
+                                if not chunk:break
+                                phase='frontend_write'
                                 self.wfile.write(f'{len(chunk):x}\r\n'.encode()+chunk+b'\r\n');self.wfile.flush()
+                            phase='frontend_write'
                             self.wfile.write(b'0\r\n\r\n')
                         else:self.wfile.write(data)
                         self.wfile.flush()
-                    except (BrokenPipeError,ConnectionResetError):self.close_connection=True
                     except Exception as e:
-                        if teardown.is_set():journal('api_transport_closed_during_teardown',error=str(e))
-                        else:proxy_errors.append(str(e));journal('proxy_error',error=str(e))
+                        details={'error':str(e),'method':self.command,'path':self.path,'phase':phase,'backend_status':backend_status,'streaming':streaming}
+                        if watch_client_disconnect(e,streaming,phase,backend_status):journal('api_watch_client_disconnected',**details)
+                        elif teardown.is_set():journal('api_transport_closed_during_teardown',**details)
+                        else:proxy_errors.append(str(e));journal('proxy_error',**details)
                         self.close_connection=True
                     finally:
                         if connection:connection.close()

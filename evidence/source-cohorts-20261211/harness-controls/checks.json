@@ -1,0 +1,16 @@
+{
+  "scope": "Synthetic/unit controls and reference replay; not additional provider experiments",
+  "starting_commit": "e3b616e7c399be824eddb59e32aee9df5c499f8c",
+  "python": "3.12.16",
+  "temporary_directory": "/workspace/scratch/0c44f1740611/native-work/test-tmp",
+  "native_tests": 34,
+  "reference_tests": 7,
+  "exit_status": 0,
+  "reference_replay_byte_equal": true,
+  "syntax_and_whitespace_passed": true,
+  "log_sha256": {
+    "native-tests.log": "3e7d2542ff25769301de0a85c09440bc6a78f8f8abb23e9ed0511d16cfe59fc8",
+    "reference-tests.log": "4c3b97fd077fd99398418400d3d7afc18c25acbdb053bcde7e5d75ca0e21a833",
+    "replay.log": "73f1744121224be4373b5532ec185c3adbcae7fdfed1d5cac80f2058cf60631a"
+  }
+}

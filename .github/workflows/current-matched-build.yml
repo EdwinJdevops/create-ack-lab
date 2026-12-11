@@ -1,0 +1,170 @@
+name: Current upstream matched source builds
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/current-matched-build.yml]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: current-upstream-matched-build
+  cancel-in-progress: false
+
+jobs:
+  matched:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    outputs:
+      cache_key: ${{ steps.verify.outputs.cache_key }}
+      manifest_sha: ${{ steps.verify.outputs.manifest_sha }}
+    steps:
+      - name: Check out exact lab revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check bounded capacity and cache budget
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, shutil, urllib.request
+          endpoint = os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/cache/usage'
+          request = urllib.request.Request(endpoint, headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2026-03-10'})
+          with urllib.request.urlopen(request, timeout=30) as response: usage=json.load(response)
+          disk=shutil.disk_usage('.')
+          if usage['active_caches_size_in_bytes']>4*1024**3 or disk.free<40*1024**3:
+              raise RuntimeError('Matched build capacity or included cache headroom is insufficient')
+          pathlib.Path('runs').mkdir(exist_ok=True)
+          pathlib.Path('runs/current-capacity.json').write_text(json.dumps({'lab_sha':os.environ['GITHUB_SHA'],'runner_image':os.environ.get('ImageVersion'),'disk':disk._asdict(),'cache':usage},indent=2)+'\n')
+          PY
+      - name: Acquire exact toolchain and both clean source cohorts
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/current-tools/go"
+          curl -fLsS --connect-timeout 15 --max-time 180 -o "$RUNNER_TEMP/current-tools/go.tar.gz" https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz
+          printf '%s  %s\n' '174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91' "$RUNNER_TEMP/current-tools/go.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/current-tools/go.tar.gz" -C "$RUNNER_TEMP/current-tools/go"
+          for cohort in base patch; do
+            if [ "$cohort" = base ]; then revision=eb4d9c2f0dceaca809d42203dd7533b266e5b5ce; else revision=781cecebd6f7c4d111c47b2c95fae8af8f833ff1; fi
+            git init "$RUNNER_TEMP/current-$cohort"
+            git -C "$RUNNER_TEMP/current-$cohort" remote add origin https://github.com/crossplane-contrib/provider-upjet-aws.git
+            git -C "$RUNNER_TEMP/current-$cohort" fetch --depth 1 origin "$revision"
+            git -C "$RUNNER_TEMP/current-$cohort" checkout --detach FETCH_HEAD
+            (cd "$RUNNER_TEMP/current-$cohort" && printf '%s  %s\n' 'd26132380f1dd35c6b13b97606f51ae353e768eecf6e92a9c36360ed3d5f2841' go.mod '456289795fad57098fad925e20b018322e78cb5404f65ee5fdf42e455316f308' go.sum | sha256sum -c -)
+          done
+      - name: Build matched providers and verify selected regeneration
+        run: |
+          set -euo pipefail
+          export GOTOOLCHAIN=local GOMAXPROCS=2 GOMEMLIMIT=2GiB GOGC=50
+          export GOFLAGS='-mod=readonly -p=1 -gcflags=all=-dwarf=false'
+          export GOCACHE="$RUNNER_TEMP/current-tools/gocache" GOMODCACHE="$RUNNER_TEMP/current-tools/gomod" GOTMPDIR="$RUNNER_TEMP/current-tools/gotmp"
+          mkdir -p "$GOCACHE" "$GOMODCACHE" "$GOTMPDIR"
+          go_bin="$RUNNER_TEMP/current-tools/go/go/bin/go"
+          for cohort in base patch; do
+            if [ "$cohort" = base ]; then revision=eb4d9c2f0dceaca809d42203dd7533b266e5b5ce; else revision=781cecebd6f7c4d111c47b2c95fae8af8f833ff1; fi
+            source="$RUNNER_TEMP/current-$cohort"
+            for service in dynamodb kms; do
+              python3 execution/native/run_recorded.py --local-only --output "runs/current-$cohort-$service" --cwd . --input execution/native/build_staged.py --input "$source/LICENSE" --input "$source/NOTICE" --timeout 6000 --checkpoint-every 300 --min-free-gib 4 -- python3 execution/native/build_staged.py --source "$source" --tools "$RUNNER_TEMP/current-tools" --record "runs/current-$cohort-$service/build" --revision "$revision" --target "./cmd/provider/$service" --output "$RUNNER_TEMP/current-$cohort-$service" --module-cache "$GOMODCACHE" --no-dwarf --bundle-binary
+            done
+            python3 execution/native/run_recorded.py --local-only --output "$GITHUB_WORKSPACE/runs/current-$cohort-generation" --cwd "$source" --input "$GITHUB_WORKSPACE/execution/native/generate_selected.go" --timeout 900 --min-free-gib 4 -- "$go_bin" run "$GITHUB_WORKSPACE/execution/native/generate_selected.go" --source "$source" --output "$GITHUB_WORKSPACE/runs/current-$cohort-generation/generated" --verify-baseline
+            if [ "$cohort" = patch ]; then
+              python3 execution/native/run_recorded.py --local-only --output "$GITHUB_WORKSPACE/runs/current-patch-helper-tests" --cwd "$source" --timeout 900 --min-free-gib 4 -- "$go_bin" test -v ./internal/clients/...
+              python3 execution/native/run_recorded.py --local-only --output "$GITHUB_WORKSPACE/runs/current-patch-helper-vet" --cwd "$source" --timeout 600 --min-free-gib 4 -- "$go_bin" vet ./internal/clients/...
+            fi
+          done
+      - name: Verify matched artifacts before temporary retention
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import gzip, hashlib, json, os, pathlib, urllib.request, zipfile
+          rows=[]
+          for cohort,revision in [('base','eb4d9c2f0dceaca809d42203dd7533b266e5b5ce'),('patch','781cecebd6f7c4d111c47b2c95fae8af8f833ff1')]:
+              for service in ('dynamodb','kms'):
+                  path=pathlib.Path('runs/current-'+cohort+'-'+service+'.zip')
+                  with zipfile.ZipFile(path) as archive:
+                      if archive.testzip() is not None: raise RuntimeError('Archive CRC mismatch')
+                      for name,digest in json.loads(archive.read('SHA256SUMS.json')).items():
+                          with archive.open(name) as stream:
+                              if hashlib.file_digest(stream,'sha256').hexdigest()!=digest: raise RuntimeError('Member checksum mismatch')
+                      build=json.loads(archive.read('build/result.json')); run=json.loads(archive.read('run.json'))
+                      if build['status']!='build completed; behavior not tested' or run['status']!='command completed' or not run['inputs_unchanged']: raise RuntimeError('Incomplete build')
+                      info=archive.read('build/buildinfo.stdout').decode()
+                      if 'vcs.revision='+revision not in info or 'vcs.modified=false' not in info: raise RuntimeError('Unexpected source build identity')
+                      with archive.open('build/provider.gz') as packed,gzip.GzipFile(fileobj=packed) as stream:
+                          if hashlib.file_digest(stream,'sha256').hexdigest()!=build['binary_sha256']: raise RuntimeError('Executable mismatch')
+                  with path.open('rb') as stream: digest=hashlib.file_digest(stream,'sha256').hexdigest()
+                  rows.append({'path':str(path),'archive_sha256':digest,'binary_sha256':build['binary_sha256'],'bytes':path.stat().st_size,'source_revision':revision})
+          payload=sum(row['bytes'] for row in rows)
+          if payload>2*1024**3: raise RuntimeError('Matched payload exceeds 2 GiB limit')
+          endpoint=os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/cache/usage'
+          request=urllib.request.Request(endpoint,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2026-03-10'})
+          with urllib.request.urlopen(request,timeout=30) as response: usage=json.load(response)
+          if usage['active_caches_size_in_bytes']+payload>8*1024**3: raise RuntimeError('Included cache headroom insufficient')
+          manifest=pathlib.Path('runs/current-artifacts.json');manifest.write_text(json.dumps(rows,indent=2)+'\n')
+          key='create-ack-current-matched-go1.27.5-'+os.environ['GITHUB_RUN_ID']
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              output.write('cache_key='+key+'\nmanifest_sha='+hashlib.sha256(manifest.read_bytes()).hexdigest()+'\n')
+          print(json.dumps({'scope':'Compiled artifacts and selected regeneration; provider behavior not tested','cache_key':key,'artifacts':rows},indent=2))
+          PY
+      - name: Cache accepted matched executables
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            runs/current-base-dynamodb.zip
+            runs/current-base-kms.zip
+            runs/current-patch-dynamodb.zip
+            runs/current-patch-kms.zip
+            runs/current-artifacts.json
+          key: ${{ steps.verify.outputs.cache_key }}
+      - name: Preserve text records on success or failure
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for path in sorted(Path('runs').rglob('*')):
+              if path.is_file() and path.suffix in ('.json','.stdout','.stderr','.diff','.log'):
+                  print('\nRECORDED FILE '+str(path),flush=True)
+                  print(path.read_text(),flush=True)
+          PY
+  readback:
+    needs: matched
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restore exact matched bundle set
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            runs/current-base-dynamodb.zip
+            runs/current-base-kms.zip
+            runs/current-patch-dynamodb.zip
+            runs/current-patch-kms.zip
+            runs/current-artifacts.json
+          key: ${{ needs.matched.outputs.cache_key }}
+          fail-on-cache-miss: true
+      - name: Verify fresh-runner artifact readback
+        env:
+          EXPECTED_MANIFEST: ${{ needs.matched.outputs.manifest_sha }}
+        run: |
+          python3 - <<'PY'
+          import gzip,hashlib,json,os,pathlib,zipfile
+          manifest=pathlib.Path('runs/current-artifacts.json')
+          if hashlib.sha256(manifest.read_bytes()).hexdigest()!=os.environ['EXPECTED_MANIFEST']: raise RuntimeError('Manifest mismatch')
+          rows=json.loads(manifest.read_text())
+          for row in rows:
+              with open(row['path'],'rb') as stream:
+                  if hashlib.file_digest(stream,'sha256').hexdigest()!=row['archive_sha256']: raise RuntimeError('Archive transfer mismatch')
+              with zipfile.ZipFile(row['path']) as archive:
+                  if archive.testzip() is not None: raise RuntimeError('Archive CRC mismatch')
+                  with archive.open('build/provider.gz') as packed,gzip.GzipFile(fileobj=packed) as stream:
+                      if hashlib.file_digest(stream,'sha256').hexdigest()!=row['binary_sha256']: raise RuntimeError('Executable transfer mismatch')
+          print(json.dumps({'scope':'Fresh-runner artifact readback only','verified':True,'artifacts':rows},indent=2))
+          PY

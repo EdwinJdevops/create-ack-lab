@@ -40,7 +40,7 @@ jobs:
       - name: Verify inputs and execute gated native scenarios
         run: |
           set -euo pipefail
-          docker version
+          docker version # Keep host security defaults; experiment traffic uses network none.
           docker pull ubuntu:24.04
           base_ref="$(docker image inspect ubuntu:24.04 --format '{{index .RepoDigests 0}}')"
           case "$base_ref" in ubuntu@sha256:*) ;; *) exit 1 ;; esac
