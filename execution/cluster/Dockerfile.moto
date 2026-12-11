@@ -1,0 +1,9 @@
+ARG BASE_REF
+FROM ${BASE_REF}
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY requirements-moto.lock /opt/requirements-moto.lock
+RUN python3 -m venv /opt/moto && /opt/moto/bin/pip install --require-hashes -r /opt/requirements-moto.lock
+ENV PYTHONDONTWRITEBYTECODE=1
+USER 65532:65532
+ENTRYPOINT ["/opt/moto/bin/moto_server"]
+CMD ["-H", "0.0.0.0", "-p", "5000"]

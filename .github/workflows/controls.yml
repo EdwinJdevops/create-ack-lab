@@ -31,7 +31,9 @@ jobs:
           cmp evidence.json reference-replay.json
       - name: Harness controls (provider not executed)
         run: python3 -m unittest discover -s execution/native -p 'test_*.py' -v
+      - name: Full-deployment acceptance controls (synthetic)
+        run: python3 -m unittest discover -s execution/cluster -p 'test_*.py' -v
       - name: Syntax and whitespace
         run: |
-          python3 -m compileall -q execution/native
+          python3 -m compileall -q execution/native execution/cluster
           git diff --check
